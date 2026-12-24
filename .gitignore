@@ -1,0 +1,14 @@
+accounts.json
+*.apk
+*.db
+*.keystore
+*.jks
+*.log
+work/
+out/
+cache/
+tools/*.jar
+__pycache__/
+*.pyc
+.bss-android/
+dist/

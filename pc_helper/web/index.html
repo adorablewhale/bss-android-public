@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bss android</title>
+<link rel="stylesheet" href="/styles.css">
+<style>
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.screen-wrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.screen-img{width:220px;border-radius:14px;border:1px solid var(--line);background:#050507;display:block}
+.wide-input{width:min(360px,100%)!important}
+.badge-row{display:flex;flex-wrap:wrap;gap:6px}
+.keyrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#keylinkOut{margin:8px 0}
+#keyStatus{min-height:1.4em;margin-top:8px}
+#keyStatus.bad{color:var(--gold)}
+#keyOpen{color:var(--ink);text-decoration:none;padding:6px 14px}
+#keyOpen:hover{border-color:#fff}
+#keyCopy,#alertTest{margin-left:0}
+#alertStatus.bad{color:var(--gold)}
+#autoKey,#grabKey,#enterKey{white-space:nowrap}
+#keyVal{font-family:var(--mono)}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="mark">⬡</span><b>bss android</b><i id="live" class="pulse off" title="ugphone link"></i>
+  <span id="phoneAddr" class="pill"></span>
+  <button id="importStudio" class="go" type="button" style="margin-left:auto">import from studio</button>
+</header>
+
+<main>
+  <p id="system" class="system">connecting to ugphone…</p>
+
+  <div class="toolbar">
+    <button id="startAll" class="go" type="button">start all</button>
+    <button id="tile3" class="ghost" type="button">tile 3</button>
+    <button id="tile4" class="ghost" type="button">tile 4</button>
+    <button id="optimize" class="ghost" type="button">optimize ugphone</button>
+    <button id="syncScript" class="ghost" type="button">push bss-owner.lua</button>
+    <button id="startDaemon" class="ghost" type="button">start phone daemon</button>
+  </div>
+
+  <section id="accounts" class="accounts" aria-label="accounts"></section>
+
+  <section class="card" style="margin-bottom:12px">
+    <div class="head"><h2>ugphone screen</h2><button id="snapBtn" class="quiet" type="button">refresh screen</button></div>
+    <div class="screen-wrap" style="margin-top:12px">
+      <img id="screen" class="screen-img" alt="ugphone screen">
+      <div style="flex:1;min-width:240px">
+        <div class="line">
+          <div><b>private server link (all slots)</b><p class="dim">saves to every slot on the ugphone</p></div>
+          <form id="globalVipForm"><input id="globalVip" class="wide-input" type="password" autocomplete="off" placeholder="https://www.roblox.com/games/1537690962?privateServerLinkCode=…"><button class="ghost">save</button></form>
+        </div>
+        <div class="line">
+          <div><b>paste .ROBLOSECURITY cookie</b><p class="dim">validates & injects straight into the clone</p></div>
+          <form id="cookieForm">
+            <select id="cookieSlot" style="width:90px"><option value="1">slot 1</option><option value="2">slot 2</option><option value="3">slot 3</option><option value="4">slot 4</option></select>
+            <input id="cookieVal" class="wide-input" type="password" autocomplete="off" placeholder="_|WARNING:-DO-NOT-SHARE-THIS...">
+            <button class="go" type="submit">inject</button>
+          </form>
+        </div>
+        <div class="line">
+          <div><b>delta key link</b><p class="dim">opens platoboost in chrome, clicks continue to lootlabs, then copies & enters the key</p></div>
+          <div class="keyrow">
+            <select id="keySlot" aria-label="clone" style="width:90px"><option value="1">slot 1</option><option value="2">slot 2</option><option value="3">slot 3</option><option value="4">slot 4</option></select>
+            <button id="autoKey" class="go" type="button">auto key</button>
+            <button id="grabKey" class="ghost" type="button">get key link</button>
+          </div>
+        </div>
+        <div id="keylinkOut" class="keyrow hidden">
+          <a id="keyOpen" class="pill" target="_blank" rel="noopener noreferrer"></a>
+          <button id="keyCopy" class="quiet" type="button">copy</button>
+        </div>
+        <div class="line">
+          <div><b>enter delta key</b><p class="dim">one key is enough: the other clones that wait are restarted and take it too</p></div>
+          <form id="keyForm">
+            <input id="keyVal" class="wide-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="KEY_…" aria-label="delta key">
+            <button id="enterKey" class="go" type="submit">enter key</button>
+          </form>
+        </div>
+        <p id="keyStatus" class="dim" role="status" aria-live="polite"></p>
+        <div class="line">
+          <div><b>discord pings</b><p id="alertStatus" class="dim">pings you every 5 minutes while a clone is down</p></div>
+          <div class="keyrow">
+            <button id="alertTest" class="quiet" type="button">send a test</button>
+            <button id="alertOn" class="switch" type="button" role="switch" aria-checked="false" aria-label="discord pings"><i></i></button>
+          </div>
+        </div>
+        <form id="alertForm" class="keyrow">
+          <input id="alertHook" class="wide-input" type="password" autocomplete="off" placeholder="discord webhook link" aria-label="discord webhook link">
+          <input id="alertUser" type="text" inputmode="numeric" autocomplete="off" placeholder="your discord user id" aria-label="your discord user id">
+          <button class="go" type="submit">save</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="log">
+    <div class="head"><h2>log</h2></div>
+    <ol id="log" class="log"></ol>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<template id="card">
+  <article class="card account">
+    <div class="head"><h2 class="name"></h2><span class="role"></span><span class="chip"></span></div>
+    <p class="doing"></p><p class="why dim"></p>
+    <div class="goal">
+      <div class="between"><span class="goalname"></span><span class="eta"></span></div>
+      <div class="track"><i></i></div>
+      <div class="needs"></div>
+      <p class="next"></p>
+    </div>
+    <dl class="stats"><div><dt>honey an hour</dt><dd class="pace"></dd></div><div><dt>honey</dt><dd class="honey"></dd></div><div><dt>clone</dt><dd class="pkg"></dd></div><div><dt>memory</dt><dd class="mb"></dd></div></dl>
+    <div class="badge-row"></div>
+    <div class="buttons">
+      <button data-act="launch" class="go">join</button>
+      <button data-cmd="stop" class="ghost">pause</button>
+      <button data-act="restart" class="ghost">restart</button>
+      <button data-act="stop" class="ghost">stop</button>
+      <button data-signin="1" class="ghost">sign in</button>
+      <details class="more"><summary>account</summary>
+        <div class="line"><span>enabled in watchdog</span><button class="switch enabledSw" type="button" role="switch"><i></i></button></div>
+        <div class="line"><span>role</span><select class="setrole"><option>main</option><option>developing</option><option>starter</option><option>fresh</option><option>alt</option></select></div>
+        <div class="line"><span>private server link</span><form class="vipForm"><input class="vipInput" type="password" placeholder="optional per-slot link"><button class="ghost">save</button></form></div>
+      </details>
+    </div>
+  </article>
+</template>
+<script src="/app.js"></script>
+</body>
+</html>

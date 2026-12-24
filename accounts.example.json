@@ -1,0 +1,60 @@
+{
+  "delta": {
+    "android_page": "https://delta.filenetwork.vip/android.html",
+    "download_dir": "/sdcard/Download",
+    "package_prefix": "com.roblox.clien"
+  },
+  "display": {
+    "width": 720,
+    "height": 1280,
+    "density": 200
+  },
+  "supervisor": {
+    "port": 8775,
+    "silent_seconds": 180,
+    "memory_rejoin_mb": 2300,
+    "oom_score_adj": -500
+  },
+  "accounts": [
+    {
+      "slot": 1,
+      "name": "account1",
+      "role": "main",
+      "userId": 0,
+      "pkg": "com.roblox.clien1",
+      "enabled": true,
+      "vipLink": "https://www.roblox.com/games/1537690962?privateServerLinkCode=REPLACE_ME",
+      "cookie": ""
+    },
+    {
+      "slot": 2,
+      "name": "account2",
+      "role": "alt",
+      "userId": 0,
+      "pkg": "com.roblox.clien2",
+      "enabled": false,
+      "vipLink": "https://www.roblox.com/games/1537690962?privateServerLinkCode=REPLACE_ME",
+      "cookie": ""
+    },
+    {
+      "slot": 3,
+      "name": "account3",
+      "role": "alt",
+      "userId": 0,
+      "pkg": "com.roblox.clien3",
+      "enabled": false,
+      "vipLink": "https://www.roblox.com/games/1537690962?privateServerLinkCode=REPLACE_ME",
+      "cookie": ""
+    },
+    {
+      "slot": 4,
+      "name": "account4",
+      "role": "alt",
+      "userId": 0,
+      "pkg": "com.roblox.clien4",
+      "enabled": false,
+      "vipLink": "https://www.roblox.com/games/1537690962?privateServerLinkCode=REPLACE_ME",
+      "cookie": ""
+    }
+  ]
+}
