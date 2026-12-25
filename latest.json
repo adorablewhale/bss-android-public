@@ -1,12 +1,12 @@
 {
- "version": "0.3.3",
- "sha256": "ca652845f5832a8f139f532e8e10efa472bebb265b2f5ce2952d5fd48b7fdb7e",
- "size": 332904,
- "url": "https://github.com/adorablewhale/bss-android-public/releases/download/v0.3.3/bss-helper.zip",
+ "version": "0.3.4",
+ "sha256": "ebb733c0f47479e596aa109c326fa4063709251a78aff0d75b4175a00bd6e97c",
+ "size": 333785,
+ "url": "https://github.com/adorablewhale/bss-android-public/releases/download/v0.3.4/bss-helper.zip",
  "notes": [
-  "the helper runs without a black window now: an icon near the clock, a switch to start with windows, and a message when you are needed",
-  "ugphone: tailscale is set to start on boot automatically when installed, and ugphone is no longer asked to restart for windows",
-  "the helper runs at lower cpu priority on windows so games always come first"
+  "ugphone: your vpn is left alone. 0.3.3 made tailscale the always-on vpn when it was installed: \"put it back as it was\" in the settings undoes that",
+  "the helper runs below your games now. in 0.3.3 that didn't work, and nothing said so. bluestacks and your browser start as usual",
+  "the readme says what the log holds, and how to close the helper for good"
  ],
- "phone": "0.3.3"
+ "phone": "0.3.4"
 }
