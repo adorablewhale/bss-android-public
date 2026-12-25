@@ -2,12 +2,13 @@ import json
 import os
 import platform
 import re
+import secrets
 import shlex
 import shutil
 import subprocess
 import threading
 import time
-VERSION = '0.3.0'
+VERSION = '0.3.1'
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _HOME = os.path.expanduser('~')
 if _HOME == '/' and os.path.isdir('/data/data/com.termux/files/home'):
@@ -88,6 +89,7 @@ SU_WAYS = (['su', '-c'], ['su', '0', 'sh', '-c'], ['su', 'root', 'sh', '-c'])
 ADB_HERE = '127.0.0.1:5555'
 LOOK_AGAIN = 60
 OVER_ADB = 'su, over adb'
+SU_TAKES = 3000
 _way: tuple[str, list[str], float] = ('', [], 0.0)
 _WAY_LOCK = threading.Lock()
 
@@ -152,9 +154,23 @@ def root_command(cmd: str, raw: bool=False) -> tuple[list[str], dict | None]:
         return ([*way[:-1], 'exec-out' if raw else 'shell', cmd], None)
     return ([*way, cmd], root_env() or _su_env())
 
+def _run_from_file(cmd: str, check: bool, timeout: int) -> subprocess.CompletedProcess:
+    path = os.path.join(DATA_DIR, 'work', f'root-{secrets.token_hex(6)}.sh')
+    write_private(path, cmd + '\n')
+    try:
+        args, env = root_command(f'/system/bin/sh {shlex.quote(path)}')
+        return _run(args, cmd, check, timeout, env)
+    finally:
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+
 def run_root(cmd: str, check: bool=False, timeout: int=30) -> subprocess.CompletedProcess:
     if is_android():
         args, env = root_command(cmd)
+        if args[0] == 'su' and len(cmd.encode('utf-8')) > SU_TAKES:
+            return _run_from_file(cmd, check, timeout)
         return _run(args, cmd, check, timeout, env)
     return run_sh(f'su -c {shlex.quote(cmd)}', check=check, timeout=timeout)
 

@@ -2,6 +2,11 @@
 
 what changed for people who use bss android and its helper, the newest first. the script has a list of its own.
 
+## 0.3.1 - 2026-12-24
+- ugphone: the setup from the pc stopped with "root said no" although the phone has root. it finds it now
+- ugphone: delta didn't get the script's loader at the first setup, and the setup ended with "something is still missing"
+- a file that couldn't be written on the phone is said now, before it counted as done
+
 ## 0.3.0 - 2026-12-24
 - bluestacks works too: one switch in its settings, and the helper on your pc does the rest. no root, no terminal
 - the helper asks once where your games run, bluestacks or ugphone, and then shows only what belongs to it

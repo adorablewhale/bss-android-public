@@ -147,7 +147,9 @@ def _write_text_file(path: str, text: str):
         import base64
         b64 = base64.b64encode(text.encode('utf-8')).decode('ascii')
         folder, new, old = (shlex.quote(p) for p in (parent, path + '.tmp', path))
-        run_root(f"mkdir -p {folder} && echo '{b64}' | base64 -d > {new} && mv -f {new} {old}")
+        done = run_root(f"mkdir -p {folder} && echo '{b64}' | base64 -d > {new} && mv -f {new} {old} && echo written")
+        if not done.stdout.strip().endswith('written'):
+            raise OSError(f"{path} couldn't be written: {(done.stderr or done.stdout).strip()[-200:] or f'root ended with {done.returncode}'}")
 
 def sync_autoexec(build: str | None=None) -> dict:
     source = os.path.join(REPO_DIR, 'autoexec', 'bss_loader.luau')

@@ -8,7 +8,7 @@ FILES = '/data/data/com.termux/files'
 HOME = f'{FILES}/home'
 WITH_ROOT, WITHOUT = ('/data/local/tmp/bss', '/sdcard/Download/bss')
 ROOT_WORDS = {'none': 'this phone has no root, and the phone part needs it', 'denied': 'root said no. allow "shell" in the phone\'s root app and try again', 'slow': 'the phone took too long. look at its screen: root may be asking there', 'gone': "the phone isn't connected over adb"}
-STEP_DOWN = f'T={FILES}; U=$(stat -c %u $T/home); G=$(grep "^{TERMUX} " /data/system/packages.list | cut -d" " -f6); case "$G" in ""|none) G=3003;; esac\nfor W in "$T/usr/bin/setpriv --reuid=$U --regid=$U --groups=$G" "$T/usr/bin/chroot --userspec=$U:$U --groups=$G /"; do\n[ "$($W /system/bin/id -u 2>/dev/null)" = "$U" ] && exec $W /system/bin/sh -c "$C"; done\nexec su $U -c "$C"'
+STEP_DOWN = f'T={FILES}; U=$(stat -c %u $T/home); G=$(grep "^{TERMUX} " /data/system/packages.list | cut -d" " -f6); case "$G" in ""|none) G=3003;; esac\ncase "$(stat -c %a /system/xbin 2>/dev/null)" in *[0246]) G=$G,2000;; esac\nfor W in "$T/usr/bin/setpriv --reuid=$U --regid=$U --groups=$G" "$T/usr/bin/chroot --userspec=$U:$U --groups=$G /"; do\n[ "$($W /system/bin/id -u 2>/dev/null)" = "$U" ] && exec $W /system/bin/sh -c "$C"; done\nexec su $U -c "$C"'
 AS_IN_TERMUX = f'T={FILES}\nexport HOME=$T/home PREFIX=$T/usr TMPDIR=$T/usr/tmp LANG=en_US.UTF-8 TERM=dumb PATH="$T/usr/bin:$PATH:/system/bin:/system/xbin"\nunset LD_LIBRARY_PATH\nfor so in libtermux-exec-ld-preload.so libtermux-exec.so; do [ -f $T/usr/lib/$so ] && export LD_PRELOAD=$T/usr/lib/$so && break; done\ncd $HOME || exit 1\n'
 
 class Stop(LookupError):
