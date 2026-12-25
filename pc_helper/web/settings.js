@@ -299,6 +299,9 @@
     const me = now.me;
     value('way', NAME[now.way]);
     text($('#wayNow'), stacks() ? 'your games run in bluestacks, on this pc. every account has a window of its own' : 'your games run on ugphone, in the cloud. every account has a copy of roblox of its own there');
+    show($('#set-start'), !!(o.shortcut || o.tray)); show($('#shortcutGo'), o.shortcut !== 'yes'); show($('#shortcutWords').closest('.line'), !!o.shortcut);
+    value('start', [o.shortcut === 'yes' ? 'on the desktop' : o.shortcut && 'no shortcut yet', o.tray && o.tray.windows && 'with windows'].filter(Boolean).join(', '));
+    if (o.shortcut) text($('#shortcutWords'), o.shortcut === 'yes' ? 'it is on your desktop, "bss helper". a double click starts the helper' : 'puts "bss helper" on your desktop. a double click starts the helper then');
     const differs = !!me.site_way && me.site_way !== NAME[now.way];
     show($('#siteWay'), differs);
     if (differs) text($('#siteWords'), `on beeswarm67.sbs you said ${me.site_way === 'pc' ? 'that you play with an executor on the pc' : me.site_way}, so its pages show you that`);

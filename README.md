@@ -35,7 +35,7 @@ a game takes about 1.6 gb of memory, on top of what android itself needs.
 
 1. unpack the zip into a folder that stays, open **run_pc_helper**. windows may warn you, because i didn't pay anybody to sign it. the files are plain text, so you can look into them first.
 2. it is written in python. when your pc has none, or one older than 3.10, it gets its own from [python.org](https://www.python.org/downloads/): 12 mb, for the helper alone, nothing else on your pc changes.
-3. a page opens. only your own pc can open it. the black window beside it is the helper, and it ends when you close that.
+3. a page opens. only your own pc can open it. the black window closes by itself then: the helper goes on without one, and its icon near the clock opens the page and ends it.
 4. say where your games run, log in with discord, and take the next step it shows. every step in words, also what comes after: [bluestacks](https://beeswarm67.sbs/guides/bluestacks), [ugphone](https://beeswarm67.sbs/guides/ugphone).
 
 you need a discord account, and roblox accounts you could do without: scripts are against roblox's rules, and an account can get banned for it.

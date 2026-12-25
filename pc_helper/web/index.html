@@ -205,16 +205,23 @@
     <button id="reportDelete" class="act" type="button">delete what was sent</button>
   </div></details>
 
+  <details id="set-start" name="settings" hidden><summary><span>starting the helper</span><small class="value"></small></summary><div>
+    <div class="line"><div><h3>a shortcut on the desktop</h3><p id="shortcutWords" class="dim"></p></div><button id="shortcutGo" class="act" type="button">put it there</button></div>
+    <div class="line tray" hidden><div><h3 id="trayName">start with windows</h3><p class="dim">the helper is there as soon as you sign in to windows, without a page. its icon is near the clock, behind the small arrow there</p></div><button id="trayWindows" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="trayName"></button></div>
+    <div class="line tray" hidden><div><h3 id="messagesName">messages near the clock</h3><p class="dim" data-in-phone="only when you are needed and this page isn't open: delta wants its key, an account is logged out, the phone is gone" data-in-stacks="only when you are needed and this page isn't open: delta wants its key, an account is logged out"></p><p id="messagesOff" class="soft" hidden>notifications are off in the settings of windows, so none can be seen</p></div><button id="trayMessages" class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="messagesName"></button></div>
+  </div></details>
   <details id="set-careful" name="settings"><summary><span>careful</span><small>start or set up again</small></summary><div>
     <div class="line"><div><h3 data-in-phone="the part of bss on the phone" data-in-stacks="looking after the windows"></h3>
       <p class="dim" data-in-phone="the games stay open meanwhile, but nobody looks after them. setting it up again also brings the newest files, your accounts stay" data-in-stacks="the games stay open meanwhile. setting them up again puts delta and bss into every open window once more, your accounts stay"></p></div>
       <div class="row"><button id="startDaemon" class="act" type="button" data-in-phone="start it again" data-in-stacks="begin anew"></button><button id="setupAgain" class="act" type="button" data-in-phone="set the phone up again" data-in-stacks="set the windows up again"></button></div></div>
     <div class="line"><div><h3>this helper</h3><p class="dim">it closes and starts once more. the games stay open</p></div><button id="restart" class="act" type="button">start the helper again</button></div>
+    <div class="line tray" hidden><div><h3>close the helper</h3><p id="quitWords" class="dim"></p></div><button id="quit" class="act" type="button">close it</button></div>
   </div></details>
 
   <details id="set-log" name="settings"><summary><span>what happened</span><small class="value"></small></summary><div>
     <p id="noLog" class="dim">nothing yet since the helper was started</p>
     <ol id="log" class="log"></ol>
+    <p id="logFile" class="dim tray" hidden></p>
   </div></details>
 
   </div>
@@ -275,6 +282,7 @@
 <script src="/connection.js"></script>
 <script src="/settings.js"></script>
 <script src="/reports.js"></script>
+<script src="/tray.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

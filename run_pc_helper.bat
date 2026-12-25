@@ -18,6 +18,7 @@ setlocal enabledelayedexpansion
   set "PY="
   set "OLD="
   set "NEXT="
+  set "SHOW="
   set "NEW="
   set "CODE=1"
   for %%p in ("python" "py -3" "python3") do if not defined PY %%~p -c "import sys; sys.exit(sys.version_info[:2] < (3, 10))" >nul 2>nul && set "PY=%%~p"
@@ -77,29 +78,58 @@ setlocal enabledelayedexpansion
     echo.
   ) else (
     set "BSS_HELPER_BAT=1"
-    !PY! -m pc_helper.server %*
-    set "CODE=!errorlevel!"
-    rem 75: another version is in place, or the page asked for a restart
-    if "!CODE!"=="75" (
-      set "NEXT=1"
-    ) else if not "!CODE!"=="0" if exist ".update\untried" (
-      echo.
-      echo   the new version doesn't run on this pc. the one before it comes back.
-      echo.
-      move /y ".update\untried" ".update\swapping" >nul
-      set "NEXT=1"
-    ) else (
-      echo.
-      echo   the helper has stopped, and what stands above says why. close this window and start run_pc_helper once more.
-      echo   it stops again? get the zip anew and unpack it over this folder, your settings stay.
-      echo.
+    rem the helper runs without this window: pc_helper/start.py starts this file once more, hidden, and ends with 0 as soon as the page answers.
+    rem 2 is hidden and started again. when the version that is there now is one from before the tray, it lives in a window and gets one
+    if "!BSS_HELPER_HIDDEN!"=="2" "%SystemRoot%\System32\findstr.exe" /m /l /c:"start.hidden" "pc_helper\server.py" >nul 2>nul || set "SHOW=1"
+    if not defined SHOW (
+      !PY! -m pc_helper.server %*
+      set "CODE=!errorlevel!"
+      set "THEN=!CODE!"
+      if not "!CODE!"=="0" if not "!CODE!"=="75" (
+        set "THEN=stopped"
+        if defined BSS_HELPER_HIDDEN set "THEN=show"
+        if exist ".update\untried" set "THEN=back"
+        rem hidden, and the window that waits for it is still there: that one does what has to be done
+        if "!BSS_HELPER_HIDDEN!"=="1" if not exist "!BSS_HELPER_UP!" set "THEN=leave"
+      )
+      rem 75: another version is in place, or the page asked for a restart
+      if "!THEN!"=="75" set "NEXT=1"
+      if "!THEN!"=="back" (
+        echo.
+        echo   the new version doesn't run on this pc. the one before it comes back.
+        echo.
+        move /y ".update\untried" ".update\swapping" >nul
+        set "NEXT=1"
+      )
+      if "!THEN!"=="show" (
+        set "BSS_HELPER_FELL=1"
+        set "SHOW=1"
+      )
+      if "!THEN!"=="stopped" (
+        echo.
+        echo   the helper has stopped, and what stands above says why. close this window and start run_pc_helper once more.
+        echo   it stops again? get the zip anew and unpack it over this folder, your settings stay.
+        echo.
+      )
     )
+  )
+  rem the same before the next one starts: after the way back in the settings its batch file is an old one too, and can't know
+  if defined NEXT if defined BSS_HELPER_HIDDEN "%SystemRoot%\System32\findstr.exe" /m /l /c:"start.hidden" "pc_helper\server.py" >nul 2>nul || set "SHOW=1"
+  if defined SHOW (
+    set "BSS_HELPER_HIDDEN="
+    set "BSS_HELPER_AGAIN=1"
+    start "bss helper" "%SystemRoot%\System32\cmd.exe" /d /s /c "".\%~nx0" %*"
+    exit /b 0
   )
   if defined NEXT (
     set "BSS_HELPER_AGAIN=1"
-    ".\%~nx0" %*
+    if defined BSS_HELPER_HIDDEN (
+      set "BSS_HELPER_HIDDEN=2"
+      ".\%~nx0" %* >nul 2>nul
+    ) else ".\%~nx0" %*
     exit /b
   )
-  pause
+  if "!CODE!"=="0" exit /b 0
+  if not defined BSS_HELPER_HIDDEN pause
   exit /b !CODE!
 )

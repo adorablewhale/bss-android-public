@@ -17,7 +17,7 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 from bss_android import __version__, common
 from bss_android.common import PUBLIC_BUILD
-from pc_helper import bluestacks, key_page, setup
+from pc_helper import bluestacks, key_page, logfile, setup, start
 from pc_helper.connection import Connection
 from pc_helper.get_key import GetKey
 from pc_helper.browsers import choices as browser_choices, default_browser, open_page, pick_browser as resolve_browser, signin_browser
@@ -261,6 +261,7 @@ class Helper:
                 at -= 1
             self.logs.insert(at, line)
             del self.logs[:-200]
+        logfile.hear(who, told or what, ago)
         if self.reports:
             self.reports.hear(who, told or what, ago)
 
@@ -705,7 +706,7 @@ def bind_server(port: int, handler) -> HelperServer:
             return HelperServer(('127.0.0.1', port), handler)
         except OSError:
             continue
-    raise SystemExit(f"[bss-android helper] the page can't open, because something else on this pc sits in its place (port {port}). another black window of the helper? close that one and start this again. there is none? restart the pc. or start it with --port {port + 1}, then the page is there")
+    raise SystemExit(f"[bss-android helper] the page can't open, because something else on this pc sits in its place (port {port}). another helper? close it with quit in the menu of its icon near the clock, an older one by its black window, and start this again. there is none? restart the pc. or start it with --port {port + 1}, then the page is there")
 
 def login_and_updates(log) -> tuple:
     try:
@@ -745,28 +746,49 @@ def main():
         args.phone, wrong = tidy_url(args.phone)
         if wrong:
             raise SystemExit(f'[bss-android helper] {wrong}')
+    if start.needed():
+        sys.exit(start.begin(args.port, sys.argv[1:], page=not args.no_browser))
+    alone = start.hidden()
+    if os.name == 'nt':
+        try:
+            import ctypes
+            k32 = ctypes.windll.kernel32
+            k32.SetPriorityClass(k32.GetCurrentProcess(), 16384)
+        except Exception:
+            pass
+    if alone:
+        logfile.begin(args.port)
     phone = Phone(Settings(), args.phone, args.adb)
     srv = make_server(args.port, phone)
+    icon = None
     if srv.helper.reports:
         srv.helper.reports.crashes()
     threading.Thread(target=srv.helper.follow, daemon=True).start()
     port = srv.server_address[1]
     url = f'http://127.0.0.1:{port}'
-    print(f'[bss-android helper] the page is on {url}. nothing has to be typed here\n[bss-android helper] keep this window open: the page ends with it, and so does looking after games in bluestacks')
-    if not args.no_browser and os.environ.get('BSS_HELPER_AGAIN') != '1' and (not open_page(url)):
+    if alone:
+        from pc_helper import tray
+        logfile.current.helper = srv.helper
+        print(f'{logfile.BEGINS}{VERSION}, its page is on port {port}')
+        icon = tray.begin(srv.helper, port)
+    else:
+        print(f'[bss-android helper] the page is on {url}. nothing has to be typed here\n[bss-android helper] keep this window open: the page ends with it, and so does looking after games in bluestacks')
+    if not alone and (not args.no_browser) and (os.environ.get('BSS_HELPER_AGAIN') != '1') and (not open_page(url)):
         print(f'[bss-android helper] open {url} in your browser')
     try:
         srv.serve_forever()
     except KeyboardInterrupt:
         pass
     finally:
+        if icon:
+            icon.close()
         srv.server_close()
         for part in (srv.helper.reports, srv.helper.site, srv.helper.updater):
             if part:
                 part.close()
         phone.close()
     if srv.helper.replaced:
-        print('[bss-android helper] the helper was started once more and runs in the other window now. this one can be closed')
+        print('[bss-android helper] the helper was started once more, and that one goes on' + ('' if alone else '. this window can be closed'))
     if srv.helper.again and os.environ.get('BSS_HELPER_BAT') == '1':
         sys.exit(RESTART)
     if srv.helper.again:

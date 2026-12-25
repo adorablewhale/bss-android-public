@@ -8,6 +8,7 @@ from .common import DATA_DIR, DELTA_DIR, FAR, MAX_CLONES, PUBLIC_BUILD, rights, 
 from .delta_key import CHROME_LINKS, DeltaPhone
 DELTA_CONFIG_PATH = f'{DELTA_DIR}/Internals/Settings/.deltaconfig.json'
 BEFORE_PATH = os.path.join(DATA_DIR, 'phone-before.json')
+TAILSCALE_PKG = 'com.tailscale.ipn'
 DEFAULT_DELTA_CONFIG = {'FocusBlur': True, 'ScriptImages': True, 'FPSCap': '60', 'SelectedUI': 'OLD', 'AntiAFK': False, 'ConsoleRedirection': True, 'ShowStats': True, 'AutoExecute': True, 'Sidebar': True, 'Theme': 'Default', 'LocaleId': 'en'}
 WINDOWS = (('global', 'enable_freeform_support', '1'), ('global', 'force_resizable_activities', '1'))
 CALM = (('global', 'window_animation_scale', '0'), ('global', 'transition_animation_scale', '0'), ('global', 'animator_duration_scale', '0'))
@@ -111,10 +112,19 @@ def boot_id() -> str:
             return f.read().strip()
     except OSError:
         return (run_root(f'cat {path}').stdout or '').strip()
+_built_in: list[bool] = []
+
+def windows_built_in() -> bool:
+    if not _built_in:
+        r = run_root('pm list features')
+        if 'feature:' not in (r.stdout or ''):
+            return False
+        _built_in.append('android.software.freeform_window_management' in r.stdout)
+    return _built_in[0]
 
 def restart_first() -> bool:
     at = _before().get('windows_since')
-    return bool(at) and at == boot_id()
+    return bool(at) and at == boot_id() and (not windows_built_in())
 
 def apply_optimizations(cfg: dict) -> dict:
     if FAR:
@@ -149,9 +159,41 @@ def apply_optimizations(cfg: dict) -> dict:
     if len(was) > known:
         write_private(BEFORE_PATH, json.dumps(was, indent=2) + '\n')
     res = run_root('; '.join(cmds or ['true']))
+    ts_res = ensure_tailscale_autostart()
+    if ts_res.get('changed'):
+        changed.append('tailscale starts on boot')
     delta_res = ensure_delta_config()
     w, h, dpi = display(cfg, fresh=True)
-    return {'ok': res.returncode == 0 and delta_res['ok'], 'display': f'{w}x{h}@{dpi}dpi', 'changed': changed, 'restart_phone': restart_first(), 'deltaConfig': delta_res, 'stderr': res.stderr.strip()}
+    return {'ok': res.returncode == 0 and delta_res['ok'], 'display': f'{w}x{h}@{dpi}dpi', 'changed': changed, 'restart_phone': restart_first(), 'deltaConfig': delta_res, 'tailscale': ts_res, 'stderr': res.stderr.strip()}
+
+def ensure_tailscale_autostart(root=None) -> dict:
+    if FAR:
+        return {'ok': True, 'installed': False, 'changed': False}
+    root = root or run_root
+    pkg = root(f'pm path {TAILSCALE_PKG} 2>/dev/null').stdout or ''
+    if 'package:' not in pkg:
+        return {'ok': True, 'installed': False, 'changed': False}
+    cur_app = (root('settings get secure always_on_vpn_app 2>/dev/null').stdout or '').strip() or 'null'
+    cur_lock = (root('settings get secure always_on_vpn_lockdown 2>/dev/null').stdout or '').strip() or 'null'
+    if cur_app not in ('null', '', TAILSCALE_PKG):
+        return {'ok': True, 'installed': True, 'changed': False, 'skipped': f'another always-on vpn is set ({cur_app})'}
+    was = _before()
+    known = len(was)
+    cmds = []
+    changed = False
+    if cur_app != TAILSCALE_PKG:
+        was.setdefault('secure/always_on_vpn_app', cur_app)
+        cmds.append(f'settings put secure always_on_vpn_app {TAILSCALE_PKG}')
+        changed = True
+    if cur_lock != '0':
+        was.setdefault('secure/always_on_vpn_lockdown', cur_lock)
+        cmds.append('settings put secure always_on_vpn_lockdown 0')
+        changed = True
+    cmds.extend([f'dumpsys deviceidle whitelist +{TAILSCALE_PKG} >/dev/null 2>&1 || true', f'cmd appops set {TAILSCALE_PKG} RUN_IN_BACKGROUND allow >/dev/null 2>&1 || true', f'cmd appops set {TAILSCALE_PKG} RUN_ANY_IN_BACKGROUND allow >/dev/null 2>&1 || true'])
+    if len(was) > known:
+        write_private(BEFORE_PATH, json.dumps(was, indent=2) + '\n')
+    res = root('; '.join(cmds))
+    return {'ok': res.returncode == 0, 'installed': True, 'changed': changed}
 
 def restore(only: tuple | None=None) -> dict:
     was = _before()
@@ -163,9 +205,9 @@ def restore(only: tuple | None=None) -> dict:
         if old is None:
             continue
         old = str(old)
-        if table in ('global', 'system') and old == 'null':
+        if table in ('global', 'system', 'secure') and old == 'null':
             cmds.append(f'settings delete {table} {n}')
-        elif table in ('global', 'system') and re.fullmatch('-?[\\d.]+', old):
+        elif table in ('global', 'system', 'secure') and re.fullmatch('[\\w.\\-]+', old):
             cmds.append(f'settings put {table} {n} {old}')
         elif table == 'wm' and re.fullmatch('reset|\\d+(x\\d+)?', old):
             cmds.append(f'wm {n} {old}')

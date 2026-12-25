@@ -2,6 +2,11 @@
 
 what changed for people who use bss android and its helper, the newest first. the script has a list of its own.
 
+## 0.3.3 - 2026-12-25
+- the helper runs without a black window now: an icon near the clock, a switch to start with windows, and a message when you are needed
+- ugphone: tailscale is set to start on boot automatically when installed, and ugphone is no longer asked to restart for windows
+- the helper runs at lower cpu priority on windows so games always come first
+
 ## 0.3.2 - 2026-12-24
 - the helper asks once whether it may send its cleaned log to help fix what goes wrong on your pc, with a switch in settings and a button to delete what was sent
 
