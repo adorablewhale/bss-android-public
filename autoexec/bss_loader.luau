@@ -11,7 +11,7 @@ if game.PlaceId ~= MAIN and game.GameId ~= GAME then return end
 
 local other = _G.BSSAndroid
 if type(other) == "table" and not other.quiet and os.time() - (tonumber(other.at) or 0) < 30 then return end -- the first one still works
-local me = { at = os.time(), state = "waiting", detail = "" }
+local me = { at = os.time(), state = "waiting", detail = "", trips = true } -- trips: it starts the script in the hive hub too (src/hub.lua Tr.Home asks for that)
 _G.BSSAndroid = me
 
 if not game:IsLoaded() then game.Loaded:Wait() end
@@ -69,6 +69,14 @@ local function lost()
     return type(info) == "table" and { code = info.code } or nil
 end
 
+-- the script goes to the hive hub by itself when it pays, and writes down until when it may stay (src/hub.lua). somebody who walks in there by hand has no such note
+local HUB = 15579077077
+local function trip()
+    local t = game.PlaceId == HUB and read("hub-trip.json")
+    return t and t.to ~= "brick" and (tonumber(t.untilUtc) or 0) > os.time() and t or nil
+end
+local sent = trip() ~= nil
+
 -- the starter's own two windows
 local function question()
     for _, where in ipairs({ function() return gethui() end, function() return game:GetService("CoreGui") end, function() return player:FindFirstChild("PlayerGui") end }) do
@@ -115,8 +123,10 @@ local function presence()
     me.at = os.time()
     local over
     if away then
-        -- an account that was farming is fetched after a moment, somebody who went there to play is left alone for half an hour
-        over = os.clock() - arrived > ((kept.farming == true and managed()) and 20 or 1800)
+        -- an account that was farming is fetched after a moment, somebody who went there to play is left alone for half an hour. on a trip of its own it stays
+        -- as long as the script says, and not when the script does not come up there
+        local wait = (kept.farming == true and managed()) and 20 or 1800
+        if sent then over = not trip() or not m and os.clock() - arrived > 300 else over = os.clock() - arrived > wait end
     end
     local p = {
         utc = DateTime.now().UnixTimestampMillis / 1000, userId = player.UserId, name = player.Name, jobId = game.JobId, root = root, edition = "public",
@@ -132,7 +142,7 @@ local function presence()
         local s = m.state
         p.version, p.running, p.phase, p.job, p.field, p.doing = m.version, s.enabled == true, s.phase, s.job, s.field, s.current
         p.safe = not m.busy and not m.activeCommand and not s.job and s.phase ~= "converting"
-        if not gone and not away then remember(s.desiredRunning == true or s.enabled == true, m.version) end
+        if not gone and (not away or sent) then remember(s.desiredRunning == true or s.enabled == true, m.version) end
         -- `teleporting`: the script is on it by itself, and bss on this phone keeps off for up to three minutes (LEFT_WAIT). newer scripts leave the rejoin to bss
         -- on this phone and say so with `refused`, older ones when roblox lets nobody in that way, as with private servers. then it steps in at once
         local r = m.Reconnect
@@ -147,7 +157,7 @@ task.spawn(function()
         task.wait(5)
     end
 end)
-if game.PlaceId ~= MAIN then return status("away", PLACES[game.PlaceId]) end -- bss only plays in the main place
+if game.PlaceId ~= MAIN and not sent then return status("away", PLACES[game.PlaceId]) end -- bss only plays in the main place, and in the hive hub when it went there itself
 
 -- after a rejoin the public script comes up paused. it takes this note as the word of its own rejoin and then asks its settings (extras, auto rejoin)
 local function resume()

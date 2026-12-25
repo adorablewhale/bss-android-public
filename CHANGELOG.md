@@ -2,6 +2,9 @@
 
 what changed for people who use bss android and its helper, the newest first. the script has a list of its own.
 
+## 0.3.5 - 2026-12-25
+- hive hub: from the next version of the script on it goes there by itself for its quests and the free sticker. this version starts the script there too and brings the account back when it is done
+
 ## 0.3.4 - 2026-12-25
 - ugphone: your vpn is left alone. 0.3.3 made tailscale the always-on vpn when it was installed: "put it back as it was" in the settings undoes that
 - the helper runs below your games now. in 0.3.3 that didn't work, and nothing said so. bluestacks and your browser start as usual

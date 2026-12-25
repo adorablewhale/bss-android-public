@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import threading
 import time
-VERSION = '0.3.4'
+VERSION = '0.3.5'
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _HOME = os.path.expanduser('~')
 if _HOME == '/' and os.path.isdir('/data/data/com.termux/files/home'):
