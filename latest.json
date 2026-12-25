@@ -1,12 +1,10 @@
 {
- "version": "0.3.1",
- "sha256": "5a42ed683677850b21ee15d3bb1b3c6ebb1ecdbd4db45faed3ba12dc49b6611b",
- "size": 274883,
- "url": "https://github.com/adorablewhale/bss-android-public/releases/download/v0.3.1/bss-helper.zip",
+ "version": "0.3.2",
+ "sha256": "63b1a591e46715f925727b115e660cbaed199a7a7953ee61a7929065d51242ad",
+ "size": 284564,
+ "url": "https://github.com/adorablewhale/bss-android-public/releases/download/v0.3.2/bss-helper.zip",
  "notes": [
-  "ugphone: the setup from the pc stopped with \"root said no\" although the phone has root. it finds it now",
-  "ugphone: delta didn't get the script's loader at the first setup, and the setup ended with \"something is still missing\"",
-  "a file that couldn't be written on the phone is said now, before it counted as done"
+  "the helper asks once whether it may send its cleaned log to help fix what goes wrong on your pc, with a switch in settings and a button to delete what was sent"
  ],
- "phone": "0.3.1"
+ "phone": "0.3.2"
 }
