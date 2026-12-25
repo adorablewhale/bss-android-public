@@ -1,27 +1,12 @@
 {
- "version": "0.3.0",
- "sha256": "e87b68b8efe9d6115f1221573c7a98845619d8df0c16e263b5c73825e2041d46",
- "size": 274500,
- "url": "https://github.com/adorablewhale/bss-android-public/releases/download/v0.3.0/bss-helper.zip",
+ "version": "0.3.1",
+ "sha256": "5a42ed683677850b21ee15d3bb1b3c6ebb1ecdbd4db45faed3ba12dc49b6611b",
+ "size": 274883,
+ "url": "https://github.com/adorablewhale/bss-android-public/releases/download/v0.3.1/bss-helper.zip",
  "notes": [
-  "bluestacks works too: one switch in its settings, and the helper on your pc does the rest. no root, no terminal",
-  "the helper asks once where your games run, bluestacks or ugphone, and then shows only what belongs to it",
-  "the helper has a page with steps now: it says what is done and what is your turn, from an empty phone to a playing game",
-  "the steps say what to press and where, for somebody who never heard of adb, root or an executor. what you do by hand is told line by line",
-  "one line on the helper's page says whether adb is connected and what the helper does right now",
-  "open that line for the depth: address, android, when it answered last, every window of bluestacks, and the last ten things the helper did and why",
-  "when adb loses the phone the page says since when, what it means and when it tries again, and has a button for it",
-  "no python on your pc? the helper gets its own from python.org at the first start, 12 mb, checked before it is unpacked. nothing to install",
-  "the black window tells what to do when that didn't work, when the zip wasn't unpacked, and when the helper runs already",
-  "log in with discord on beeswarm67.sbs before you use the helper. when the site is down it goes on for a day",
-  "new versions of the helper go in by themselves when nothing is going on, and the games stay open. a switch in the settings lets you decide yourself",
-  "a new version that doesn't run on your pc is taken back, and one press goes back to the one before",
-  "with root the phone's part follows the helper by itself, and so does the loader in bluestacks",
-  "the phone's part answers only the phone itself and your pc over adb. in 0.1 every program in the same network could ask it",
-  "games come back by themselves after a kick, a freeze, home, or when android closed them, and always into your private server",
-  "on the phone you type bss and get a menu, and bss restore puts back every setting of android that was changed",
-  "up to eight copies of roblox on one phone, and it says how many your memory is enough for",
-  "the files are plain python and javascript now, in 0.1 they were packed"
+  "ugphone: the setup from the pc stopped with \"root said no\" although the phone has root. it finds it now",
+  "ugphone: delta didn't get the script's loader at the first setup, and the setup ended with \"something is still missing\"",
+  "a file that couldn't be written on the phone is said now, before it counted as done"
  ],
- "phone": "0.3.0"
+ "phone": "0.3.1"
 }
