@@ -62,6 +62,14 @@
       <ol id="steps" class="steps"></ol>
     </section>
 
+    <section id="report" class="need" aria-labelledby="reportTitle" hidden>
+      <h2 id="reportTitle">may the helper send its log?</h2>
+      <p class="soft">it helps to fix what goes wrong on your pc. without your yes nothing is sent.</p>
+      <dl class="known told"></dl>
+      <div class="both"><button id="reportYes" class="act" type="button">yes, send it</button><button id="reportNo" class="act" type="button">no, don't</button></div>
+      <p class="dim small">you can change this in the settings at any time. there you also read what would be sent, and delete what was sent.</p>
+    </section>
+
     <section id="behind" class="need quiet" aria-label="the part of bss on the phone" hidden><p id="behindWords" class="soft"></p><button id="behindGo" class="press" type="button">update the phone's part</button></section>
     <section id="older" class="need quiet" aria-label="a newer delta" data-only="stacks" hidden><p id="olderWords" class="soft exact"></p><button id="olderGo" class="press" type="button">put the new one in</button></section>
     <section id="news" class="need quiet" aria-label="a new version" hidden><p id="newsWords" class="soft" role="status"></p><button id="newsGo" class="press" type="button">install it</button></section>
@@ -187,6 +195,16 @@
     <button id="logout" class="act" type="button">log out</button>
   </div></details>
 
+  <details id="set-report" name="settings" hidden><summary><span>sending the log</span><small class="value"></small></summary><div>
+    <div class="line"><div><h3 id="reportName">the helper may send its log</h3><p class="dim">it helps to fix what goes wrong on your pc. without your yes nothing is sent.</p></div><button id="reportOn" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="reportName"></button></div>
+    <dl class="known told"></dl>
+    <details id="reportShow" class="hand"><summary>show what would be sent</summary><div>
+      <h3>about this pc</h3><ul id="reportFacts" class="lines" tabindex="0" aria-label="what would be sent about this pc"></ul>
+      <h3>the last lines</h3><ol id="reportLines" class="lines" tabindex="0" aria-label="the last lines as they would be sent"></ol>
+    </div></details>
+    <button id="reportDelete" class="act" type="button">delete what was sent</button>
+  </div></details>
+
   <details id="set-careful" name="settings"><summary><span>careful</span><small>start or set up again</small></summary><div>
     <div class="line"><div><h3 data-in-phone="the part of bss on the phone" data-in-stacks="looking after the windows"></h3>
       <p class="dim" data-in-phone="the games stay open meanwhile, but nobody looks after them. setting it up again also brings the newest files, your accounts stay" data-in-stacks="the games stay open meanwhile. setting them up again puts delta and bss into every open window once more, your accounts stay"></p></div>
@@ -243,12 +261,20 @@
     <div class="line anew"><div><h3>another account</h3><p class="dim">signs somebody else in here. this one leaves the slot</p></div><button data-signin="fresh" class="act" type="button">sign in somebody else</button></div>
   </div></details>
 </template>
+
+<template id="reportWords">
+  <div><dt>what is sent</dt><dd data-in-phone="what the helper did since it was started and what went wrong, with the roblox names of your accounts. the versions of windows, android, delta and this helper, the screen size, your browser's name, how many games are open, whether delta asks for its key and whether a private server is saved. it goes to beeswarm67.sbs and stands there under your discord name, so it is known whose pc it is." data-in-stacks="what the helper did since it was started and what went wrong, with the roblox names of your accounts. the versions of windows, bluestacks, android, delta and this helper, the screen size, your browser's name, how many games are open, whether eco mode is on, whether delta asks for its key and whether a private server is saved. it goes to beeswarm67.sbs and stands there under your discord name, so it is known whose pc it is."></dd></div>
+  <div><dt>what never is</dt><dd>passwords, cookies, keys, links, pictures, and what you type.</dd></div>
+  <div><dt>who sees it</dt><dd>only adorablewhale, who makes this helper.</dd></div>
+  <div><dt>for how long</dt><dd>30 days, then it is deleted.</dd></div>
+</template>
 <script src="/dom.js"></script>
 <script src="/gate.js"></script>
 <script src="/games.js"></script>
 <script src="/steps.js"></script>
 <script src="/connection.js"></script>
 <script src="/settings.js"></script>
+<script src="/reports.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

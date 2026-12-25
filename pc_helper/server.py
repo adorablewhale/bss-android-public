@@ -23,6 +23,7 @@ from pc_helper.get_key import GetKey
 from pc_helper.browsers import choices as browser_choices, default_browser, open_page, pick_browser as resolve_browser, signin_browser
 from pc_helper.onepress import OnePress
 from pc_helper.phone import WAYS, Phone, Settings, hide, run_dir, state_dir, tidy_url
+from pc_helper.reports import Reports
 from pc_helper.signin import sign_in, tidy_cookie
 WEB_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'web')
 MAX_BODY = 64 * 1024
@@ -93,6 +94,9 @@ class Helper:
         self.connection = Connection(self)
         self.get = {'/api/look': self.look, '/api/setup-check': self.setup_check, '/api/login': self.who, '/api/update': self.update_state, '/api/delta-key': lambda _: phone.ask('/key', timeout=6), '/api/alerts': lambda _: phone.ask('/alerts', timeout=6), '/api/phone-plan': lambda _: {'ok': True, **self.onepress.plan()}, '/api/phone-setup': lambda _: {'ok': True, 'job': self.onepress.snapshot()}, '/api/delta-apk': self.onepress.delta_look, '/api/connection': self.connection.tell}
         self.post = {'/api/signin': self.sign, '/api/paste-cookie': self.paste, '/api/account': self.account, '/api/control': self.control, '/api/delta-key': self.key, '/api/alerts': self.alerts, '/api/daemon-start': self.start_part, '/api/phone': self.pick_phone, '/api/setup': self.skip, '/api/phone-setup': self.set_up, '/api/link-check': self.link_check, '/api/consent': self.consent, '/api/login-link': self.login_link, '/api/get-key': self.getkey.ask, '/api/way': self.way, '/api/browser': self.set_browser, '/api/login': self.log_in, '/api/update': self.update, '/api/restart': self.restart, '/api/window': self.window, '/api/connection': self.connection.again, '/api/here': lambda _: {'ok': True}}
+        self.reports = Reports(self)
+        if self.reports:
+            self.get['/api/reports'], self.post['/api/reports'] = (self.reports.tell, self.reports.answer)
 
     @property
     def games(self) -> str:
@@ -249,7 +253,7 @@ class Helper:
         self.log('helper', f"browser: {found['name']}")
         return {'ok': True, 'browser': found['name']}
 
-    def log(self, who: str, what: str, ago: float=0):
+    def log(self, who: str, what: str, ago: float=0, told: str | None=None):
         line = {'utc': int(time.time() - ago), 'who': hide(who)[:60], 'what': hide(what)[:300]}
         with self.lock:
             at = len(self.logs)
@@ -257,6 +261,8 @@ class Helper:
                 at -= 1
             self.logs.insert(at, line)
             del self.logs[:-200]
+        if self.reports:
+            self.reports.hear(who, told or what, ago)
 
     def hear(self, st: dict):
         watch = st.get('watch')
@@ -550,7 +556,7 @@ class Helper:
         return {'ok': True}
 
     def follow(self):
-        for part in (self.site, self.updater):
+        for part in (self.site, self.updater, self.reports):
             if part:
                 threading.Thread(target=part.follow, daemon=True).start()
         if self.updater:
@@ -605,7 +611,7 @@ def make_handler(helper: Helper, token: str):
             except (ConnectionError, TimeoutError):
                 pass
             except Exception as e:
-                helper.log('helper', f'{path[:40]}: {type(e).__name__}: {e}')
+                helper.log('helper', f'{path[:40]}: {type(e).__name__}: {e}', told=f'{path[:40]}: {type(e).__name__}')
                 try:
                     self._json(500, {'ok': False, 'error': 'something broke in the helper, its log below says what'})
                 except OSError:
@@ -741,6 +747,8 @@ def main():
             raise SystemExit(f'[bss-android helper] {wrong}')
     phone = Phone(Settings(), args.phone, args.adb)
     srv = make_server(args.port, phone)
+    if srv.helper.reports:
+        srv.helper.reports.crashes()
     threading.Thread(target=srv.helper.follow, daemon=True).start()
     port = srv.server_address[1]
     url = f'http://127.0.0.1:{port}'
@@ -753,7 +761,7 @@ def main():
         pass
     finally:
         srv.server_close()
-        for part in (srv.helper.site, srv.helper.updater):
+        for part in (srv.helper.reports, srv.helper.site, srv.helper.updater):
             if part:
                 part.close()
         phone.close()

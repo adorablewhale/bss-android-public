@@ -2,6 +2,9 @@
 
 what changed for people who use bss android and its helper, the newest first. the script has a list of its own.
 
+## 0.3.2 - 2026-12-24
+- the helper asks once whether it may send its cleaned log to help fix what goes wrong on your pc, with a switch in settings and a button to delete what was sent
+
 ## 0.3.1 - 2026-12-24
 - ugphone: the setup from the pc stopped with "root said no" although the phone has root. it finds it now
 - ugphone: delta didn't get the script's loader at the first setup, and the setup ended with "something is still missing"
