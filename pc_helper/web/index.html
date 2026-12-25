@@ -3,134 +3,252 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>bss android</title>
+<title>bss helper</title>
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/bee.svg">
 <link rel="stylesheet" href="/styles.css">
-<style>
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.screen-wrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
-.screen-img{width:220px;border-radius:14px;border:1px solid var(--line);background:#050507;display:block}
-.wide-input{width:min(360px,100%)!important}
-.badge-row{display:flex;flex-wrap:wrap;gap:6px}
-.keyrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#keylinkOut{margin:8px 0}
-#keyStatus{min-height:1.4em;margin-top:8px}
-#keyStatus.bad{color:var(--gold)}
-#keyOpen{color:var(--ink);text-decoration:none;padding:6px 14px}
-#keyOpen:hover{border-color:#fff}
-#keyCopy,#alertTest{margin-left:0}
-#alertStatus.bad{color:var(--gold)}
-#autoKey,#grabKey,#enterKey{white-space:nowrap}
-#keyVal{font-family:var(--mono)}
-</style>
 </head>
 <body>
-
-<header>
-  <span class="mark">⬡</span><b>bss android</b><i id="live" class="pulse off" title="ugphone link"></i>
-  <span id="phoneAddr" class="pill"></span>
-  <button id="importStudio" class="go" type="button" style="margin-left:auto">import from studio</button>
+<a class="skip" href="#main">to the page</a>
+<header class="wrap top">
+  <a class="brand" href="#/">bss helper</a><span id="where" class="where" hidden></span>
+  <nav id="views" class="links" aria-label="pages" hidden><a class="press" data-view="games" href="#/">games</a><a class="press" data-view="settings" href="#/settings">settings</a></nav>
 </header>
 
-<main>
-  <p id="system" class="system">connecting to ugphone…</p>
+<main id="main" class="wrap" tabindex="-1">
+<p id="notice" class="soft" role="status" hidden></p>
+<noscript><p class="soft">this page needs javascript to talk to the helper.</p></noscript>
 
-  <div class="toolbar">
-    <button id="startAll" class="go" type="button">start all</button>
-    <button id="tile3" class="ghost" type="button">tile 3</button>
-    <button id="tile4" class="ghost" type="button">tile 4</button>
-    <button id="optimize" class="ghost" type="button">optimize ugphone</button>
-    <button id="syncScript" class="ghost" type="button">push bss-owner.lua</button>
-    <button id="startDaemon" class="ghost" type="button">start phone daemon</button>
+<div id="gate" hidden></div>
+
+<div id="games" hidden>
+  <section class="now">
+    <h1 id="say" role="status">one moment.</h1>
+    <p id="why" class="why" hidden></p>
+    <div id="all" class="acts" hidden><button id="startAll" class="button big" type="button">open all games</button><button id="stopAll" class="act" type="button">close all games</button><span id="tiles" class="row"></span></div>
+    <p id="ram" class="dim small"></p>
+  </section>
+
+  <div id="needs" class="needs-you">
+    <section id="job" class="need" aria-labelledby="jobTitle" hidden>
+      <h2 id="jobTitle"></h2><p id="jobCount" class="dim"></p>
+      <p id="jobStep" class="exact" role="status"></p>
+      <div class="meter"><i id="jobBar"></i></div>
+      <p id="jobHint" class="dim exact" hidden></p>
+      <details id="jobMore" class="hand"><summary>what it says there</summary><ol id="jobLines" class="lines" tabindex="0" aria-label="what it says there"></ol></details>
+      <button id="jobClose" class="press" type="button">close this</button>
+    </section>
+
+    <section id="ask" class="need" aria-labelledby="askTitle" hidden>
+      <h2 id="askTitle">a game asks you something</h2>
+      <div id="consent" hidden>
+        <p id="consentText" class="paper" tabindex="0"></p>
+        <fieldset id="consentWho" class="who"><legend>who is this answer for?</legend><div></div></fieldset>
+        <div class="row"><button id="consentYes" class="act" type="button">yes, i agree</button><button id="consentNo" class="act" type="button">no</button></div>
+        <p class="dim small">without a yes bss doesn't start in that game, and keeps nothing.</p>
+      </div>
+      <div id="logins" class="lines-of" hidden></div>
+    </section>
+
+    <section id="keyNeed" class="need" aria-labelledby="keyNeedTitle" hidden>
+      <h2 id="keyNeedTitle">delta wants its key</h2>
+      <p id="keyWho" class="soft"></p>
+      <div class="row"><button id="needGet" class="button" type="button">get the key</button><button id="needStop" class="act" type="button" hidden>stop</button><button id="needHand" class="press" type="button">i have the key</button></div>
+      <p id="needStatus" class="dim small" role="status"></p>
+    </section>
+
+    <section id="guide" class="need" aria-labelledby="guideTitle" hidden>
+      <h2 id="guideTitle">first steps</h2><p id="guideCount" class="dim"></p>
+      <ol id="steps" class="steps"></ol>
+    </section>
+
+    <section id="behind" class="need quiet" aria-label="the part of bss on the phone" hidden><p id="behindWords" class="soft"></p><button id="behindGo" class="press" type="button">update the phone's part</button></section>
+    <section id="older" class="need quiet" aria-label="a newer delta" data-only="stacks" hidden><p id="olderWords" class="soft exact"></p><button id="olderGo" class="press" type="button">put the new one in</button></section>
+    <section id="news" class="need quiet" aria-label="a new version" hidden><p id="newsWords" class="soft" role="status"></p><button id="newsGo" class="press" type="button">install it</button></section>
   </div>
 
-  <section id="accounts" class="accounts" aria-label="accounts"></section>
-
-  <section class="card" style="margin-bottom:12px">
-    <div class="head"><h2>ugphone screen</h2><button id="snapBtn" class="quiet" type="button">refresh screen</button></div>
-    <div class="screen-wrap" style="margin-top:12px">
-      <img id="screen" class="screen-img" alt="ugphone screen">
-      <div style="flex:1;min-width:240px">
-        <div class="line">
-          <div><b>private server link (all slots)</b><p class="dim">saves to every slot on the ugphone</p></div>
-          <form id="globalVipForm"><input id="globalVip" class="wide-input" type="password" autocomplete="off" placeholder="https://www.roblox.com/games/1537690962?privateServerLinkCode=…"><button class="ghost">save</button></form>
-        </div>
-        <div class="line">
-          <div><b>paste .ROBLOSECURITY cookie</b><p class="dim">validates & injects straight into the clone</p></div>
-          <form id="cookieForm">
-            <select id="cookieSlot" style="width:90px"><option value="1">slot 1</option><option value="2">slot 2</option><option value="3">slot 3</option><option value="4">slot 4</option></select>
-            <input id="cookieVal" class="wide-input" type="password" autocomplete="off" placeholder="_|WARNING:-DO-NOT-SHARE-THIS...">
-            <button class="go" type="submit">inject</button>
-          </form>
-        </div>
-        <div class="line">
-          <div><b>delta key link</b><p class="dim">opens platoboost in chrome, clicks continue to lootlabs, then copies & enters the key</p></div>
-          <div class="keyrow">
-            <select id="keySlot" aria-label="clone" style="width:90px"><option value="1">slot 1</option><option value="2">slot 2</option><option value="3">slot 3</option><option value="4">slot 4</option></select>
-            <button id="autoKey" class="go" type="button">auto key</button>
-            <button id="grabKey" class="ghost" type="button">get key link</button>
-          </div>
-        </div>
-        <div id="keylinkOut" class="keyrow hidden">
-          <a id="keyOpen" class="pill" target="_blank" rel="noopener noreferrer"></a>
-          <button id="keyCopy" class="quiet" type="button">copy</button>
-        </div>
-        <div class="line">
-          <div><b>enter delta key</b><p class="dim">one key is enough: the other clones that wait are restarted and take it too</p></div>
-          <form id="keyForm">
-            <input id="keyVal" class="wide-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="KEY_…" aria-label="delta key">
-            <button id="enterKey" class="go" type="submit">enter key</button>
-          </form>
-        </div>
-        <p id="keyStatus" class="dim" role="status" aria-live="polite"></p>
-        <div class="line">
-          <div><b>discord pings</b><p id="alertStatus" class="dim">pings you every 5 minutes while a clone is down</p></div>
-          <div class="keyrow">
-            <button id="alertTest" class="quiet" type="button">send a test</button>
-            <button id="alertOn" class="switch" type="button" role="switch" aria-checked="false" aria-label="discord pings"><i></i></button>
-          </div>
-        </div>
-        <form id="alertForm" class="keyrow">
-          <input id="alertHook" class="wide-input" type="password" autocomplete="off" placeholder="discord webhook link" aria-label="discord webhook link">
-          <input id="alertUser" type="text" inputmode="numeric" autocomplete="off" placeholder="your discord user id" aria-label="your discord user id">
-          <button class="go" type="submit">save</button>
-        </form>
-      </div>
+  <details id="link" class="link" hidden>
+    <summary><span id="linkSay" class="state"></span><span id="linkDoes" class="exact"></span></summary>
+    <div>
+      <section aria-labelledby="linkTitle">
+        <h2 id="linkTitle">the connection</h2>
+        <p id="linkMeans" class="soft exact"></p>
+        <button id="linkAct" class="act" type="button" hidden></button>
+        <div id="linkFacts"></div>
+        <div id="linkWindows" class="each"></div>
+        <p id="linkNote" class="dim small"></p>
+      </section>
+      <section aria-labelledby="doesTitle">
+        <h2 id="doesTitle">what it is doing</h2>
+        <ul id="doesNow" class="facts"></ul>
+        <h3>what it did last</h3>
+        <p id="didNothing" class="dim">nothing yet since the helper was started</p>
+        <ol id="didLast" class="log"></ol>
+        <button id="wholeLog" class="press" type="button">the whole log</button>
+      </section>
     </div>
-  </section>
+  </details>
 
-  <section class="card" aria-label="log">
-    <div class="head"><h2>log</h2></div>
+  <section id="accounts" class="accounts" aria-label="accounts"></section>
+  <p id="more" class="dim small" hidden>one more account? make another window in the multi-instance manager of bluestacks and open it, then it shows up here.</p>
+
+  <details id="screenCard" class="screen" data-only="phone" hidden>
+    <summary>the phone's screen</summary>
+    <div class="frame"><img id="screen" alt="the phone's screen" hidden><p id="noScreen" class="dim small">no picture from the phone yet</p></div>
+    <button id="snapBtn" class="act" type="button">take a new picture</button>
+    <p class="dim small">to use the phone yourself press home twice: the games stay away for 20 seconds, then they come back.</p>
+  </details>
+
+  <p id="toSite" class="elsewhere dim">honey, days and history are on the website. adb, starting and settings are here. </p>
+</div>
+
+<div id="settings" hidden>
+  <h1 class="title">settings</h1>
+  <div class="set">
+
+  <details id="set-way" name="settings"><summary><span>where your games run</span><small class="value"></small></summary><div>
+    <p id="wayNow" class="soft"></p>
+    <button id="changeWay" class="act" type="button">change it</button>
+    <div id="siteWay" class="line" hidden><p id="siteWords" class="dim"></p><button id="tellSite" class="press" type="button">tell the site what is right</button></div>
+  </div></details>
+
+  <details id="set-accounts" name="settings"><summary><span>accounts and private servers</span><small class="value"></small></summary><div>
+    <section class="part">
+      <h3>one private server for all</h3><p id="serverWords" class="dim"></p>
+      <form id="globalVipForm" class="linkform"></form>
+      <button id="serverNone" class="press" type="button" hidden>take the link away</button>
+    </section>
+    <section class="part">
+      <h3>each account</h3><p id="noAccounts" class="dim">nobody is signed in yet. as soon as somebody is, their settings stand here</p>
+      <div id="accountSets" class="set in"></div>
+    </section>
+    <section id="cookieLine" class="part" data-only="phone">
+      <h3>sign in with a cookie</h3><p id="signWhy" class="dim"></p>
+      <form id="cookieForm">
+        <select id="cookieSlot" class="slots" aria-label="for which account"></select>
+        <input id="cookieVal" class="wide" type="password" autocomplete="off" aria-label="cookie" placeholder="_|WARNING:-DO-NOT-SHARE-THIS…">
+        <button class="act" type="submit">sign in with it</button>
+      </form>
+      <details class="hand"><summary>where do i find it?</summary><ol id="cookieHow" class="path"></ol></details>
+    </section>
+  </div></details>
+
+  <details id="set-key" name="settings"><summary><span>delta's key</span><small class="value"></small></summary><div>
+    <p class="dim" data-in-phone="delta asks for it in the first game, and again when it has run out. one key is enough for all games. the button opens delta's page in your browser and presses continue. you do the ads there, then the key goes into the game and the tab closes." data-in-stacks="delta asks for it in every window, and again when it has run out. the button opens delta's page in your browser and presses continue. you do the ads there, then the key goes into the game and the tab closes."></p>
+    <div class="row"><select id="keySlot" class="slots" aria-label="for which game"></select><button id="getKey" class="button" type="button">get the key</button><button id="stopKey" class="act" type="button" hidden>stop</button></div>
+    <p id="getStatus" class="dim small" role="status"></p>
+    <div class="line"><div><h3 id="keyItselfName">open its page by itself</h3><p class="dim">as soon as a game asks for the key</p></div><button id="keyItself" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="keyItselfName"></button></div>
+    <details id="keyHand" class="hand"><summary>i do it by hand</summary><div>
+      <h3>the link</h3><p class="dim">reads delta's link from that game. open it and do its steps</p>
+      <div class="row"><button id="grabKey" class="act" type="button">get the link</button></div>
+      <div id="keylinkOut" class="row" hidden><span id="keyOpen"></span><button id="keyCopy" class="act" type="button">copy it</button></div>
+      <h3>the key</h3><p class="dim" data-in-phone="it is typed into that game. the others that wait start again and take it too" data-in-stacks="it is typed into that game. every window asks for itself"></p>
+      <form id="keyForm"><input id="keyVal" class="wide" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="KEY_…" aria-label="the key of delta"><button id="enterKey" class="button" type="submit">type it in</button></form>
+      <p id="keyStatus" class="dim small" role="status"></p>
+    </div></details>
+  </div></details>
+
+  <details id="set-browser" name="settings"><summary><span>browser</span><small class="value"></small></summary><div>
+    <p class="dim" data-in-phone="this one opens delta's key page and the windows to sign in to roblox." data-in-stacks="this one opens delta's key page."></p>
+    <div class="row"><select id="browserPick" aria-label="browser"></select></div>
+  </div></details>
+
+  <details id="set-pings" name="settings"><summary><span>discord pings</span><small class="value"></small></summary><div>
+    <div class="line"><div><h3 id="pingsName">write to me</h3><p id="alertStatus" class="dim">writes to you on discord every 5 minutes while a game is down</p></div><button id="alertOn" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="pingsName"></button></div>
+    <form id="alertForm">
+      <input id="alertHook" class="wide" type="password" autocomplete="off" placeholder="discord webhook link" aria-label="discord webhook link">
+      <input id="alertUser" class="wide" type="text" inputmode="numeric" autocomplete="off" placeholder="your discord user id" aria-label="your discord user id">
+      <button class="act" type="submit">save and switch on</button>
+    </form>
+    <button id="alertTest" class="press" type="button">send a test</button>
+  </div></details>
+
+  <details id="set-phone" name="settings" data-only="phone"><summary><span>the phone</span><small class="value"></small></summary><div>
+    <div class="line"><div><h3>set for games</h3><p class="dim">games open in windows, no animations, and the screen stays on</p></div><div class="row"><button id="optimize" class="act" type="button">set it for games</button><button id="restore" class="press" type="button">put it back as it was</button></div></div>
+    <div class="line"><div><h3>the copies of roblox</h3><p id="copyWords" class="dim">for more accounts, or after a new version of delta. the accounts in them stay signed in</p></div><div class="row"><select id="copyCount" aria-label="how many copies"></select><button id="makeCopies" class="act" type="button">make them again</button></div></div>
+    <div class="line"><div><h3>another phone</h3><p class="dim">the helper forgets which phone it is. nothing on the phone changes</p></div><button id="otherPhone" class="act" type="button">use another phone</button></div>
+  </div></details>
+
+  <details id="set-windows" name="settings" data-only="stacks"><summary><span>the windows of bluestacks</span><small class="value"></small></summary><div>
+    <p class="dim">one window for each account. make another one in the multi-instance manager of bluestacks and open it once, then it shows up here.</p>
+    <div id="windowList" class="lines-of"></div>
+  </div></details>
+
+  <details id="set-update" name="settings"><summary><span>updates</span><small class="value"></small></summary><div>
+    <p id="updateWords" class="soft" role="status">one moment.</p>
+    <ul id="updateNotes" class="facts"></ul>
+    <p id="updateWhy" class="dim"></p>
+    <div id="updateLine" class="line"><div><h3 id="updateItselfName">install updates by itself</h3><p class="dim">at a quiet moment. the page is gone for a few seconds then, the games go on</p></div><button id="updateItself" class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="updateItselfName"></button></div>
+    <div class="row"><button id="updateGo" class="button" type="button" hidden>install it</button><button id="updateLook" class="act" type="button" hidden>look for a new one</button><button id="updateBack" class="press" type="button" hidden>go back to the one before</button></div>
+  </div></details>
+
+  <details id="set-login" name="settings"><summary><span>your login</span><small class="value"></small></summary><div>
+    <p id="loginWords" class="soft"></p>
+    <button id="logout" class="act" type="button">log out</button>
+  </div></details>
+
+  <details id="set-careful" name="settings"><summary><span>careful</span><small>start or set up again</small></summary><div>
+    <div class="line"><div><h3 data-in-phone="the part of bss on the phone" data-in-stacks="looking after the windows"></h3>
+      <p class="dim" data-in-phone="the games stay open meanwhile, but nobody looks after them. setting it up again also brings the newest files, your accounts stay" data-in-stacks="the games stay open meanwhile. setting them up again puts delta and bss into every open window once more, your accounts stay"></p></div>
+      <div class="row"><button id="startDaemon" class="act" type="button" data-in-phone="start it again" data-in-stacks="begin anew"></button><button id="setupAgain" class="act" type="button" data-in-phone="set the phone up again" data-in-stacks="set the windows up again"></button></div></div>
+    <div class="line"><div><h3>this helper</h3><p class="dim">it closes and starts once more. the games stay open</p></div><button id="restart" class="act" type="button">start the helper again</button></div>
+  </div></details>
+
+  <details id="set-log" name="settings"><summary><span>what happened</span><small class="value"></small></summary><div>
+    <p id="noLog" class="dim">nothing yet since the helper was started</p>
     <ol id="log" class="log"></ol>
-  </section>
+  </div></details>
+
+  </div>
+</div>
 </main>
+
+<dialog id="change" aria-labelledby="changeTitle">
+  <h2 id="changeTitle"></h2>
+  <ul id="changeWords" class="facts"></ul>
+  <div class="row"><button id="changeNo" class="button" type="button"></button><button id="changeYes" class="act" type="button"></button></div>
+</dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <template id="card">
-  <article class="card account">
-    <div class="head"><h2 class="name"></h2><span class="role"></span><span class="chip"></span></div>
-    <p class="doing"></p><p class="why dim"></p>
+  <article class="account">
+    <div class="head"><h2 class="name exact"></h2><span class="state"></span></div>
+    <p class="role dim small"></p>
+    <p class="doing"></p><p class="why dim small"></p>
+    <p class="found small dim"><span></span> <button data-notmine="1" class="press" type="button">that's somebody else</button></p>
     <div class="goal">
-      <div class="between"><span class="goalname"></span><span class="eta"></span></div>
-      <div class="track"><i></i></div>
-      <div class="needs"></div>
-      <p class="next"></p>
+      <div class="between"><span class="goalname"></span><span class="eta dim"></span></div>
+      <div class="meter"><i></i></div>
+      <ul class="needs"></ul>
+      <p class="next dim small"></p>
     </div>
-    <dl class="stats"><div><dt>honey an hour</dt><dd class="pace"></dd></div><div><dt>honey</dt><dd class="honey"></dd></div><div><dt>clone</dt><dd class="pkg"></dd></div><div><dt>memory</dt><dd class="mb"></dd></div></dl>
-    <div class="badge-row"></div>
-    <div class="buttons">
-      <button data-act="launch" class="go">join</button>
-      <button data-cmd="stop" class="ghost">pause</button>
-      <button data-act="restart" class="ghost">restart</button>
-      <button data-act="stop" class="ghost">stop</button>
-      <button data-signin="1" class="ghost">sign in</button>
-      <details class="more"><summary>account</summary>
-        <div class="line"><span>enabled in watchdog</span><button class="switch enabledSw" type="button" role="switch"><i></i></button></div>
-        <div class="line"><span>role</span><select class="setrole"><option>main</option><option>developing</option><option>starter</option><option>fresh</option><option>alt</option></select></div>
-        <div class="line"><span>private server link</span><form class="vipForm"><input class="vipInput" type="password" placeholder="optional per-slot link"><button class="ghost">save</button></form></div>
-      </details>
+    <dl class="stats"><div><dt>honey an hour</dt><dd class="pace"></dd></div><div><dt>honey</dt><dd class="honey"></dd></div><div><dt>server</dt><dd class="serverend"></dd></div><div><dt>memory</dt><dd class="mb"></dd></div></dl>
+    <div class="row">
+      <button data-act="launch" class="button" type="button">open the game</button>
+      <button data-setup="1" class="button" type="button">put bss into this window</button>
+      <button data-signin="1" class="button" type="button">sign in to roblox</button>
+      <button data-paste="1" class="press" type="button">use a cookie instead</button>
+      <button data-act="stop" class="act" type="button">close the game</button>
+      <button data-more="1" class="press" type="button">its settings</button>
     </div>
   </article>
 </template>
+
+<template id="accountSet">
+  <details name="account"><summary><span class="name exact"></span><small class="role"></small></summary><div>
+    <div class="line"><div><h3>keep it playing</h3><p class="dim">opens the game again when it closes or hangs</p></div><button class="switch" type="button" role="switch" aria-label="keep it playing"></button></div>
+    <div class="line"><div><h3>role</h3><p class="dim">what this account is for</p></div><select class="setrole" aria-label="role"><option>main</option><option>developing</option><option>starter</option><option>fresh</option><option>alt</option></select></div>
+    <div class="line"><div><h3>a private server of its own</h3><p class="ownwords dim"></p></div><button data-share="1" class="act" type="button">join the others again</button><form class="linkform"></form></div>
+    <div class="line"><div><h3>start the game from nothing</h3><p class="dim">closes the app first. delta may want its key again</p></div><button data-act="restart" class="act" type="button">close and open it</button></div>
+    <div class="line anew"><div><h3>another account</h3><p class="dim">signs somebody else in here. this one leaves the slot</p></div><button data-signin="fresh" class="act" type="button">sign in somebody else</button></div>
+  </div></details>
+</template>
+<script src="/dom.js"></script>
+<script src="/gate.js"></script>
+<script src="/games.js"></script>
+<script src="/steps.js"></script>
+<script src="/connection.js"></script>
+<script src="/settings.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

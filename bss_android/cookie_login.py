@@ -1,12 +1,143 @@
-# bss-android public build
-import base64 as _b, hashlib as _h, zlib as _z
-def _l(_p, _k):
-    _d, _key = _b.b85decode(_p), _b.b85decode(_k)
-    _o, _s, _i = bytearray(len(_d)), _h.sha256(_key).digest(), 0
-    while _i < len(_d):
-        for _j, _v in enumerate(_d[_i:_i + 32]):
-            _o[_i + _j] = _v ^ _s[_j]
-        _s = _h.sha256(_s + _key).digest()
-        _i += 32
-    return _z.decompress(_o).decode('utf-8')
-exec(compile(_l('{;FJ25{l7n*yUCZMKYtzwNz8Eg|vh&$ef{~4Y7<mIZ!-}PEJ}nX+QBegTzz;z8J4<HgY<|zXilr0SbIx3hO?gSt-6P5KEji8xF;MV}~AxO_kmQ-+BV!8BpIJiRVigC2kERtOLcdB;tdY{VyC-0v}V;d9yPen~Yzdr2AxiEYNw>GXQ(h>A0Fm(b6d*_D>vB(lA_@8-eiS*fnQMDPZLs-&jL6e629qUGC6oEu^HKw4jqjVjLVD?LQQAvVB~%A|^2-FmY|rQ>><d?rjNFJdu9c5|4}?6AIq{6myue9f8>>1T<VZE_pZ3a$2!2#>!78TZlH~y<DwNtHOZ+>uD3;bpyp8*YC5)!m$|B7_enyaJs&W?>f(&(u<Wd8Q(;<Sd%|b^a^@uk69vbIKHIj!i~hmk(O_{Nl$9R?1u%afRp%Lxm&Zz%9I}Crl8uua|PuFmM0ln&)H&4)e$pTJ7K~$4)z@ZR5k^r9@YNy0xE0~_N}uhfRuCk#X)|1!iXIyZ=0@yb0j4sL@XbmY;voXp(TLEU00%};~U4E8IzS5vYCkwtAk|;*5e)9%AckwXesH(39w!$8Mj>mEX{DdecVgH4kSV21AtkdW>N6eQn#^b`$lSoO9W;o?OgWj2l*YVC+}wfP;}$&0N2aKAD``YR}9J0Tz$m`8Qu)A`UnZ$HAXTmBiq8oq4{1wtk0v+LE?%|g)x9ld?D@5&3w(<U*Q~<R?$}wh_VWWBile?<(Ico^OO5!REni@DxWRkHS>eL)vM8|796-r^Hc7=fTBYgSV891a;d(i0d|$vk5tVyrVJFa0xkB^`Emn_G$z2T)?t&g;)LsDzW;}w+Sbzii<gSR$w3sn*1eet#nV5}z+EBOp-QZbJ2<BR_*s*_?OvH}A55w=rcJc$moGjXv;)z(P`ym2si0@hUx>SWBvC;vh+s(#fV2nh<rJ}bTZfd+vTWo9p&WqqCoj(Dnv&{G9WzU$^wq3%r>mLN&`~)NjS4*zv+}kZ;hr7WD{V{pDgXa5RVO&nCy15>L?l~WuxD(C4O>XEmFieLM(-cy=DH7Y-%i)tw-fl6<vIQh&-Ac>>x}v$Ki2HV*;HI&>mE!T!rh*_-5?JKhh{C#l6oO}3;`J#xmNLVjm5uf?T34SskkGBo3(K+kz)`3DrO+FP%WJ!L$D3s(2U<(5?ohy<<5I>wJ<kz*KkBe|0&Ry-|dDIOQ}(wxOMwl6h|=&1H{4rpyoo0*gSCLO%PYN$Fo>Q(K>|j`mdxgB?v)_AM%llc0z~e)Xpq4$JtIY@p?0s;SwbO@eeH?H>bf$S(j`I`bHly%0Sh|Ydsc~U%EFBsu@F-D4pO_X)KqMl$<Z6OjKnS4|6n0TLi3GGekTW7Ku1s9Mn;17ePyO4(>K!oiNeQQ6EzSK&i}->9Z(%lCN>&Tiea#3cdkIqG`?QCAOUnbz2o=bBi)H(2q&y%Ax-zEbFZcx6r~>F_cmHQ*Z5N&K;>nvBrZu!IRIU;6?Wl30t<`m@qw-_CeC<Hh(G55#7v{<4nxGx<ps*(L~{#@6m)jRlX<T-#JR0HIIo8TvnehF~#+h9)qQ`iaimI-=6C5(2%77Me=-BAU3{Hg5Gs+UiO8wGOA0X8m|T!{o9cX!QX~|Ny9a;8pM%-5f{Bf&kH;udyf8D>|l;g&PV-6-kdMWl7~kyBAG^@{u}1+YJ3J?2C$1w08bbkD{@^(rfj-!CE8CD8f)#<C}RF1`LD34ujO0xwSKfaby(Rt&Ij$ZY8lpsw4SC*+8jnI!zD8@7K9bBDoa6nql(nwd6H=9Bh1-WmTOz$!4CS`R7eeoni$VD6WSHCYcN2m;^%)my$9>5zL<58MNR}80?i8g&cQY`dy02q0+;B<B{>sN{PsbBS=wpZCoPSID<SdfA!lWSlN#kaf~SQi&fUs*jG3meSg;b6WF@nLmnoI7U~OTn?9v6o^r5274Wt)p>b&H^`guDRL-xy=s{WNM@2r}+hfx3FMiJS!x>{)PCQB3;vDo5s0%L~j(nw}zJudB`!F~`X)TwR>_fg>y9l5+yK?N`UL6@(yB2`QU)(ssT>4!ux!6L0WSsRNCdXL1w)Ss@L4tJ_%Nq%|s0$^SMhq3+ACQ>icV;9xXgXvo`LvYs4792rPMG(0igOfs)lv-Wb4*<W@TnT?4LBBm}8G5OiznHc)b7TZQF2DRQ;3Lzk%OUp%;7-;049q8SsP+#eh#J9T>x8L9+X`T<cECVokVZ)W#VZJ{&t(18v8@ukVCEVETJ*!w_v57(=)p_Kk?%rDAIx1^fj_rZhAZ%Sep04f21VFAnwk_|NVYSx`|(Q}nmTQ(VpZsuA=+dZ&kwSkD+k4I8ETRMY?M)0x9rMnNY{w~%)J=%dg{8=3Xu^O1uaaCJY0C6pG8)!IJL0(rim7(uuq%M3`Ua>cI#s8@gsVe&r+1xzB&Gh(B~ggo6?GKC?r*q!wjOZwHjrivWa0de+aiQK!5@$r4#U9l3QE5{q6(!Ok(t5NHDCU&vvQFT8)dKd1m}GO>#9xDJd&AsSsy4%0fl(66QcsP{!IIsDtGfc7qV-7MK%q8E>_M6!mI_I0y$&4IG}yChNJWM5u-K*H74XS-e}tPd8qxtRQgKgE%^u$-a>KHg~8}A&tO&d=DOhv04daZQO}$>7<mlVGn>n2CLUWa-_G!?)(2?4uDy+Pb>L7sGJDf>1)`_Io>XMg&$6$?q}u>55c`<GGjy?IV(0avXS|naUFU#{cC>>1tz1cj!k2u1Y@ywsL=4DUM|`L;|K+?(2S*P9^Kh{4cG+Wa4lf+eDw0MTra`$*RDo41UqEmM<bd~l(AGEL$;r%Fl1-mzoAPu_#i+', 'KOG}AM;4q(0whDp@~&2huB#eb8L2I3'), globals().get('__file__', '<bss_android/cookie_login.py>'), 'exec'), globals())
+import json
+import os
+import re
+import shutil
+import sqlite3
+import tempfile
+import time
+import urllib.error
+import urllib.request
+from .common import rights, run_root, run_sh
+ROBLOX_AUTH_URL = 'https://users.roblox.com/v1/users/authenticated'
+ROBLOX_NAMES_URL = 'https://users.roblox.com/v1/usernames/users'
+CHROME_EPOCH_OFFSET_US = 11644473600 * 1000000
+
+def clean_cookie(pasted: str | None) -> str:
+    s = str(pasted or '').strip().strip('"\'').strip()
+    m = re.search('\\.ROBLOSECURITY\\s*[=:]\\s*[\\"\']?([^\\s;\\"\']+)', s, re.I)
+    return m.group(1) if m else s
+
+def validate_cookie(cookie: str) -> dict:
+    cookie = clean_cookie(cookie)
+    if not cookie:
+        return {'ok': False, 'error': 'there was no cookie in that'}
+    if not re.fullmatch('[!#-+\\--:<-\\[\\]-~]{60,8000}', cookie):
+        return {'ok': False, 'error': "that isn't a whole .ROBLOSECURITY cookie. it is one long word, usually starting with _|WARNING"}
+    req = urllib.request.Request(ROBLOX_AUTH_URL, headers={'Cookie': f'.ROBLOSECURITY={cookie}', 'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=12) as r:
+            data = json.loads(r.read().decode('utf-8'))
+            return {'ok': True, 'userId': data.get('id'), 'name': data.get('name'), 'displayName': data.get('displayName')}
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            return {'ok': False, 'status': e.code, 'error': "roblox doesn't take this login (any more), sign in again"}
+        return {'ok': False, 'status': e.code, 'error': f'roblox answered {e.code}, try again in a minute'}
+    except Exception as e:
+        return {'ok': False, 'error': f'roblox gave no answer ({type(e).__name__}). is the phone online?'}
+
+def find_user(name: str) -> dict:
+    name = str(name).strip().lstrip('@')
+    if not re.fullmatch('\\w{3,20}', name, re.ASCII):
+        return {'ok': False, 'error': 'a roblox name has 3 to 20 letters, digits or _'}
+    req = urllib.request.Request(ROBLOX_NAMES_URL, json.dumps({'usernames': [name], 'excludeBannedUsers': True}).encode(), {'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0'})
+    try:
+        with urllib.request.urlopen(req, timeout=12) as r:
+            found = (json.loads(r.read().decode('utf-8')).get('data') or [None])[0]
+    except Exception as e:
+        return {'ok': False, 'error': f'roblox gave no answer ({type(e).__name__}). is the phone online?'}
+    if not found:
+        return {'ok': False, 'error': f'roblox knows nobody called {name}. it is the name with the @, not the display name'}
+    return {'ok': True, 'userId': found.get('id'), 'name': found.get('name')}
+
+def _chrome_now_us() -> int:
+    return int(time.time() * 1000000) + CHROME_EPOCH_OFFSET_US
+
+def _ensure_cookies_schema(conn: sqlite3.Connection):
+    row = conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='cookies'").fetchone()
+    if row:
+        return
+    conn.execute('CREATE TABLE meta(key LONGVARCHAR NOT NULL UNIQUE PRIMARY KEY, value LONGVARCHAR)')
+    conn.execute("INSERT OR REPLACE INTO meta(key, value) VALUES ('version', '12')")
+    conn.execute("CREATE TABLE cookies(\n            creation_utc INTEGER NOT NULL,\n            top_frame_site_key TEXT NOT NULL,\n            host_key TEXT NOT NULL,\n            name TEXT NOT NULL,\n            value TEXT NOT NULL,\n            encrypted_value BLOB DEFAULT '',\n            path TEXT NOT NULL,\n            expires_utc INTEGER NOT NULL,\n            is_secure INTEGER NOT NULL,\n            is_httponly INTEGER NOT NULL,\n            last_access_utc INTEGER NOT NULL,\n            has_expires INTEGER NOT NULL DEFAULT 1,\n            is_persistent INTEGER NOT NULL DEFAULT 1,\n            priority INTEGER NOT NULL DEFAULT 1,\n            samesite INTEGER NOT NULL DEFAULT -1,\n            source_scheme INTEGER NOT NULL DEFAULT 0,\n            source_port INTEGER NOT NULL DEFAULT -1,\n            is_same_party INTEGER NOT NULL DEFAULT 0,\n            UNIQUE (top_frame_site_key, host_key, name, path)\n        )")
+
+def patch_cookies_db(db_path: str, cookie: str):
+    now = _chrome_now_us()
+    expires = now + 365 * 86400 * 1000000
+    conn = sqlite3.connect(db_path)
+    try:
+        _ensure_cookies_schema(conn)
+        conn.execute("DELETE FROM cookies WHERE name='.ROBLOSECURITY' AND host_key IN ('.roblox.com', 'www.roblox.com')")
+        table = conn.execute('PRAGMA table_info(cookies)').fetchall()
+        row = {'creation_utc': now, 'top_frame_site_key': '', 'host_key': '.roblox.com', 'name': '.ROBLOSECURITY', 'value': cookie.strip(), 'encrypted_value': b'', 'path': '/', 'expires_utc': expires, 'is_secure': 1, 'is_httponly': 1, 'last_access_utc': now, 'has_expires': 1, 'is_persistent': 1, 'priority': 1, 'samesite': 0, 'source_scheme': 2, 'source_port': 443, 'is_same_party': 0, 'last_update_utc': now, 'source_type': 1, 'has_cross_site_ancestor': 1}
+        for _, col, kind, needed, default, _ in table:
+            if col not in row and needed and (default is None):
+                row[col] = '' if 'CHAR' in kind.upper() or 'TEXT' in kind.upper() else b'' if 'BLOB' in kind.upper() else 0
+        used_cols = [col[1] for col in table if col[1] in row]
+        placeholders = ','.join(('?' for _ in used_cols))
+        sql = f"INSERT INTO cookies ({','.join(used_cols)}) VALUES ({placeholders})"
+        conn.execute(sql, [row[c] for c in used_cols])
+        conn.commit()
+    finally:
+        conn.close()
+
+def _pkg_uid_gid(pkg: str) -> tuple[str, str]:
+    r = run_root(f"stat -c '%u:%g' /data/data/{pkg}")
+    txt = r.stdout.strip()
+    if ':' in txt:
+        u, g = txt.split(':', 1)
+        if u.isdigit() and g.isdigit():
+            return (u, g)
+    out = run_sh(f'dumpsys package {pkg} | grep userId=').stdout
+    for tok in out.replace('=', ' ').split():
+        if tok.isdigit():
+            return (tok, tok)
+    raise RuntimeError(f"{pkg} isn't installed, make the clones first: bss update")
+
+def inject_cookie_to_clone(pkg: str, cookie: str, verify: bool=True) -> dict:
+    meta = validate_cookie(cookie) if verify else {'ok': True}
+    if not meta.get('ok'):
+        return meta
+    if rights() == 'adb':
+        return {'ok': False, 'error': "this device gives no root, so nobody can be signed in from outside. sign in inside the game's own window"}
+    cookie = clean_cookie(cookie)
+    run_root(f'am force-stop {pkg}')
+    uid, gid = _pkg_uid_gid(pkg)
+    db_dir = f'/data/data/{pkg}/app_webview/Default'
+    db_remote = f'{db_dir}/Cookies'
+    tmp_dir = tempfile.mkdtemp(prefix='bss_cookie_')
+    tmp_db = os.path.join(tmp_dir, 'Cookies')
+    try:
+        run_root(f"mkdir -p '{db_dir}' && chown {uid}:{gid} /data/data/{pkg}/app_webview '{db_dir}' && chmod 700 /data/data/{pkg}/app_webview '{db_dir}'")
+        pull_r = run_root(f"if [ -f '{db_remote}' ]; then cp '{db_remote}' '{tmp_db}' && chmod 666 '{tmp_db}'; fi")
+        if pull_r.returncode != 0:
+            raise RuntimeError(pull_r.stderr)
+        patch_cookies_db(tmp_db, cookie)
+        push_r = run_root(f"cp '{tmp_db}' '{db_remote}' && rm -f '{db_remote}-journal' '{db_remote}-wal' '{db_remote}-shm' && chown {uid}:{gid} '{db_remote}' && chmod 600 '{db_remote}' && {{ restorecon -R '/data/data/{pkg}/app_webview' 2>/dev/null || true; }}")
+        if push_r.returncode != 0:
+            raise RuntimeError(push_r.stderr)
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+    return {'ok': True, 'pkg': pkg, **meta}
+
+def export_cookie_from_clone(pkg: str) -> dict:
+    db_remote = f'/data/data/{pkg}/app_webview/Default/Cookies'
+    tmp_dir = tempfile.mkdtemp(prefix='bss_cookie_exp_')
+    tmp_db = os.path.join(tmp_dir, 'Cookies')
+    try:
+        r = run_root(f"cp '{db_remote}' '{tmp_db}' && chmod 666 '{tmp_db}'")
+        if r.returncode != 0 or not os.path.exists(tmp_db):
+            return {'ok': False, 'error': 'nobody has signed in there yet'}
+        conn = sqlite3.connect(tmp_db)
+        try:
+            row = conn.execute("SELECT value FROM cookies WHERE name='.ROBLOSECURITY' ORDER BY last_access_utc DESC LIMIT 1").fetchone()
+        except sqlite3.Error:
+            row = None
+        finally:
+            conn.close()
+        if not row or not row[0]:
+            return {'ok': False, 'error': 'nobody has signed in there yet'}
+        cookie = row[0]
+        meta = validate_cookie(cookie)
+        return {'ok': meta.get('ok', False), 'pkg': pkg, 'cookie': cookie, **meta}
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)

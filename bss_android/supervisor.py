@@ -1,12 +1,1080 @@
-# bss-android public build
-import base64 as _b, hashlib as _h, zlib as _z
-def _l(_p, _k):
-    _d, _key = _b.b85decode(_p), _b.b85decode(_k)
-    _o, _s, _i = bytearray(len(_d)), _h.sha256(_key).digest(), 0
-    while _i < len(_d):
-        for _j, _v in enumerate(_d[_i:_i + 32]):
-            _o[_i + _j] = _v ^ _s[_j]
-        _s = _h.sha256(_s + _key).digest()
-        _i += 32
-    return _z.decompress(_o).decode('utf-8')
-exec(compile(_l('PaI-MR;l`@g`v^QUnVc58qp3>rL09~Lr_0cT~K#b|2ygzwN2p|slRYsIUrkaL@kMF<+qe$;Fg?hd#1K`+#DJ<rPca8FcZ@zebnpR`3sjM2>P#n@L<{H-1j?Imo^~iun*iUConKp0VLEbaih|L19^#5vtjuaN8bw&fkqQCQ{N}AqsA{7Us&6uI**<+;yM6@#jlN&>rB_l6G1k#^^f*?B!lC2iwfZZY94ZN0O1ZWpn=uwQ5y?Qdr{tgY1CW`v;-rNH)eGT9pL-K|B{i6t?#npl92=l958GdY<{s2Lbp9AfoDKX(TrVyXHUqbpL_l2Jh^jhDRRz`)4x?;9radx`)wa~+6XDON{8W_E&f-tq2uU(ginSVyoTlD#+di|hIPsTN*_&G`*Q);Bmm@g2a!n$%Sfq2e=kM3(Lk#QDrKv`VbhVKHoj)UOM0HJC>LFwB87&r+2yr=e?rA2uAg}wD*C0`%ENBCVJ))hQh#|c^R-Ow=t10TDv4gTCqI13Xb>ny%+5l(yFGoK>4H6Yt@7sVl)Vm&L{~TZQ4xA~yu)F1Ai*I-|0^FhG*cY-U*VV|ni2vX!E}=)q}6oiw>p_)P)Cf9dalPw(a5B__j2|O?A1j9zrVXnSNl!8pCwGiVjiBJ{5c9l*-d)@zn6Vf?%EppP-ikw06d0u*Da0&MhwIZvwkz>|0)3oWuRfv4Vame#)3>b_I-2=^q+hD%2c@u#C=^zjMDb<!av)t>{?#eVVjwK<4)hq^U^6U(zGJ;l_|1S3egJXgi|#)zFnWEoEp*HE7D-hGA*CUxe!kz)dS_!FW$=)<CrM*1@6icoTK?<SVYf5fy9ReK0{}t7C|U_G6Y@On2<PRQD2+(N4))#5={Z)Xq!%~HKi*3)nNV(#3oZ?=|wR-%bUSh)SIu9YDJ%3V9e;1&2C{1DUmiRm|bCvI7lKW!L1k_(_1fpbQ1&DM|`@nRDXDp3B_T8+7`t9Hox~HoRfs6{xv6e(cs>VWb}>8-a-4C)N8C69ODdMO_p_Xzk5+wnZGbl6`YNYn9gKPxasO7)OmJ-5(C6@d7HH6a}nxuLB;z(Ntx@EggDOj|9e=x?qWB$<wQh{?nb9%exG2;FQ9uGo?FIKFf80$N@X$pD20DCGDf(S_*A-Pxz+@NCcSv`J-~1Ss%9J#x36Ym<K9vFnqg)Jat544j%RYRY7;#<zAN|%6{a!U8g*h9cj@Jmp6)H;eQy|#+hZ$Y{IwkxSJ{}Fc@)jbPcc%^9rC<jz4|FzC*93~^!jRQEhoGK%&y&%6Ag%vAoS<pc>!Qgtn}nqZzTVhmYI4-ZbeTh>^zV`RQG-FQz6kC{9Gv#;s@6-ua@_xnI*+GFIuCQULOQ>*>R`ImOy)4)r}b?I-P0#ML8Yu?H9I#9LRIxYw`|`hIoq8YIil9L*Vc(h7NwF?+iWwk>J)K1X+~d=9)pE58l4G4@Y`Ngizy!5XCl!9WN{19Z>b}PVrJic_YF(D87ZAI!_v4)nXL1nQ~ID-v&b$N|x!+1%oUXp0sW{6gh0VHygLAB#+jk+pp^k{N@t`)kFR(6G7*<=PO)z(U(hY>mJn$tD2Uxu18h<k&B!2J+<3jJww4gGZ13fupZyL<8e5Y<ssn(sby1O(#)9|vE5R*uD4^NF=QLo|4@zXlLET-L5w9JhfKw*TnN6NO2?|V6$?!jg|DUvuwEOdQI_+gpuSHKT#vl~mHT0tW<v$mrlOp~0Rk&t1DlJE#crL$M(F8ZUOB)y&daA*`(l&S_etZRtj{8BGU=JV`>;9x3%VCmHe6E~<YDNkeI!})Mp^6cV?;8@i%SG^YPfQJKPJAYl~bZ_0Rf;4IZ+Dm$y<h;X}!UlT8B0`j2OqZLA{mPyay;<xI0>~zUugNrY-qb|J}do>y0fV7Y<~!3zY~fzb?#2Y$%uketWB%DD5Q16#aUx4zIR^9!u}m&=@M@Y$XgKzKk;cGI{Ae0jZiNw>O!B#pfEv!sSvN4c{W)viXcYsmwn^t=g{^VC7=RB%;wJNHfx{A6uC~siNj5Qj$~t4pq{`TF;;mtZYnD_`R`=GNa$&#RK^iqt#W~y!r<89`xQdvk%7?1_<<Ge~>0PD@ktoTWzH9-(H_`!k?3eI1>}ymx+Ze56Tg9V`&}RnkaAVr^ZbUG=`N)=~ol_eV4<`D+7AsK`q3frC;7ZRrLQBxBqqPyR5SD&Df(dS&r(PXP3&6OpQI9>O}G5+e2jrYQIKu$v`^2GZXGOzU&9QgJkWF9fuSE_qo|F{3&uq=DM<G(4;!m?Gp!uZs;d`23{k<6-VwdiTmyE)P}4PGnI>8<a}Il*;=5QylM#6tc4xfls)RSD&)`Tf(N>S8Oo2*u&|{bD=p2Dz)_KivjG+_XIM=#KN&I9P@pORL<bfth!)2Ip;q+?d53jGQ#qnEnIp5_(Vc)9c)gl|bCLsB(%o!VYA#`NyMKh`|Jlu-mZ}Zfb{{^#MB?UVj#*;T+Vb_Dg&C>N)ky`)^mrS}?KY4@Pvsami~|)ExDk~9MG%#Q-MPKt8#5)lI^Mzk#dQ|!MSRy~8imU^)i&KHO=b2&v>#vE<7~6`RC)bLt}crjV>P#=O^ls6x8e#+FhBg%G;(=jgeGllsTN7*>h_9dhvmMUrN=mAuNRok2?{&fw`?I;U8_=JgwuL}daNQIV3qyf8uRV2>kPGZk_Jq-4BDHPaj$jWxE)_A^G=7@?QWv)60$6iKirbMY1c@x{5Jyx00`h1I0>UAm<d2o;M2C~PW&{k@Hdyz1(I_{BRp;;*&u-!Z4Uk?PE64_T&m8Ot%~q#f9SK-tp6?(qDcvd+_xv(+_B}uY~<fFTdzPH`HiqlIAr#ZRo?Q7R7g|+wKR)1kYo~Su~KRLD1M&B->1!6wE%zq*c}?iX77YXk?L(QdnwwJ?N4P2Qj0X{$^5VTf?lqClV+$FM6K#Sr!Dii{poFG;YOtJTXNdy(236mgS0!U75dYb)Y7d=VM<00Nu!msX@J5{#<we6Vvt;iQ~wxjsf?W6{^DE{qo(deBm%IY4(`D0`*8+$cjOs8dDhDi_wi4Qhkl?DW~cCxS{(csCVu!$iup-57C~E8VUk1STKBFlX*{Ld|GX|#26(gB5GL}$ZQ@nQP(`sB{QJ2<dc-sk6?BI1mnAN&KIBC|0m>^w?>DyUfPU1hoHwqlYLWRECjvgzz2n%Y$t<T8Y53s%Wr<AYO~H~*!{z}dwR@4;Ziz_bVy2WBDM&>$*Xzb7>+QzVG3_U}A`|s3C(6?i#Z*Z08p_J;P@qt><C8;-i8Q=tgt#|2%iEf?9|*BWuFRC*VFpO_%;YX?wbD@$T9wXGeoiA}`gc}78BZjmlbi68eZ2fG>TKhwMHGv!J(sZ=_Y$OEG*E#@g)gglyMU$tE&>YJ4y)bMe4dv)Va9ZqGSo1tm;FBASxgAS-)cW@G|S;L1J{ynz9<3SL?GNQ&rI@{RJ!smAjQ%JxK-&`psR4-w%kvE;ct6hp!sn_6MkL}?Z#NkJ!yF0#LZDyh%?PIfuQ|dDn=^Guy>X1%BiS#+7lt&N<l@_4!p!f#Jq*{Tta_XR7JVTipOc5Y&hG>&mW(F6Zt+;1j4@r1`<k6Z!ndh-X5OIH(HBJncfDSh!t$eR*C*l_k$qj>nwdu@sZ}-NYdTewxz>Z^$3t?6xsBrBldNL4G6cC3}%xzShD9II3u$gn5|*e+_gh0l?vt^3F^Kw#hJDrg(=JP&7?5_!24%aR;WDgl>Z5xFFn8AtWGusNsiOTmdwniAgX(Q`RUsV%6;Oe8b;j-ty+H~!k8r&O8|MJa|C77UT&h$*CfTDK)LJ$12*K+zg<>_5+_{U0Mn{V=XvtyLu91}*C=iej5Mm62%9VMNnhXkLAVOVK-BONGiM<6%nH{kWvqnLav*!{%?{59akQX)J-YDoeO;utp1^S?q)?tOk5IB8$Fd~AXcgDOh=LrB*6@uax4_vm6P!Kxjg-QGf?M@&0Z7djpWXpSq7!<tl37)H?}bTWDZZ1=H&ivOOB~M;N+lRQrky2rPf?f%7>WAfm?BdZw@Jx9rCkDR>YvjmE`F1LB%3d?#HGn!+_}C7wuq$x5-0x!l(viy_g0he%QhwxRtXb^i|uJzQ!55i9hA9+cn{rAEf>P#Da7@U{8n!oy-jX1w*<-C@qTX@T>7DBLhSU+))lknHp%>cdI4lzY>q(6=c3qro#;fQ_kaOtuw^k0wE@v*h{jjUCY2&rHt?!zvk;N``;UsROTHeXd~UvpvpsIlTCy;y76!Rtc#<XqZ+Et1aQ^1NfD*;<C<OwHlQ5l)&xX=Nl05K@c7<T74&3(xDvBgeND5Ou@G@*hF5Q9yO}KEBbK>COUCNi)VRkNcW=l3sS?fIZY8F_f>b(uu&$Uh?tWOikgT@YmXMI~t&TFF#-8My3{AbonR1S$jtuA%bu5e1+Y9sTn&G!sp^HXnDALOi4bOw&un1a4PypEv)P^pQ|r+?*z9|Qf1z3h-++E^%Hl6;epesadO!d#h3y?n|q6(o6n<tbulWIZs~2eZqCntcXt(KlW3Owa2&f!XiU6@{NlgQ5l8@89)Z00$&~KSo?Va_3(Bd%0h~(oId&^wj*C208eYHm0o0nE(amRRwqIi-Wt;>}^KKqJE=QKC?y7bgff?CPBVOals{Ua1sBg>a|V~bGo5~%s>mzqm}+wR>{*q{rmt6@t!vvf`78LzyOrpZo~D~{T-A<u#bQ##rXgJS#R{q&%vYKZFx`4;**!5{$i*FV9ZvX$W@HWk2hsw{7R9ob0J@R?=sQQ9QLD!9$vB(S7r$t+k3FAuGM=jq-U5?@y`8{E0IOSA<D6n$^Gmqb^33m3z7D1*G3aOx=;Gr)c0NSLA?wSx;ee4fxb$L<Rcn{?#BtPjBC{zPG7TK2$9{<jMnfJXVCry_^j-q{2K=tV*A08HDA+|x`24{kr?%uc^O=d`6WL-aZVYG>mdnHhM@KS1V43TK1Y1d8?ei*$<F!oic0?C<AMaNIIx^s(i!Fe27}eylj%J^(toWncjJ6KSvU{qc63-k&_^-?kPP_lPYD4$lh)GCS(&eywC+?6iyB~H8$#XTQ~bKZWS?^@h!o;ZI2Rd@!b$~!_PjCF6Ba9x{<Rj_*1t6?_Kdq>ZEI(oiSHptdrgIGOd=P4!VxW;OhP}78m$yzwdjg+*1act&@e%dt5<daKqN{$QAxyHv!+5)sMf2gjECC^=h8>a4NTVRWYISM*>8wqznwXB`Y2{kn+^X=D#`DZWact++<xUWdYO-ReYF!vZFwi?YjLcF??~4L(p$aKEC-gq;5aO0Tm&a+t+Ubd9a9-InVmUL@n8XS@dVQ9y!N1@r~={%uGJf^#s58|DesTEQWjuSKLt76``_{l&jZ!D=c%c3S^cSBkE#P(m@gFpQ&G>X10sp;b`yBRwE~WR=vR4sq0pt7Pu1CMKQFe-kA!+B3_HKvpgSF~HVwtcS&lCW=}+nbD+uK%N|eHKc8s~Xjh?Y8$(GkYIpkeRYtAEFEf({j(bI=w$hsj;508N<3}GrSm-;lVFyQYCa0;?q0tfQb6pj**-AMX&dBHbedwBa$j<hoKg!3oyZQu9P82XsX<-FM6=WRD8ONRCjFV2Ie-{0zY<GkT>eqyTg@ZJ%y-WxkDbJX%{l$w?nlmE$tss`u&@8oK9Hj$AfRi%+uL-n^8!H?N)4vM()fgjpjQ8zog)5*lh(S*PF(|eSL%XTJl!FLJsXcdrqHsnRE5KN~sW^eN1(=vDlWh-a|ZF`8LF`5si_9~Om?&B9=?2vVLbidsuaOcRxNnA-69Z3)CIruAIq+V$+n0;&#Sy`-XXvTHKZ_8gLVyt9rq7B)330uO9K!eUrZRikN*t4>e-wdy|QmX`}RnkpOl1&jN6A94G&hb@=mz;K<a1j@&b+6{UM|Uock|t7XbUm)euVy=_MjLul(Z~y5%q?)|5{g=+Vly{mfcjDT#rYnBE@(tTilJ(k*>7R)VT(2`EWmtTPJuoEGoX<B8W~Yq+q*$A0|_hlhS!u{XHA+Ru~;L#WC144V}05un;HK=1Xn0e6DYc@oXCtXJ9R?EWir4D-^5ZeaaDd13jroB@beRFFKVti#aL0Uof*lPS=q?}kYM2W2=N34L0YXSJ<{$|vF4@dU5#ERM%`n$!y8wuxon%G18Sc@;IHwBj&-*pJi|nN{(oXV3{G?DwvlN~8Z3|X@?u|?*OLtI!JWrc2>+tizEQgC9<vA3)8A}nRr<mOG3Rkc-CsTtyunoy;mpMh7R(DOaG24(W)j$yA7$SH*zxCwL4K_Y3C9@S+2<r^ww6ayiq_6>m*sa>n16CBKmhf0S67-WKqPz>-4+7+X}QW?GTU(61Za+S#oiErzv+Cvnb&h3ua@;F|L;OY3@K!-hD|f3p6gM2Qzl{QacdFAaI!hc=r|V9BKWVmHZ7}4;^#g1;$|$Ypv7-n+B*c(k^laD<<tXDfc8!%-;gDf>`D^rhm`6W*zogVL4@+*q2qL1_J?Qu8W=WnSc#^IX+%i33JJYwPB)Wh95B{uvN%rQ7JG?efiXp<Abt8Yb2Z|pUw+xlg_tWKzt{{r9QcCe-E3!Fcp&r3lb+5ws(lu~%OAH=r2x|dUt7?(*t?EYmrOmNi&%6=t@D2d;)m8nXonQT+K26XLb`fLIk!-iI|Yp(B4GpKXG8b53<Q?)Hrtz28CfJn0_aqXo;3!18)<m-h0F!JGS<yN%r2`{mhrzVUBXDztPJtE+DtY3N_m(17mWtzombx*AuO^J-vb5lg~{XJ(8)GRlM4$p03ISV3%B$zj+71<K)q2bRUs4BQa=i&*VX`5aM_lQWY75}EeHYa`)BNge(7OEQx^3I6!oB$+1vFD<*kprnb%W*>rn`&!D?WZqr~5Emwh`l;K?opX?&{o&(9HOV2JlR0B=4InXZN%H~_jkh5u_%s02&D6K#?=tM^0TApt61T>!6C)w&qM_<<HJr{cNMmgth{ghE153a*K=L_}%S%2cmXA`Qy<?yzi<*)m|c;qv{DM8JFO=sAu7TU|=1AQ9YE-j@_ECrd?MZH!YF-3Xu|;&iYGoTDUUFJs(=%G}CX{tvuBOY;b=v8CH3c+E)Vare@~Hau(OxqOfT0>1Fa<G-#w3gsCyyh5;rmGj-1NN(*nsS_@PG0w5U5a=5~UZ^?IU)+@sAA+Y9EE3lv;~uklO$spGx4g`w2uFVDl-%P!-g~hZsK@%1HFiYR-{X~~?BU62(b=Sw55**;MK=$(>P=}yn>V8uP;mW4$Na(If0)4PD(^M0XSab9PyrV;i^!(FyXmuh0e=;ng~l;yzw5DXJlDWb^AH0V@-F`-Y<Rbx`oE#!Yv;6ah=MQU+i9y0FL@JFaN+EYtSsuonZ6Z-%FD<w;1YPJnom;`2DeLyhUswTqdn|#mSK=SOv9CT8@L0ooB{nM?i{lKTe@KJP|^0RB#QFgaG+tP;C?{b&qOuyd04N}q+ew(nu9{ICV)bO8dd~C${a7MAJd&)EX(J^vW@G(QnDi?wrY6L{VlhR3ZnCL=4Z&hD1acWeQw>g<oPWSYxgXBOo2Rxj_5(Ohc8o$TY~ext>&HB>Jt+^F<a}g%I@}S8jj`-4u_r6lQV<$>g2uNwIdA=_U>;0*G8^&nlB`*hYa{|#qU>ae_O3;vib2K&VI_o+wX`vgEq~zB=TWq3;Pa+N-3xkzrL3_C+DUT7Gv0-A|w4DYw7;EH%EZQ_}y#z_6-3x%M6_XhQf9(NRM_MhE8l5SOYE1B^%9m7M++p8ZOPg3t>xfw|Z9o={2b4pvZ5MNTodr%vU4aXcF1;Qp5`Cab@MrW_?Bs*RQ`xKfo1TGC_FNRVPwrUAwFAd6(!tT22XZa;-~1fTS|pi20{AGaB93bY4%nOBFe}r=a064_yq$Bt(C6*i7ASoZ_6WZD!Q_aubsOzIIWdAdMT4)9TP=+2OrakZpYtf+<7m{CcH-)u}LBk84-m0Vzp?%vq_?VaFyAy@^STHhUL~v7DR)|DPM9pp@=v%!F{~aS^E$Fm2}XzlZxN8|i~wb)8Aw08*QZW=QB+4Y(S9#|>PV7Wr0So1S_UwaccP2I$@Ud}ORI>MBZIpq92nqMBEQ6lQx9#RoW#47_{rb3hk%U$|_39yfJ5ThC~?c<jEdYg=zhp@s!qeatpzAhPe<O|+fX+;KED+&Ovi$)86p-ap^7wvUFV6mj-48f-h$8#G^@WNEHqITDgh)D<DgN09iXZY-XHR+4&bL>Fx~siX7Sz7is6cUeG$a{$D5b)4xryo48EEkyO<De63Y-$AZ1@1=6=8F~oP?hv*zqWacSXW!$Ai6xFcFj-P^%6DuF9_x9mA4^0U99^n~`4IG8;s7?`Oq2Nu@5n4e1ArQdqlK#bYSb<Ig&Pe-D6iX~tuZI~ave}&@Jkq(d>RX5yBf|#a#MW|bG58A8vYp)NI?8pMUin?%mRhUJ$NA{m1T0Xjw1XN#rJr6|1Hk50i-=w)*Uu~C4ZFq4#Ztp+?eAK#vJouc^#JGa}St33I}MkRRo5{s`%n?M@ElHIkZJy!s7_%tj@1nky93m?fPxRpZ_ooSi|zJzFiYCb@YvdljI^bNsfp|*Gxor9ZCLeIZ)GqD8nj86X*ZhhG?7O>#RRK+<frH`(fiOdWrvt=L#R$>L)XAnp%>xNAHllnF-^?TDd<#7^Ddh3#oBZW*lKn?oXT7fe)J4OL7Em>}Pq|s(}$CFu>gaJPi<+xz{cC5=xe@MDXL+I3W@7b6$kS-0}fa#apDVS6LlT6rERjTb%mFtD~;epc#t-m+Ik*>EdTRFtu>|G50Vz!<f-@;9Dr6#qx3~VeR-NiH_q?RWe@3Tl|`Nw#(QNZm}GI3vEbw^dUDIZ})CPz^b!31UTZ&TyPTH2d0jGJ4cZrhw77xo0(|osxseK-qeq4?mQbKNg|@~Q8~9sew{W3Kx#oW7r$3sE%CHDJb!ZwK?9gvj*;<7I9T{b%gmUbA1t#_85Yhy^s66ymhtGQ77?f_^0N>xon?V5F|^Xt)DHWedvKXQ-5}$3$=69c`2~DV6EN|@Cq*=m8OK=8w%tpCSOG=`S0*(Je8{#^d*3k1qvNP`oQH?EM$`;pjHYR#MbC@Qm((dc&hie6)f-nS{A9ms!r)dPMn;lu*@M)(?-GYIJ@tCn%*s9?J(laJUM-x6f#d*Cmr@0el&yi(cUpf|oqYaC)wCKv4yG<_`44}w9ChOsJt}*sEZP8i<d&_zo#FF7L3l1)p@3!^8Mjd&3N^J?E{{06q41yum)zgEjMU4MUSRtvJ>{DDW3;W-SwYrnvs8IXM5ij73zOFqrhxxa9(tUmeplx%lZ=rh$q_e@5+f88fzu9V!FuV~A%z~(GP~^cwxX=MQY*`k0Lm1>ijEX2CZFm_p<L~Fd5?lTs#;nj2UI=$)rEDzc6`?JV`Nbk*eG95)m8X)4eIw^fJ52D6?;M(C{3R>-X_zGEKy;r9+X@20x%>BzxmJ~ip|n-jqGT{exa>por8p>#jD+i=2otW1aDU7(m74j@32NV-qeOw&YT=EUnCH@ZwukpwDVc1Wjv2G_Wy^R;5ULA=GO?UloUxn9#+MO!5(+nq4B0ot8$k>+5ji30jreft(w^J@lY9Ox0lHSST1oI+I^T~8a*k~r{Y%4{6+<kp`wiF6yw%r_uDW+Rus}KT(o2-CMfbnqB1Tm;MvHzg}O6<d_83F?SzEINSwKch=Q194fGoEP&BhW8yltB8)-Fb@{I02=jY%4^hpl97>r$VT;d8F*xyq`t#ikujtl?q%U-!Xilc9ElNVG%Y4B)4j58o`7^ywfkD)~J^mub!t|gbsS|zq&4h`D7qNoD*nGtFPcVQ(EO8JSyQgL1)`=IiTz%Zps9Hqz_3yC6kM8r$XMg5yd`sM7r*4`q9eO>_Pfq!AIjC))nxw9@kQvsZ&s)6cR2#BE4c}}IJ-{5Jpn}*au;)(t)075vwSyk}Ph@v`VQP-M4*;i38iwa^M&%``*t=Osih5mbB)}UosaTx+r&uCvO&vKy!4(6lSpdDZ)PK?0k&OM2VUt3GW9pXeN8MBmIE3}v@a>;UL{HdO<02bKnj$yvqaGiYeB>rw=2_1UvS-7_cyk^pJ;H7MPbg<<S(}}-~w7)|BPN1Uz>ZJ+{2zC!~;{-7Pmd5l(jN7<AFkp2&cVvd57}>xxU&q3btz)6%F(MxtwM-bEN1oi~i(BtsGQ{sJrX9IXvaVv3nJoo~4F~aLPe$NNpC=U3EEz>x=M5J7US3cxC+H)7KsD6!jyNL5a)d9Y%afADz9DeTFR<;;T}BCi@bGpeTaCZc*OxWkinJ4x@lQ$ZdD|lGcQuoJE<LRn*os$I*)5A1$Z$9Q;&E{S;mF|{rP>ivz?DcVugN0Lu_H+r{!jFA$tEm-n2!W4U409g=z6C`E<)WpJ#hxf3+yh3lxylM&czd6t_GxUZtA6Tj4G7TJR8<b{Oiy)?<4&?!l_M%mW`3)9whKztegf{h~iqhgI+F)7fP#IM@aKKMfSUT(S&4c1=VFzh8wpvRuAhWZ+;5xsPPb361v;_r_M$yXxuddrDEkZ!9lEKflHt)nI*=-1FZj;$lL04zfuB@T-tW5>OIFR!=5zxiH*lE!LaF)53O7P)R!IpB*?gY;8-F)>0UmbCaZq#lhqxM`3YTIWXu2_LQ?Wa&}nhF>DfFHiFUQ8zOs4l)1j5wW$#AcGxqeG>pflE#Mfu^YReP4OfkdmvGxi4dC4y0`g{VxBf`LQ!DQU$j4*90o@4qE+eYVGtx*pLBsW;9>TWpb^CYWZwTt14#3K2+F(5Wm8&qr{h8Rlj-dxemkRc$9Z~JuZx)yu1g}*(PaqiSlM|lqgK`S=yidb*&#rrVaAoVD1T5x@qwk~?y!{CbfG%x!e8;)mYpx*&VVru{-E_Egm(G;&s)=WX;Bhm5&q>UjerqeUf>`jMw2OhRmdUU%rq5lB=>&u{sj->cK^4C+Sm;<iAdl5?sWWvDfZOBMjNqFb)8~UIcF4(opbJJ{-MxJB)wGWY88s(jNn*8>*wXk|#z7p+8LH+G}l|X7FjqJwgYP%MJ{1UsQGU)Q5dKixdD{<RD<AxglQx(mGua?M-kUMjZs)7_tA0E_0I9ui4#?<;%E6UD*F@0oJwGF=52aHL`fUou?-mi+ZV^Vx#ujqauvPe))!Jh(u-ix6C=~VYDO2O;1FOQ2ueICzQnq*%!X+xtm@?5uEWH$qdiyaTtFl510B&~4DywQ8Da@kTvTH`;P6V_ggH<v{m;pvb=(EI?pRDqRe(;w~FH!z(sd5tDtr(*wYI04H(q9PNJ@@;cfebU&3%pD9#7CIn2`W%?FtvMJ8{in0SoP0p&Qx<Ap7w~j`GN6DvM1U$io&DotT%N>_dV6DUHiQa!iYJjo$?!38XR6Xa{oZQ3Q6cKUv+a&Zl7x5f=x!+|*}LA!3D>sFbiMgr%Pg~W^(b->>rVjg(d||l9-KpjRez%?-~J;Gr#d9^U<7t#t@8Mi%+Cea$TmL(_hh|^MX%R}*Ld$sHFQ{7nU^4=p%Ee+#{_OHv84M=&NE(Kj>9z|j_+3j1VbL@UBDzUr-c;#Yz9UXVMN&~v$XWBh55AAWBk`vfoL;4U_1g$T*b>L1;}oBRlF{T^gbo$;*u?5oSwTDl2u%1#c0F@R57=mRPnu8XCZ3EN6vP$i{Xfv2($+XTAf<?MvMs22;!wDrm0joyK-KuiFnEO#ETKf;=5DbJ?MYympmzgTT(!&haT6%nM9TfP;<8+kDEYzND*GMxs%{)gQE*ga4nHklb-LLp9wp+<}4YDGwt3|z1LZ}<3vCl$niB_$qxjc|227vA+%b>@_l1ltTV;pOCf@tq%%yl5IaAq6$a4T^}#I$on`sSCSv`G$q$e1U*gdNK8_$h+B<(>U7Otr&fPUeGnY?6c0=a-_+iGW+Cr9e!qtx)l@0t?%0rU9T6M2S0sO_xCXaFal(oLV2%Efzi+G(KSfWd5NhG`9cPz+TB3PQftW$1SeQ(mTzQOn?qT5K^2_#3d+6eN{0zT8qNbg)KI<Ni68!6`3FKAc|Xn^W3eS5&_>oyG7iuOuw&<abMkSo529xc>*D6CAYJQ;<5?s0Ow0#yB~1H&vm**gjiVAz~Vj+^_8KNA~3XxRH1CA6;Nht_C)gTvKK?7Fqllth5R2tK!5l$FC`-dfbJvie^>&OJ#apzR5-k^U0szdM=$^XE)u`^Xa$`FSATPrFmjZi!Ak<pd?QZXLiwCC}V3Rr0QdDNEKj=BxERRFFtWS~q-_Z=CaXW)%0D|572L``@no;xaR@j^dJPeLp#ynEJv(Goq4Xd7x7b$HQnjZ~k!Rf>?aIZSN9!5Bk{5c$N-jqDZ;H2wE<tarDX<d0`48c2NlWVMMcP0U3h6V<Cj&l-A_-1kvb;Ol3vAIRdnsdxTvNZ`I^s7_a$zDnNw7B~1KOV-o9g``t9N#T)bx`MxQ^k0i%wcAE&g%D&|4XH8Cu!Nf7({*7B6-W~d=b<ed3H$8Li?{^n+RpE#bgE19uc79U(BkaZ7nEpR~q2e7=00-xYZCJ&H4cz!=%`Jjm5d^(B4$(^&zIr}mnJjODK5zs<1DG~JUQ(7(?HRL+GoiQrW@n;rc-NiHy^`*?I?i-oC5I2g2d$)FbATxSd5Pmdk=pUn47uJ0*ElNKWYrXxgkh!F<amH#W^85ajYM8>=yNa9m-lxU!=dmFbx~dp()X_mC`e(_lGnfsF;6w}ZjJt6@V)}2eDT2RJGx-cJ!`t@OUKHJzEeDH?|u8f?LGLKtPq^KV`Lk*NS}${JcJ@?V7203N%4wtiZskQplW{AS7IBR3%wph`743KIs2k(wIve>SBPd%j4zj@t6NS8$5A@;6!Q{d)@Iq|C^dp{13`vmm6iYd5xaxVeny8>^17h0^ZBkOBNv=89soI=k-$)*&l#+?<!n*Acj)^_PqrE}Q^6dBaj(6}vhl_YinrbkF{i{5Lguy=w0ny`_Y{(*z!qOx5CYGqNtTLKYVi2il*6SSg1QEDxy7Q#sKaqr)gCb7+NG3!K=FtwxL5Y%R~<g8_nJcNGn~i4j{9!HTZcQGaofE^RWWX`LP%IhdWWl0nkPOPCJS&OT@qdN1_KeQJG6{?@>~p}2rxHbBU)fhdR4k0s!D0Yb;E0otsu=Z95fwmJgm1UAoy~xr_JM5&z72Q4CWTpy=VhOB&~HhgjHM5!Y^9_-%K4XU2jvh)DY$&EY2MeT8;=eifD8ElZ<(TMItKkpKN8nIT{L4G^g*RBFnQyhni5>GrX|gx~dS0>o>07HbJRCaxt0%3U=jxd!(1j<G0;U9(#79;x3gv0U;AO_cA#65eN1Dh-g7^=^{01q4;1$;N!1Fma)IkQ`(zk%QQzn#+Q1H+x@^1!G_sZ*lhRti4@$Y^7&S(!zl~Mrc8J}O8g~$RzkA4EBub^d{<MO)V9@1G{Tkq11Se2zM4MVJG$MdQ0<1Cf|o%w0y8yKt4(;pR#iAgT=6p8=Cz^LQlO($UiXO~epJGbG3Yexb$<ofs(J_xHZ|G9ObEDL&T*;hu0)mJy-?<wE2##P8Rb3?r!;&#*t!=1@$nhpR;>6OpBp3DcVIC-)~rdApBsm)>5n@sAda(xb_XO~EH#~y!(9HkvdM$m?#lT16i0+Nf;PZTJrXD5s4G;>zI?N^h>+><FPEdjt}-bI&8pZb^(LR<j|E83zu0cYI;9BmPZ`*aAep}xcJC5S5ttT}!}7+mUi@BPpCGw5yS~@}&k7#c+{}53msH?{iuf<8<8(9YWZJ#?>R>YpF}yZfN|-)NlGn>&b&`W1dRqSmni6T5uPbrh&RP^7;IB0ki&;_jJSR4u5KHjXruBEO9^GIchyj!?Md6jmuh6~9-ZLa?RpV{w-9KiEvu&Un*)pR?8_o@pFZ2et#|GY<aB#!mTW%3<_}2ip0M@krmw|M|iLS^^o60>XGA_?6Wm@E<Sc8-_j5hpFPW}!_-U5Ey?(Zc_u~m?X^hn++DSU$12tKpMBFIGK2(lVT{W6<7UrP_f_td7u$!FvWmqZo9y1VP+%@GZR;-u_`OAaT-Qwi>D{P$qzGY6OFsWpr2gffUyF)6xTGu2uYcc1mLfl$hO{$cy$lbEaWQ<b@D_h>7GL(u<*NC`|yceOK@%CBb1&1HNi`yd?pU-+B1nP|vM7Cegrtr_o^)J7VK&Bl#a?JhK>^fgs)`QC5C90o74tkX#mcw3E(1y{Bg2rP_@i`;%0Gr76cZHD-1W!S+H0U@I`@i$aYqjM3yLe3Sqwy|cqAYA-=w^p=}rL2%sqvzJ~WHopD;+0v{wtUkB*0abKx4l-ep^xAk9DlyMOZDOJ_09umy74t|1y9&ztSDGA)B&M3Tub6m%&2EV%HA0fP40AV2!k=bK&CCs_PK$?L_qP#nANT)4X~aDBjYsp>o!tf6p(u>d)@', '3@Yga=90(Gspe0lxfz%W8sIp$Ctc)p'), globals().get('__file__', '<bss_android/supervisor.py>'), 'exec'), globals())
+import errno
+import json
+import math
+import os
+import re
+import shlex
+import shutil
+import sys
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from . import __version__, far, load, procs, upkeep
+from .common import DELTA_AUTOEXEC, DELTA_WORKSPACE, FAR, MAIN_PLACE_ID, MAX_CLONES, PUBLIC_BUILD, REPO_DIR, account_root_name, account_workspace_dir, edit_config, find_account, is_android, load_config, rights, root_env, run_root
+from .cookie_login import clean_cookie, inject_cookie_to_clone, validate_cookie
+from .alerts import Alerts
+from .delta_key import CHROME_LINKS, DeltaKeyJobs, find_panel
+from .door import is_own_device, refuse
+from .front import Front, nobody_there
+from .logbook import hide, log, log_seldom
+from .optimize import AWAKE, apply_optimizations, boost_oom_protection, boot_id, display, restart_first, restore
+from .windows import HANDS, WINDOW, clone_tasks, not_responding, raise_clones, screen, screen_png
+PORT_TAKEN = 4
+STARTED = time.monotonic()
+JOINED: dict[str, float] = {}
+NEEDS_KEY: dict[str, bool] = {}
+WANTED: dict[str, float] = {}
+CLOSES: dict[str, bool] = {}
+SPOILED = 'close the helper and start it again, it puts that right' if FAR else 'type bss in termux, it says what to do'
+ASKED: dict[str, bool] = {}
+
+def tile_bounds(slot: int, total: int, w: int, h: int, dpi: int=200) -> tuple[int, int, int, int]:
+    top_pad, bot_pad = (50 * dpi // 200, max(h - 80 * dpi // 200, 400))
+    if total <= 1:
+        return (0, top_pad, w, bot_pad)
+    slot = min(max(slot, 1), total)
+    across = 1 if total == 2 else 2
+    lines = -(-total // across)
+    if w > h:
+        across, lines = (lines, across)
+    row, col = divmod(slot - 1, across)
+    last = slot == total
+    left, right = (w * col // across, w if last else w * (col + 1) // across)
+    height = bot_pad - top_pad
+    return (left, top_pad + height * row // lines, right, top_pad + height * (row + 1) // lines)
+
+def places(cfg: dict, accounts: list[dict] | None=None) -> dict[str, tuple[int, int, int, int]]:
+    on = [a for a in cfg.get('accounts', []) if a.get('enabled')] if accounts is None else accounts
+    on = sorted(on, key=lambda a: int(a['slot']))
+    w, h, dpi = display(cfg)
+    return {a['pkg']: tile_bounds(n, len(on), w, h, dpi) for n, a in enumerate(on, 1)}
+ROBLOX_LINK = re.compile('(?:https?://)?(?:www\\.|web\\.)?roblox\\.com/', re.I)
+
+def normalize_vip_uri(vip_link: str | None) -> str | None:
+    s = str(vip_link or '').strip()
+    if not s or 'REPLACE_ME' in s:
+        return None
+    if s.startswith('roblox://'):
+        return s if re.fullmatch('roblox://[\\w./?&=%:+-]+', s, re.ASCII) else None
+    if not ROBLOX_LINK.match(s):
+        return None
+    m = re.search('privateServerLinkCode=([A-Za-z0-9_-]+)', s)
+    if m:
+        return f'https://www.roblox.com/games/{MAIN_PLACE_ID}?privateServerLinkCode={m.group(1)}'
+    m2 = re.search('/share(?:-links)?\\?[^#]*code=([A-Za-z0-9_-]+)', s)
+    if m2:
+        return f'https://www.roblox.com/share?code={m2.group(1)}&type=Server'
+    return None
+
+def shared_link(cfg: dict) -> str:
+    if 'globalVipLink' in cfg:
+        return str(cfg['globalVipLink'] or '')
+    links = [a['vipLink'] for a in cfg.get('accounts', []) if not a.get('vipOwn') and normalize_vip_uri(a.get('vipLink'))]
+    return max(links, key=links.count, default='')
+
+def set_links(cfg: dict, acc: dict | None, change: dict):
+    if change.get('globalVipLink') is not None:
+        cfg['globalVipLink'] = change['globalVipLink']
+        for a in cfg.get('accounts', []):
+            if not a.get('vipOwn'):
+                a['vipLink'] = change['globalVipLink']
+    if change.get('vipLink') is not None and acc is not None:
+        acc.pop('vipOwn', None)
+        acc['vipLink'] = change['vipLink'] or shared_link(cfg)
+        if change['vipLink']:
+            acc['vipOwn'] = True
+
+def link_end(link: str | None) -> str | None:
+    uri = normalize_vip_uri(link)
+    return (re.findall('code=([\\w-]+)', uri, re.I) or [uri])[-1][-4:] if uri else None
+
+def resize_pkg_window(pkg: str, bounds: tuple[int, int, int, int], bring_front: bool=False) -> bool:
+    task = clone_tasks().get(pkg)
+    if not task:
+        return False
+    l, t, r, b = bounds
+    res = run_root(f"am task resize {task['task']} {l} {t} {r} {b}")
+    if bring_front:
+        raise_clones(pkg, tasks={pkg: task})
+    return res.returncode == 0
+
+def tile_all(cfg: dict, count: int | None=None) -> dict:
+    targets = cfg.get('accounts', [])[:count] if count else [a for a in cfg.get('accounts', []) if a.get('enabled')]
+    tasks = clone_tasks()
+    if FAR:
+        raise_clones(*tasks, tasks=tasks)
+        return {'ok': True, 'tiled': dict.fromkeys(tasks, True)}
+    done = {}
+    for pkg, (l, top, r, b) in places(cfg, targets).items():
+        t = tasks.get(pkg)
+        done[pkg] = bool(t) and run_root(f"am task resize {t['task']} {l} {top} {r} {b}").returncode == 0
+    raise_clones(*done, tasks=tasks)
+    return {'ok': True, 'tiled': done}
+
+def back_in_place(tries: int=6, wait: float=0.7) -> bool:
+    if FAR:
+        return True
+    cfg = load_config()
+    place = places(cfg)
+    w, h, _dpi = display(cfg)
+    for n in range(tries):
+        if n:
+            time.sleep(wait)
+        tasks = clone_tasks()
+        wrong = [p for p, at in place.items() if p in tasks and tuple(tasks[p]['bounds']) != at]
+        if not wrong:
+            return True
+        full = [p for p in wrong if tuple(tasks[p]['bounds']) in ((0, 0, w, h), (0, 0, h, w)) and len(place) > 1]
+        if full:
+            raise_clones(*[p for p in tasks if p not in full], tasks=tasks)
+            raise_clones(*full, tasks=tasks)
+        else:
+            run_root('; '.join(('am task resize {} {} {} {} {} >/dev/null 2>&1'.format(tasks[p]['task'], *place[p]) for p in wrong)))
+    return False
+
+def _write_text_file(path: str, text: str):
+    if FAR:
+        far.write(path, text)
+        return
+    parent = os.path.dirname(path)
+    try:
+        os.makedirs(parent, exist_ok=True)
+        tmp = path + '.tmp'
+        with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text)
+        os.replace(tmp, path)
+    except PermissionError:
+        import base64
+        b64 = base64.b64encode(text.encode('utf-8')).decode('ascii')
+        folder, new, old = (shlex.quote(p) for p in (parent, path + '.tmp', path))
+        run_root(f"mkdir -p {folder} && echo '{b64}' | base64 -d > {new} && mv -f {new} {old}")
+
+def sync_autoexec(build: str | None=None) -> dict:
+    source = os.path.join(REPO_DIR, 'autoexec', 'bss_loader.luau')
+    with open(source, 'r', encoding='utf-8') as f:
+        loader_txt = f.read()
+    dst_loader = f'{DELTA_AUTOEXEC}/bss_loader.luau'
+    _write_text_file(dst_loader, loader_txt)
+    return {'ok': True, 'autoexec': dst_loader}
+
+def launch_account(acc: dict, cfg: dict, total_tiles: int=0, restart: bool=False) -> dict:
+    with HANDS:
+        return _launch(acc, cfg, total_tiles, restart)
+
+def _launch(acc: dict, cfg: dict, total_tiles: int, restart: bool) -> dict:
+    pkg = acc['pkg']
+    slot = int(acc['slot'])
+    JOINED[pkg] = time.time()
+    if restart:
+        run_root(f'am force-stop {pkg}')
+        time.sleep(0.8)
+    vip = normalize_vip_uri(acc.get('vipLink'))
+    go = f"am start{WINDOW} -a android.intent.action.VIEW -d {shlex.quote(vip or f'roblox://placeId={MAIN_PLACE_ID}')} -p {pkg}"
+    if FAR:
+        r = run_root(go)
+        bad = 'Error:' in (r.stdout or '') + (r.stderr or '')
+        return {'ok': r.returncode == 0 and (not bad), 'pkg': pkg, 'slot': slot, 'vip': bool(vip), **({'error': "android can't open roblox. is delta installed there?"} if bad else {})}
+    on = [a for a in cfg.get('accounts', []) if a.get('enabled') and a['pkg'] != pkg] + [acc]
+    bounds = places(cfg, on)[pkg] if len(on) >= total_tiles else tile_bounds(slot, total_tiles, *display(cfg))
+    r = run_root(go)
+    if 'Error:' in (r.stdout or '') + (r.stderr or ''):
+        return {'ok': False, 'pkg': pkg, 'slot': slot, 'vip': bool(vip), 'bounds': bounds, 'resized': False, 'error': f"android can't open {pkg}. is that clone installed?"}
+    resized = False
+    for delay in (2.0, 1.5, 1.5):
+        time.sleep(delay)
+        resized = resize_pkg_window(pkg, bounds)
+        if resized:
+            time.sleep(1.0)
+            resized = resize_pkg_window(pkg, bounds)
+            break
+    oom = boost_oom_protection([pkg], int(cfg.get('supervisor', {}).get('oom_score_adj', -500)))
+    return {'ok': r.returncode == 0, 'pkg': pkg, 'slot': slot, 'vip': bool(vip), 'bounds': bounds, 'resized': resized, 'oom': oom}
+
+def stop_account(pkg: str) -> bool:
+    with HANDS:
+        return run_root(f'am force-stop {pkg}').returncode == 0
+
+def phone_time() -> float:
+    return far.now() if FAR else time.time()
+
+def read_json_safe(path: str) -> dict | None:
+    if FAR:
+        return far.read_json(path)
+    try:
+        if not os.path.isfile(path):
+            return None
+        for again in (True, False):
+            with open(path, 'r', encoding='utf-8') as f:
+                text = f.read()
+            try:
+                return json.loads(text)
+            except ValueError:
+                if again:
+                    time.sleep(0.1)
+        return None
+    except PermissionError:
+        r = run_root(f'cat {shlex.quote(path)} 2>/dev/null')
+        if r.returncode == 0 and r.stdout.strip():
+            try:
+                return json.loads(r.stdout)
+            except Exception:
+                return None
+        return None
+    except Exception:
+        return None
+
+def read_dict(path: str) -> dict:
+    got = read_json_safe(path)
+    return got if isinstance(got, dict) else {}
+
+def sub(d: dict, name: str) -> dict:
+    return d[name] if isinstance(d.get(name), dict) else {}
+
+def number(v) -> float:
+    return float(v) if isinstance(v, (int, float)) and math.isfinite(v) else 0.0
+
+def write_studio_status(cfg: dict):
+    now = phone_time()
+    accounts_meta = [{'userId': acc.get('userId'), 'name': acc.get('name'), 'recoveryArmed': bool(acc.get('enabled'))} for acc in cfg.get('accounts', []) if acc.get('userId')]
+    payload = {'utc': now, 'recording': True, 'keepAwake': True, 'backend': 'bss-android', 'version': __version__, 'accounts': accounts_meta}
+    encoded = json.dumps(payload)
+    for acc in cfg.get('accounts', []):
+        if not acc.get('userId'):
+            continue
+        ws = account_workspace_dir(acc.get('userId'))
+        _write_text_file(os.path.join(ws, 'studio-status.json'), encoded)
+read_ram = procs.ram
+
+def installed(pkg: str | None) -> bool | None:
+    if not is_android():
+        return None
+    if FAR:
+        return far.has_app(pkg)
+    try:
+        return bool(pkg) and bool(os.stat(f'/data/data/{pkg}'))
+    except FileNotFoundError:
+        return None if rights() == 'adb' else False
+    except OSError:
+        return None
+
+def has_login(acc: dict) -> bool:
+    return bool(acc.get('signedIn') or str(acc.get('cookie') or '').strip())
+LOGIN_SITE = 'https://beeswarm67.sbs/'
+
+def starter_asks(ws: str, playing: bool, pres: dict, p_age: float | None, now: float) -> tuple[dict, dict | None]:
+
+    def kept(name: str) -> dict:
+        return read_dict(os.path.join(ws, name))
+    asked, said = (kept('consent-open.json') if playing else {}, kept('consent.json'))
+    if isinstance(asked.get('text'), str) and asked['text'].strip() and (asked.get('version') is not None):
+        if not (said.get('accepted') is True and said.get('version') == asked['version'] and (number(said.get('decidedAt')) >= number(asked.get('made')))):
+            return ({'state': 'asks'}, {'version': asked['version'], 'text': asked['text'][:20000]})
+    login, out = (kept('login.json'), kept('login-open.json'))
+    link = str(out.get('link') or '')
+    if link.startswith(LOGIN_SITE) and re.fullmatch('[!-~]{1,4000}', link) and (number(out.get('ends')) > now) and (number(out.get('made')) >= number(login.get('ok'))):
+        return ({'state': 'waits', 'link': link, 'code': re.sub('[^A-Za-z0-9]', '', str(out.get('code') or ''))[:8].upper(), 'ends': int(number(out['ends']))}, None)
+    if playing and p_age is not None and (p_age < 45) and (pres.get('asks') == 'login' or ('asks' not in pres and str(pres.get('doing') or '').startswith('waits for you: copy the link'))):
+        return ({'state': 'none', 'window': True}, None)
+    if login.get('key'):
+        return ({'state': 'in', 'person': ' '.join(str(login.get('person') or '').split())[:60]}, None)
+    return ({'state': 'none'}, None)
+
+def answer_consent(acc: dict, row: dict, data: dict) -> dict:
+    asked = row.get('consent')
+    if not isinstance(data.get('yes'), bool):
+        return {'ok': False, 'error': 'yes or no?'}
+    if not asked or asked['version'] != data.get('version'):
+        return {'ok': False, 'error': "that question isn't open any more"}
+    _write_text_file(os.path.join(account_workspace_dir(acc.get('userId')), 'consent-answer.json'), json.dumps({'version': asked['version'], 'yes': data['yes'], 'at': int(phone_time())}))
+    log(f"[order] recordings: {('yes' if data['yes'] else 'no')} for {acc.get('name')}, pressed on the pc page")
+    return {'ok': True}
+
+def want_login(acc: dict, row: dict) -> dict:
+    if not row.get('process') or not acc.get('userId'):
+        return {'ok': False, 'error': "the game of this account isn't open"}
+    if time.monotonic() - WANTED.get(acc['pkg'], -99) < 10:
+        return {'ok': False, 'error': 'it is on its way, give it a moment'}
+    WANTED[acc['pkg']] = time.monotonic()
+    _write_text_file(os.path.join(account_workspace_dir(acc['userId']), 'login-wanted.json'), json.dumps({'at': int(phone_time())}))
+    return {'ok': True}
+FRESH: dict[int, float] = {}
+
+def recognise(cfg: dict, now: float) -> dict | None:
+    if rights() != 'adb':
+        return None
+    free = [a for a in cfg.get('accounts', []) if FAR or (not a.get('userId') and a.get('pkg') in JOINED)]
+    if not free:
+        FRESH.clear()
+        return None
+    owned, alive = ({int(a['userId']) for a in cfg['accounts'] if a.get('userId') and (not FAR)}, {})
+    try:
+        folders = far.names(DELTA_WORKSPACE) if FAR else os.listdir(DELTA_WORKSPACE)
+    except OSError:
+        return None
+    for uid in (int(m[1]) for m in map(re.compile('bss-public-([1-9]\\d{0,13})').fullmatch, folders) if m):
+        pres = read_json_safe(os.path.join(account_workspace_dir(uid), 'presence.json')) if uid not in owned else None
+        if isinstance(pres, dict) and pres.get('userId') == uid and isinstance(pres.get('utc'), (int, float)) and (-5 < now - pres['utc'] < 60):
+            alive[uid] = pres
+    for uid in set(FRESH) - set(alive):
+        del FRESH[uid]
+    for uid in alive:
+        FRESH.setdefault(uid, now)
+    open_ones = procs.running([a['pkg'] for a in free])
+    free = [a for a in free if a['pkg'] in open_ones]
+    if len(free) != 1 or len(alive) != 1:
+        return None
+    acc, (uid, pres) = (free[0], next(iter(alive.items())))
+    if not FAR and FRESH[uid] <= JOINED[acc['pkg']] or uid in (acc.get('notThese') or []) or uid == acc.get('userId'):
+        return None
+    name = ' '.join(str(pres.get('name') or uid).split())[:40]
+
+    def take(c: dict):
+        mine = find_account(c, acc['pkg'])
+        if mine.get('userId') == acc.get('userId'):
+            mine.update(userId=uid, name=name, enabled=True, found=True)
+            if not normalize_vip_uri(mine.get('vipLink')):
+                mine['vipLink'] = shared_link(c)
+    edit_config(take)
+    log(f"[accounts] {name} plays in clone {acc['slot']}, so that slot is theirs now")
+    return {'slot': acc['slot'], 'userId': uid, 'name': name}
+
+def not_mine(acc: dict):
+    wrong = acc.get('userId')
+    acc.update(userId=None, name='', enabled=False, notThese=[*(acc.get('notThese') or []), wrong][-20:])
+    acc.pop('found', None)
+
+def collect_status(cfg: dict, slot: int | None=None) -> dict:
+    ram = read_ram()
+    wanted = [a for a in cfg.get('accounts', []) if slot is None or a.get('slot') == slot]
+    try:
+        proc_map = procs.running([a['pkg'] for a in wanted if a.get('pkg')])
+    except procs.Away:
+        proc_map = {}
+    now = time.time()
+    accounts_out = []
+    for acc in wanted:
+        ws = account_workspace_dir(acc.get('userId'))
+        pres = read_dict(os.path.join(ws, 'presence.json'))
+        agent = read_dict(os.path.join(ws, 'agent-state.json'))
+        ctrl = read_dict(os.path.join(ws, 'control', 'state.json'))
+        p_age = round(now - pres['utc'], 1) if number(pres.get('utc')) else None
+        login, consent = starter_asks(ws, bool(proc_map.get(acc.get('pkg'))), pres, p_age, now) if acc.get('userId') else ({'state': 'none'}, None)
+        story, econ = (sub(agent, 'story'), sub(agent, 'economy'))
+        goal = sub(story, 'goal')
+        eta, plan = (sub(goal, 'eta'), sub(goal, 'economyPlan'))
+        missing = [{'item': m.get('item'), 'name': m.get('name'), 'have': m.get('have', 0), 'need': m.get('need', 0)} for m in (goal['missing'] if isinstance(goal.get('missing'), list) else []) if isinstance(m, dict) and number(m.get('need')) > 0][:6]
+        accounts_out.append({'slot': acc.get('slot'), 'name': acc.get('name'), 'role': acc.get('role', 'alt'), 'userId': acc.get('userId'), 'pkg': acc.get('pkg'), 'enabled': acc.get('enabled', False), 'installed': installed(acc.get('pkg')), 'has_cookie': has_login(acc), 'found': bool(acc.get('found')), 'has_vip': bool(normalize_vip_uri(acc.get('vipLink'))), 'vip_end': link_end(acc.get('vipLink')), 'vip_own': bool(acc.get('vipOwn')), 'login': login, 'consent': consent, 'process': proc_map.get(acc.get('pkg')), 'needs_key': bool(proc_map.get(acc.get('pkg')) and NEEDS_KEY.get(acc.get('pkg'))), 'closes': bool(CLOSES.get(acc.get('pkg'))), 'asked': bool(proc_map.get(acc.get('pkg')) and ASKED.get(acc.get('pkg'))), 'presence_age_s': p_age, 'placeId': pres.get('placeId'), 'disconnected': pres.get('disconnected'), 'wrongPlace': pres.get('wrongPlace'), 'visiting': pres.get('visiting'), 'memoryMb': pres.get('memoryMb'), 'safe': pres.get('safe'), 'running': pres.get('running'), 'phase': pres.get('phase'), 'job': pres.get('job'), 'field': pres.get('field') or agent.get('field'), 'doing': agent.get('doing') or story.get('doing') or pres.get('doing'), 'why': agent.get('why') or story.get('why'), 'honey': agent.get('honey') or pres.get('honey'), 'honeyPerHour': econ.get('inflowPerHour') if number(econ.get('seconds')) >= 60 else None, 'goal': {'name': goal.get('name') or plan.get('goal'), 'line': goal.get('line'), 'nextLine': goal.get('nextLine'), 'hours': eta.get('hours'), 'have': goal.get('honeyHave', 0), 'need': goal.get('honeyNeed', 0), 'items': missing}, 'control_online': bool(ctrl)})
+    return {'utc': int(now), 'version': __version__, 'public': True, 'vip_end': link_end(shared_link(cfg)), 'ram': ram, 'ram_summary': [f"ram {ram['total_mb'] - ram['free_mb']:,} of {ram['total_mb']:,} mb used, {ram['free_mb']:,} mb free"], 'accounts': accounts_out}
+MEMORY_REJOIN_EVERY = 3600
+SETTLE = 10
+STEADY = 120
+LOADING = 240
+LEFT_WAIT = {'teleport': 180, 'elsewhere': 600}
+
+def from_before(age: float | None, since: float | None) -> bool:
+    return age is not None and since is not None and (age > since - SETTLE)
+
+def left_how(pres: dict, gone: dict, now: float) -> str | None:
+    if pres.get('teleporting'):
+        return 'teleport'
+    return {'285': 'teleport', '264': 'elsewhere', '273': 'elsewhere'}.get(str(pres.get('code') or _code(gone, now)))
+
+def _code(gone: dict, now: float) -> str:
+    at = gone.get('utc')
+    return str(gone.get('code') or '') if isinstance(at, (int, float)) and now - 900 < at < now + 60 else ''
+
+def rejoin_reason(pid: bool, pres: dict, age: float | None, up: float, rss_mb: float | None, needs_key: bool | None, silent_limit: float, mem_limit: float, since: float | None=None, loading: float | None=None, hold: bool=False) -> str | None:
+    if not pid:
+        return 'not_running'
+    if since is not None:
+        up = min(up, since)
+        if from_before(age, since):
+            age = None
+    if age is not None and age < silent_limit:
+        if pres.get('wrongPlace'):
+            return 'trip_over'
+        if pres.get('disconnected'):
+            return None if hold else 'disconnected_or_wrong_place'
+        if rss_mb and rss_mb > mem_limit and pres.get('safe', False) and (not pres.get('visiting')) and (since is None or since > MEMORY_REJOIN_EVERY):
+            return f'memory_{int(rss_mb)}mb'
+        return None
+    if up < (loading or silent_limit) or needs_key or needs_key is None:
+        return None
+    return 'no_script_and_no_key_panel' if age is None else f'silent_{int(age)}s'
+
+def in_words(reason: str, pres: dict, gone: dict, now: float) -> str:
+    if reason == 'not_running':
+        return f"the app is closed ({read_ram()['free_mb']} mb of ram free)"
+    if reason == 'trip_over':
+        return f"its trip to {pres['wrongPlace']} is over"
+    if reason == 'disconnected_or_wrong_place':
+        code = str(pres.get('code') or _code(gone, now))
+        words = str(gone.get('message') or '')[:80] if code and code == _code(gone, now) else ''
+        return 'disconnected' + (f" (error {code}{(': ' + words if words else '')})" if code else '')
+    if reason == 'window_closed':
+        return 'its window was closed'
+    if reason == 'left_while_hidden':
+        return 'roblox left the game while its window was hidden'
+    if reason.startswith('memory_'):
+        return f'the game uses {reason[7:-2]} mb'
+    return 'neither the script nor the key panel showed up' if reason.startswith('no_script') else f"the script is {reason.replace('_', ' for ')}"
+
+def why_again(reason: str, pres: dict, gone: dict, now: float) -> str:
+    if reason == 'not_running':
+        return 'the app was closed'
+    if reason == 'trip_over':
+        return f"its trip to {pres['wrongPlace']} was over"
+    if reason == 'disconnected_or_wrong_place':
+        return 'roblox disconnected it' + in_words(reason, pres, gone, now)[len('disconnected'):]
+    if reason.startswith('memory_'):
+        return f'the game had grown to {reason[7:-2]} mb'
+    if reason.startswith('silent_'):
+        return f'its script said nothing for {reason[7:-1]} s'
+    return "its script didn't start" if reason.startswith('no_script') else in_words(reason, pres, gone, now)
+
+def must_close(tries: int, script_alive: bool) -> bool:
+    return tries >= (6 if script_alive else 2)
+
+def trouble(pid: bool, pres: dict, age: float | None, needs_key: bool | None) -> str | None:
+    if not pid:
+        return 'the app is closed'
+    if age is not None and age < 60:
+        return 'disconnected' if pres.get('disconnected') else 'in the wrong place' if pres.get('wrongPlace') else None
+    return 'waiting for a delta key' if needs_key else SILENT
+SILENT = "the script isn't answering"
+
+def still_signing_in(cfg: dict) -> list[dict]:
+    return [a for a in cfg.get('accounts', []) if not a.get('enabled') and (not a.get('userId')) and (FAR or a.get('pkg') in JOINED)]
+
+class WatchdogState:
+    LOOK_EVERY = 10 if FAR else 30
+    AT_ONCE = 30
+    NUDGE_EVERY = 480
+    STOOD_STILL = 300
+    REST = 5
+    RUN = f'{time.time_ns():x}'
+
+    def __init__(self, busy_slot=lambda: None, stopwatch=time.monotonic):
+        self.stopwatch = stopwatch
+        self.clocks = (time.time(), stopwatch())
+        self.last_rejoin: dict[str, float] = {}
+        self.backoff_idx: dict[str, int] = {}
+        self.delays = [10, 60, 60, 120, 300, 900]
+        self.pids: dict[str, tuple[str, float]] = {}
+        self.looked = 0.0
+        self.key_panel: dict[str, bool | None] = {}
+        self.busy_slot = busy_slot
+        self.nudged: dict[str, float] = {}
+        self.down: dict[str, str] = {}
+        self.pres: dict[str, dict] = {}
+        self.ahead: dict[str, tuple[float, float]] = {}
+        self.may_be_silent: dict[str, float] = {}
+        self.steady: dict[str, float] = {}
+        self.waiting: dict[str, float] = {}
+        self.gone_at: dict[str, float] = {}
+        self.told: dict[str, str] = {}
+        self.hung: str | None = None
+        self.shut: dict[str, tuple[float, int]] = {}
+        self.boot = ('', 0.0)
+        self.why: dict[str, str] = {}
+        self.deeds: list[dict] = []
+        self.rests: float | None = None
+        self.front = Front(busy_slot, back_in_place, self.at_front)
+
+    def jumped(self) -> float:
+        (at, ran), self.clocks = (self.clocks, (time.time(), self.stopwatch()))
+        took = self.clocks[1] - ran
+        by = self.clocks[0] - at - (took if took < self.STOOD_STILL else 5)
+        return by if abs(by) > 5 else 0.0
+
+    def move(self, by: float):
+        for book in (self.last_rejoin, self.nudged, self.may_be_silent, self.steady, self.waiting, self.gone_at, JOINED, FRESH):
+            for key in list(book):
+                book[key] += by
+        self.pids = {p: (pid, at + by) for p, (pid, at) in self.pids.items()}
+        self.ahead = {p: (utc, at + by) for p, (utc, at) in self.ahead.items()}
+        self.shut = {p: (at + by, times) for p, (at, times) in self.shut.items()}
+        self.looked += by
+        self.may_be_silent.update(dict.fromkeys(self.pids, time.time()))
+        log(f"[watchdog] the clock went {abs(by):.0f} s {('on' if by > 0 else 'back')} at once, the games get a moment to say something")
+
+    def note(self, acc: dict, state: str, what: str | None):
+        if self.told.get(acc['pkg']) != state:
+            self.told[acc['pkg']] = state
+            if what:
+                log(f"[watchdog] {acc.get('name') or 'clone ' + str(acc['slot'])}{what}")
+                self.did(acc['slot'], what.lstrip(': '))
+
+    def did(self, slot: int | None, what: str):
+        n = self.deeds[-1]['n'] + 1 if self.deeds else 1
+        self.deeds = [*self.deeds[-11:], {'n': n, 'at': time.monotonic(), 'slot': slot, 'what': hide(what)[:200]}]
+
+    def at_front(self, text: str):
+        log(text)
+        self.did(None, text.removeprefix('[front] '))
+
+    def tells(self) -> dict:
+        now = time.monotonic()
+        return {'every': self.REST, 'ago': None if self.rests is None else round(now - self.rests, 1), 'did': [{'id': f"{self.RUN}-{d['n']}", 'ago': int(now - d['at']), 'slot': d['slot'], 'what': d['what']} for d in self.deeds]}
+
+    def back(self, pkg: str) -> dict | None:
+        began, now = (self.waiting.get(pkg), time.time())
+        return {'why': self.why.get(pkg, ''), 'ago': int(max(0, now - began)), 'try': max(1, self.backoff_idx.get(pkg, 1))} if began else None
+
+    def said(self, acc: dict, now: float) -> tuple[dict, float | None]:
+        pkg = acc['pkg']
+        pres = read_dict(os.path.join(account_workspace_dir(acc.get('userId')), 'presence.json'))
+        if number(pres.get('utc')):
+            self.pres[pkg] = pres
+        pres = self.pres.get(pkg, {})
+        utc = pres.get('utc')
+        if utc is None:
+            return ({}, None)
+        if utc <= now + 5:
+            return (pres, max(0.0, now - utc))
+        if self.ahead.get(pkg, (0, 0))[0] != utc:
+            self.ahead[pkg] = (utc, now)
+        return (pres, now - self.ahead[pkg][1])
+
+    def look(self, pkgs: list[str]):
+        now = time.time()
+        if not pkgs:
+            self.hung = None
+        if not pkgs or now - self.looked < self.LOOK_EVERY:
+            return
+        self.looked = now
+        tasks = clone_tasks()
+        focus = run_root('dumpsys window | grep mCurrentFocus').stdout
+        self.hung = not_responding(focus)
+        ASKED.clear()
+        if FAR and 'GrantPermissionsActivity' in focus:
+            ASKED.update(dict.fromkeys(pkgs, True))
+        pixels, width = screen()
+        seen = {p: tasks[p] for p in pkgs if p in tasks and tasks[p]['visible']}
+        panels = {p: find_panel(pixels, width, t['bounds']) for p, t in seen.items()}
+        for p in pkgs:
+            self.key_panel[p] = bool(panels[p]) if p in panels else None
+            NEEDS_KEY[p] = bool(self.key_panel[p])
+        self.nudge(panels, tasks)
+
+    def nudge(self, panels: dict[str, dict | None], tasks: dict):
+        now = time.time()
+        due = [p for p, at in panels.items() if at and now - self.nudged.get(p, 0) >= self.NUDGE_EVERY]
+        if due and nobody_there(run_root('dumpsys window | grep mCurrentFocus').stdout, tasks):
+            for p in due:
+                x, y = panels[p]['label']
+                with HANDS:
+                    run_root(f'input tap {x} {y}')
+                self.nudged[p] = now
+
+    def closes_at_once(self, pkg: str, pid: str, now: float) -> bool:
+        began = JOINED.get(pkg)
+        if began:
+            counted, times = self.shut.get(pkg, (0.0, 0))
+            if pid and now - began > self.AT_ONCE:
+                self.shut[pkg] = (began, 0)
+            elif not pid and began != counted and (4 < now - began < self.AT_ONCE + 15):
+                self.shut[pkg] = (began, times + 1)
+        CLOSES[pkg] = self.shut.get(pkg, (0, 0))[1] >= 2
+        if not CLOSES[pkg]:
+            self.boot = ('', 0.0)
+        elif time.monotonic() - self.boot[1] > 30:
+            was, boot = (self.boot[0], boot_id())
+            self.boot = (was or boot, time.monotonic())
+            if was and boot and (was != boot):
+                self.shut.pop(pkg)
+                CLOSES[pkg] = False
+        return CLOSES[pkg]
+
+    def tick(self, cfg: dict):
+        by = self.jumped()
+        if by:
+            self.move(by)
+        try:
+            write_studio_status(cfg)
+        except OSError as e:
+            log_seldom(f"[watchdog] can't write studio-status.json: {e.strerror or e}")
+        try:
+            if recognise(cfg, time.time()):
+                cfg = load_config()
+        except procs.Away:
+            pass
+        except Exception as e:
+            log_seldom(f"[accounts] can't see who plays: {type(e).__name__}: {e}")
+        sup = cfg.get('supervisor', {})
+        silent_limit = float(sup.get('silent_seconds', 180))
+        mem_limit = float(sup.get('memory_rejoin_mb', 2300))
+        oom_adj = int(sup.get('oom_score_adj', -500))
+        loading = float(sup.get('loading_seconds', LOADING))
+        enabled = [a for a in cfg.get('accounts', []) if a.get('enabled')]
+        others = [a['pkg'] for a in still_signing_in(cfg)]
+        try:
+            running = procs.running([a['pkg'] for a in enabled] + others)
+        except procs.Away as e:
+            log_seldom(f'[watchdog] {e}, so nothing is started or closed right now')
+            self.down = {str(a.get('name') or 'the game'): f'{e}. is it open?' for a in enabled}
+            return
+        others = {p: running.pop(p, None) for p in others}
+        self.front.pids = {p: r['pid'] for p, r in running.items()}
+        self.front.keep_awake = bool(sup.get('keep_awake', True))
+        if sup.get('all_cores', True) and root_env():
+            for line in procs.open_cores(self.front.pids):
+                log_seldom(f'[cores] {line}')
+                self.front.sure = 0.0
+        boost_oom_protection(list(running), oom_adj)
+        now = time.time()
+        seen, quiet = ({}, [])
+        for acc in enabled:
+            pkg = acc['pkg']
+            pid = str(running.get(pkg, {}).get('pid', ''))
+            if self.pids.get(pkg, (None, 0))[0] != pid:
+                self.pids[pkg] = (pid, now)
+                self.key_panel.pop(pkg, None)
+            pres, age = self.said(acc, now)
+            seen[pkg] = (pid, pres, age)
+            if pid and (age is None or age >= 45):
+                quiet.append(pkg)
+            else:
+                NEEDS_KEY[pkg] = self.key_panel[pkg] = ASKED[pkg] = False
+        quiet += [p for p, there in others.items() if there]
+        if FAR:
+            for pkg, pid in {**{p: s[0] for p, s in seen.items()}, **{p: str((r or {}).get('pid', '')) for p, r in others.items()}}.items():
+                self.closes_at_once(pkg, pid, now)
+        busy = self.busy_slot()
+        try:
+            if busy is None:
+                self.look(quiet)
+            else:
+                self.key_panel.update(dict.fromkeys(quiet))
+        except Exception as e:
+            self.key_panel.update(dict.fromkeys(quiet))
+            log_seldom(f"[watchdog] can't look at the screen: {type(e).__name__}: {e}")
+        down = {}
+        for acc in enabled:
+            try:
+                rss = running.get(acc['pkg'], {}).get('rss_mb')
+                what = self.clone(acc, cfg, *seen[acc['pkg']], rss, busy, now, silent_limit, mem_limit, loading, len(enabled))
+                if what:
+                    down[str(acc.get('name') or f"clone {acc['slot']}")] = what
+            except Exception as e:
+                log_seldom(f"[watchdog] {acc.get('name')}: {type(e).__name__}: {e}")
+        self.down = down
+
+    def clone(self, acc: dict, cfg: dict, pid: str, pres: dict, age: float | None, rss: float | None, busy: int | None, now: float, silent_limit: float, mem_limit: float, loading: float, total_tiles: int) -> str | None:
+        pkg, name = (acc['pkg'], str(acc.get('name') or f"clone {acc['slot']}"))
+        if busy is not None and int(acc['slot']) == busy:
+            self.may_be_silent[pkg] = now
+            return None
+        key = self.key_panel.get(pkg)
+        if key or ASKED.get(pkg):
+            self.may_be_silent[pkg] = now
+        last = max(self.last_rejoin.get(pkg, 0), JOINED.get(pkg, 0)) or None
+        since = now - last if last else None
+        what = trouble(bool(pid), pres, age, key)
+        gone, hold = ({}, False)
+        if pid and age is not None and (age < silent_limit) and pres.get('disconnected') and (not from_before(age, since)):
+            first = self.gone_at.setdefault(pkg, now)
+            gone = read_dict(os.path.join(account_workspace_dir(acc.get('userId')), 'last-disconnect.json'))
+            how = left_how(pres, gone, now)
+            hold = not pres.get('wrongPlace') and now - first < LEFT_WAIT.get(how, 0)
+            if hold and how == 'elsewhere':
+                what = 'opened on another device'
+                self.note(acc, 'elsewhere', f": the account was opened on another device, {('bluestacks' if FAR else 'the phone')} takes it back in {LEFT_WAIT[how] // 60} min")
+            elif hold:
+                self.note(acc, 'leaving', ' left for another place of the game, waiting for it to arrive')
+        else:
+            self.gone_at.pop(pkg, None)
+        tries = self.backoff_idx.get(pkg, 0)
+        if what == SILENT and tries >= 2:
+            what += ', also after joining again. when roblox wants an update there, it needs the newest delta'
+        if not what and (not from_before(age, since)):
+            self.steady.setdefault(pkg, now)
+            began = self.waiting.pop(pkg, None)
+            if began:
+                log(f'[watchdog] {name} plays again, {now - began:.0f} s after that')
+                self.did(acc['slot'], f'plays again, {now - began:.0f} s after that')
+            self.note(acc, f"in {pres.get('visiting')}", f" is in {pres['visiting']}, left alone until that trip is over" if pres.get('visiting') else None)
+            if now - self.steady[pkg] >= STEADY:
+                self.backoff_idx[pkg] = 0
+            elif tries >= 3:
+                what = f'keeps losing the game, {tries} rejoins so far'
+        else:
+            self.steady.pop(pkg, None)
+            if key:
+                self.backoff_idx[pkg] = 0
+                self.waiting.pop(pkg, None)
+                self.note(acc, 'key', ' waits for a delta key')
+        up = now - max(self.pids[pkg][1], self.may_be_silent.get(pkg, 0))
+        reason = rejoin_reason(bool(pid), pres, age, up, rss, key, silent_limit, mem_limit, since, loading, hold)
+        if pid and (not reason) and (not key) and (not hold):
+            mono = time.monotonic()
+            reason = self.front.why(pkg, mono, None if age is None else mono - age, -1000000000.0 if since is None else mono - since)
+        if CLOSES.get(pkg):
+            self.note(acc, 'closes', ': the game closed right after its start, twice. it stays closed until bluestacks was closed and opened again')
+            return 'the game closes right after its start'
+        if reason and now - (last or 0) >= self.delays[min(tries, len(self.delays) - 1)] and HANDS.acquire(blocking=False):
+            try:
+                if not self.still_wanted(acc) or self.busy_slot() == int(acc['slot']):
+                    return None
+                close = bool(pid) and (must_close(tries, age is not None and age < silent_limit) or self.hung == pkg)
+                self.last_rejoin[pkg] = now
+                self.backoff_idx[pkg] = tries + 1
+                self.waiting.setdefault(pkg, now)
+                self.told.pop(pkg, None)
+                log(f"[watchdog] {name}: {in_words(reason, pres, gone, now)}, {('closing the app and starting it' if close else 'joining again' if pid else 'starting it')}" + (f' (try {tries + 1})' if tries else ''))
+                self.why[pkg] = hide(why_again(reason, pres, gone, now))[:160]
+                self.did(acc['slot'], f"{('closed and opened' if close else 'opened')} again, {self.why[pkg]}" + (f', try {tries + 1}' if tries else ''))
+                if not launch_account(acc, cfg, total_tiles=total_tiles, restart=close).get('ok'):
+                    log(f'[watchdog] {name}: android refused to start it')
+                    self.did(acc['slot'], 'android refused to start it')
+            finally:
+                HANDS.release()
+        return what
+
+    @staticmethod
+    def still_wanted(acc: dict) -> bool:
+        try:
+            fresh = find_account(load_config(), acc['pkg'])
+        except (OSError, ValueError):
+            return True
+        return bool(fresh and fresh.get('enabled'))
+
+def control(data: dict, cfg: dict) -> dict:
+    act = data.get('action')
+    if act == 'optimize':
+        return apply_optimizations(cfg)
+    if act == 'restore':
+        _ready.clear()
+        return restore()
+    if act == 'awake':
+        return keep_awake(data.get('on') is True)
+    if act == 'sync_script':
+        return sync_autoexec(None)
+    if act == 'tile':
+        return tile_all(cfg, int(data['count']) if data.get('count') else None)
+    acc = find_account(cfg, data.get('account', ''))
+    if not acc:
+        return {'ok': False, 'error': 'account required'}
+    if act not in ('launch', 'stop'):
+        return {'ok': False, 'error': "the phone doesn't know that"}
+    log(f"[order] {('stop' if act == 'stop' else 'restart' if data.get('force') else 'join')} {acc.get('name')}" + (f" ({data['by']})" if data.get('by') else ''))
+    if act == 'launch' and installed(acc['pkg']) is False:
+        return {'ok': False, 'error': "delta isn't installed there yet, set it up first" if FAR else f"clone {acc['slot']} isn't made yet: type bss update in termux on the phone"}
+    if act == 'launch' and (not acc.get('userId')):
+        first_start(cfg)
+        note = 'in roblox tap quick log in, enter the code in the roblox app on your phone or pc, then open bee swarm there. the helper then sees by itself who it is' if rights() == 'adb' else f"nobody is signed in there. sign in on the phone, then type in termux: bss login {acc['slot']} --app"
+        return {**launch_account(acc, cfg), 'note': note}
+    if bool(acc.get('enabled')) != (act == 'launch'):
+        acc['enabled'] = act == 'launch'
+        edit_config(lambda c: find_account(c, acc['pkg']).update(enabled=act == 'launch'))
+    if act == 'stop':
+        JOINED.pop(acc['pkg'], None)
+        return {'ok': stop_account(acc['pkg']), 'pkg': acc['pkg']}
+    changed = first_start(cfg)
+    enabled = [a for a in cfg.get('accounts', []) if a.get('enabled')]
+    res = launch_account(acc, cfg, total_tiles=max(1, len(enabled)), restart=bool(data.get('force')))
+    return {**res, 'changed': changed} if changed else res
+
+def keep_awake(on: bool) -> dict:
+    cfg = edit_config(lambda c: c.setdefault('supervisor', {}).update(keep_awake=on))
+    if on:
+        return {'ok': apply_optimizations(cfg)['ok']}
+    restore(AWAKE)
+    return {'ok': True}
+_ready: list[bool] = []
+
+def first_start(cfg: dict) -> list[str]:
+    if _ready:
+        return []
+    res = apply_optimizations(cfg)
+    sync_autoexec()
+    if res['ok']:
+        _ready.append(True)
+    if res['changed']:
+        log('[phone] changed: ' + ', '.join(res['changed']) + '. `bss restore` puts it back')
+    return res['changed']
+
+def start_key(keys: DeltaKeyJobs, data: dict) -> dict:
+    kind = data.get('kind')
+    try:
+        slot = int(data.get('slot'))
+    except (TypeError, ValueError):
+        slot = 0
+    if kind not in ('link', 'enter') or not 1 <= slot <= MAX_CLONES:
+        return {'ok': False, 'error': 'pick a clone first'}
+    return keys.start(kind, slot, str(data.get('key') or '').strip())
+
+def account_change(data: dict) -> tuple[dict, str | None]:
+    out = {}
+    if data.get('name') is not None:
+        out['name'] = ' '.join(str(data['name']).split())[:40]
+    if data.get('role') is not None:
+        out['role'] = str(data['role'])
+        if not re.fullmatch('[\\w -]{1,20}', out['role']):
+            return ({}, 'a role is one short word')
+    if data.get('userId') is not None:
+        if not re.fullmatch('\\d{1,14}', str(data['userId'])) or not int(data['userId']):
+            return ({}, 'a user id is a number')
+        out['userId'] = int(data['userId'])
+    if data.get('enabled') is not None:
+        if not isinstance(data['enabled'], bool):
+            return ({}, 'enabled is true or false')
+        out['enabled'] = data['enabled']
+    for name in ('vipLink', 'globalVipLink'):
+        if data.get(name) is not None:
+            link = str(data[name]).strip()
+            if link and (not normalize_vip_uri(link)):
+                return ({}, "that isn't the link of a private server. it looks like https://www.roblox.com/share?code=...&type=Server")
+            out[name] = link
+    return (out, None)
+
+def sign_in(acc: dict, cookie: str, keep_name: bool=False) -> dict:
+    if FAR:
+        return {'ok': False, 'error': "over adb nobody can be signed in from outside, sign in inside the game's own window"}
+    cookie = clean_cookie(cookie)
+    meta = validate_cookie(cookie)
+    if not meta.get('ok'):
+        return meta
+    if installed(acc['pkg']) is False:
+        return {'ok': False, 'error': f"clone {acc['slot']} isn't made yet: type bss update in termux on the phone"}
+    change = {'signedIn': True, 'cookie': ''}
+    if meta.get('userId'):
+        change['userId'] = meta['userId']
+    if meta.get('name') and (not keep_name):
+        change['name'] = meta['name']
+    if not normalize_vip_uri(acc.get('vipLink')):
+        change['vipLink'] = shared_link(load_config())
+    with HANDS:
+        JOINED[acc['pkg']] = time.time()
+        res = inject_cookie_to_clone(acc['pkg'], cookie, verify=False)
+    if res.get('ok'):
+        edit_config(lambda c: find_account(c, acc['pkg']).update(change))
+    return {'ok': res.get('ok', False), 'pkg': acc['pkg'], 'userId': meta.get('userId'), 'name': meta.get('name')}
+
+def run_server_and_watchdog(port: int=8775):
+
+    def account_row(slot: int) -> dict | None:
+        return next(iter(collect_status(load_config(), slot)['accounts']), None)
+
+    def relaunch(slot: int, close: bool) -> dict:
+        return control({'action': 'launch', 'account': str(slot), 'force': close, 'by': 'key entry'}, load_config())
+
+    def pressed(data: dict, cfg: dict) -> dict:
+        if data.get('action') in ('launch', 'stop'):
+            acc = find_account(cfg, data.get('account', ''))
+            if acc and keys.busy_slot() == int(acc['slot']):
+                return {'ok': False, 'error': 'a key is being entered there, give it a moment'}
+        return control(data, cfg)
+    keys = DeltaKeyJobs(account_row, relaunch, log)
+    watchdog = WatchdogState(keys.busy_slot)
+    alerts = Alerts()
+
+    def pings(data: dict) -> dict:
+        if data.get('test'):
+            return alerts.test()
+        if not data:
+            return alerts.info()
+        res = alerts.save(data)
+        return res
+    first = {}
+    try:
+        first = edit_config(lambda c: None)
+    except (OSError, ValueError) as e:
+        log(f"[bss-android] accounts.json can't be used: {type(e).__name__}: {e}")
+
+    class Handler(BaseHTTPRequestHandler):
+        timeout = 60
+        MOST = 256 * 1024
+
+        def _allowed(self) -> bool:
+            why = refuse(self.client_address, port, self.headers)
+            if why:
+                self._send(403, {'ok': False, 'error': why})
+            return not why
+
+        def _send(self, code: int, body: dict):
+            raw = json.dumps(body).encode('utf-8')
+            self.send_response(code)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Content-Length', str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def log_message(self, fmt, *args):
+            pass
+
+        def do_GET(self):
+            self._answer(self._get)
+
+        def do_POST(self):
+            self._answer(self._post)
+
+        def _answer(self, run):
+            try:
+                run()
+            except ConnectionError:
+                pass
+            except Exception as e:
+                log_seldom(f"[page] {self.path.split('?')[0][:40]}: {type(e).__name__}: {e}")
+                spoiled = isinstance(e, json.JSONDecodeError)
+                try:
+                    self._send(500, {'ok': False, 'error': f"accounts.json can't be read, line {e.lineno} is spoiled. {SPOILED}" if spoiled else hide(f'{type(e).__name__}: {e}')[:200]})
+                except OSError:
+                    pass
+
+        def _get(self):
+            if not self._allowed():
+                return
+            cfg = load_config()
+            if self.path.startswith('/status'):
+                st = {**collect_status(cfg), 'daemon': own_cost(), 'restart_phone': restart_first(), 'keep_awake': bool((cfg.get('supervisor') or {}).get('keep_awake', True)), 'rights': rights(), 'watch': watchdog.tells()}
+                if FAR:
+                    st['android'] = procs.heard()
+                for a in st['accounts']:
+                    a['back'] = watchdog.back(a['pkg']) if a['enabled'] else None
+                self._send(200, st)
+            elif self.path.startswith('/load') and (not FAR):
+                self._send(200, load.report([a['pkg'] for a in cfg.get('accounts', []) if a.get('pkg')]))
+            elif self.path == '/key':
+                self._send(200, keys.snapshot())
+            elif self.path == '/alerts':
+                self._send(200, alerts.info())
+            elif self.path == '/screen.png':
+                png = screen_png()
+                if not png:
+                    self._send(503, {'ok': False, 'error': 'no picture'})
+                    return
+                self.send_response(200)
+                self.send_header('Content-Type', 'image/png')
+                self.send_header('Content-Length', str(len(png)))
+                self.end_headers()
+                self.wfile.write(png)
+            elif self.path.startswith('/accounts'):
+                rows = [{'slot': a.get('slot'), 'name': a.get('name'), 'role': a.get('role'), 'userId': a.get('userId'), 'pkg': a.get('pkg'), 'enabled': bool(a.get('enabled')), 'has_cookie': has_login(a), 'has_vip': bool(normalize_vip_uri(a.get('vipLink'))), 'vip_end': link_end(a.get('vipLink')), 'vip_own': bool(a.get('vipOwn'))} for a in cfg.get('accounts', [])]
+                self._send(200, {'ok': True, 'vip_end': link_end(shared_link(cfg)), 'accounts': rows})
+            else:
+                eps = ['/status', '/accounts', '/login', '/consent', '/login-link', '/control', '/key', '/alerts', '/screen.png']
+                self._send(200, {'ok': True, 'service': 'bss-android', 'version': __version__, 'endpoints': eps})
+
+        def _post(self):
+            if not self._allowed():
+                return
+            cfg = load_config()
+            length = self.headers.get('Content-Length') or '0'
+            if not length.isdigit() or int(length) > self.MOST:
+                self._send(413, {'ok': False, 'error': 'that is too much at once'})
+                return
+            try:
+                data = json.loads(self.rfile.read(int(length)).decode('utf-8') or '{}')
+            except ValueError:
+                self._send(400, {'ok': False, 'error': 'that is no json'})
+                return
+            if not isinstance(data, dict):
+                self._send(400, {'ok': False, 'error': 'that is no json object'})
+                return
+            if self.path == '/accounts':
+                slot = data.get('slot')
+                acc = find_account(cfg, slot) if slot is not None else None
+                if not acc:
+                    self._send(404, {'ok': False, 'error': 'account slot not found'})
+                    return
+                change, wrong = account_change(data)
+                if wrong:
+                    self._send(400, {'ok': False, 'error': wrong})
+                    return
+                if change.get('enabled') and (not (change.get('userId') or acc.get('userId'))):
+                    self._send(400, {'ok': False, 'error': 'nobody is signed in there yet'})
+                    return
+                links = {k: change.pop(k) for k in ('vipLink', 'globalVipLink') if k in change}
+
+                def change_accounts(c: dict):
+                    mine = find_account(c, acc['pkg'])
+                    if data.get('notMine') is True and mine.get('found'):
+                        not_mine(mine)
+                    mine.update(change)
+                    set_links(c, mine, links)
+                edit_config(change_accounts)
+                self._send(200, {'ok': True, 'slot': acc.get('slot')})
+            elif self.path == '/login':
+                acc = find_account(cfg, data.get('account', ''))
+                if not acc:
+                    self._send(404, {'ok': False, 'error': 'account not found'})
+                    return
+                res = sign_in(acc, data.get('cookie'), bool(data.get('keepName')))
+                self._send(200 if 'pkg' in res else 400, res)
+            elif self.path in ('/consent', '/login-link'):
+                acc = find_account(cfg, data.get('account', ''))
+                row = account_row(acc['slot']) if acc else None
+                if not row:
+                    self._send(404, {'ok': False, 'error': 'account not found'})
+                    return
+                self._send(200, answer_consent(acc, row, data) if self.path == '/consent' else want_login(acc, row))
+            elif self.path == '/key':
+                self._send(200, start_key(keys, data))
+            elif self.path == '/alerts':
+                self._send(200, pings(data))
+            elif self.path == '/control':
+                self._send(200, pressed(data, cfg))
+            else:
+                self._send(404, {'ok': False, 'error': 'not found'})
+
+    class Server(ThreadingHTTPServer):
+        allow_reuse_address = os.name != 'nt'
+
+        def handle_error(self, request, client_address):
+            e = sys.exc_info()[1]
+            log_seldom(f'[page] {type(e).__name__}: {e}')
+    host = '127.0.0.1' if (first.get('supervisor') or {}).get('listen') != 'tailscale' else '0.0.0.0'
+    try:
+        srv = Server((host, port), Handler)
+    except OSError as e:
+        if e.errno != errno.EADDRINUSE:
+            raise
+        log(f'[bss-android] something answers on port {port} already, most likely another one of these')
+        sys.exit(PORT_TAKEN)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    log(f'[bss-android] {__version__} answers on {host}:{port}')
+    if root_env() or rights() == 'adb':
+        watchdog.front.start(log_seldom)
+    try:
+        if keys.phone.links_can_be_off():
+            run_root(f'pm enable {CHROME_LINKS}')
+    except OSError as e:
+        log(f'[bss-android] {e}')
+    beat = [time.monotonic()]
+    threading.Thread(target=dead_man, args=(beat,), daemon=True).start()
+    cfg, tidy_at, warned = ({}, time.monotonic() + 300, -1000000000.0)
+    try:
+        while True:
+            try:
+                try:
+                    cfg = load_config()
+                except (OSError, ValueError) as e:
+                    log_seldom(f"[bss-android] accounts.json can't be read ({type(e).__name__}), going on with the last one")
+                watchdog.tick(cfg)
+                for acc in cfg.get('accounts', []):
+                    if acc.get('enabled') and watchdog.key_panel.get(acc['pkg']) and keys.again(int(acc['slot'])):
+                        break
+                alerts.tick(watchdog.down)
+                if time.monotonic() >= tidy_at:
+                    tidy_at = time.monotonic() + 3600
+                    trouble_there = upkeep.hourly(cfg, log_seldom)
+                    if trouble_there and time.monotonic() - warned > 6 * 3600:
+                        warned = time.monotonic()
+                        alerts.tell(trouble_there)
+            except Exception as e:
+                log_seldom(f'[watchdog] {type(e).__name__}: {e}')
+            beat[0] = watchdog.rests = time.monotonic()
+            time.sleep(watchdog.REST)
+    except KeyboardInterrupt:
+        srv.shutdown()
+
+def dead_man(beat: list[float], limit: float=600, leave=os._exit):
+    while time.monotonic() - beat[0] < limit:
+        time.sleep(30)
+    log(f'[bss-android] the watchdog has been stuck for {limit / 60:.0f} min, starting the daemon again')
+    leave(1)
+
+def own_cost() -> dict:
+    t, up = (os.times(), max(1.0, time.monotonic() - STARTED))
+    return {'up_s': int(up), 'cpu_pct': round(100 * (t.user + t.system + t.children_user + t.children_system) / up, 1)}

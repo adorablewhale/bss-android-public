@@ -1,12 +1,363 @@
-# bss-android public build
-import base64 as _b, hashlib as _h, zlib as _z
-def _l(_p, _k):
-    _d, _key = _b.b85decode(_p), _b.b85decode(_k)
-    _o, _s, _i = bytearray(len(_d)), _h.sha256(_key).digest(), 0
-    while _i < len(_d):
-        for _j, _v in enumerate(_d[_i:_i + 32]):
-            _o[_i + _j] = _v ^ _s[_j]
-        _s = _h.sha256(_s + _key).digest()
-        _i += 32
-    return _z.decompress(_o).decode('utf-8')
-exec(compile(_l('2SrZk6f??&A{9sEjCveVV#yEINlhZWLIuHyg8TW^Lidue%7U?tia)=a0LjK>N~_@|)g75pIsTxE#6box2*~*THyo{8clZ*((QE(}XVp)uyh`E2v^N_bo_>$PZuVZo8*hA_qHrkN0W~8P1&&irsV(YSdj4=LUC<Zcy=siEA{Mi<L$bHbRKK@Vql3b*6V-!#@Y6A<IGL`%J8F*dN0XgQiSN>nX7xTWXdrWjB~TUM9AAp^U17A|XPs|2ab;0G2K^FcI8xu%n}rhuBI6g+ehQYT9jQfzIff1R6+g|Kz&`kU9Rrdl$lu5o4=C4~f(vf{GjvN&yTI!?;THsXlrXn*U+9DM+Wc{2a)8u_ZW&^vHhj}NpCiT*d{ekkGKL&eV-wD%)rE<oX<gJSV;HF81jjT}>zb}UgcU+?GVr4rxAmoNBf}6cTfn@WNH)dBarHHsGuK|6|2b!)i8ZpnUe*tM2q0>iV6^ROE_|@~>?&lV;B3U_@b?drP*yAoa@aKOGP#9;ylNuOCFdXQ2h)JtMr6J%&7rvwKkn?%j=3hjK#wo7hVWY3&gcflE!szpYql=9zUN-rG}{2tThAl`q_u2INA=`QLxP+e6jW>R#RbYX*1d0#hY1msxu@%Spk)iQocmt$8ziif-!`*j%F4F`qwGa{`vwDdT}RC_Wx1&mSQXvYYj4nMUT@>*ge9q-yv$*6t~8KcWD>ZL&O@krAtsQK2C0%mi$O#;@o({RDQ09*=pvc91o7a;j$DN%eENL`uNU;<V{2e4OgJR&hFgU4VIL@JN0lq71VOX#Lys1AEP^9S8)w3reO%KtLPiQ&m|!zEX3B}X^{Ak1TE+aI63C=h$$&o+P;r5)O`wO7Kx%L^^0-pxJsWzAT37J?w)5taWd)=!ObVgcM5B;7$Ro{c0c#fG9Y|7zdj06NAFMRj;T|q~|J8u@G;zz3MH~ZYs0`e13crV}k%YuGM)fFOR0AXA&|egSv=(29@0UkJimB2w;+4fIFJcV~D8>Fxl{d217vRttf=r@dQfX=#>U1DX*%|9~TuHQIGBy@2B=2igoKY&nWk@3XIf5NbQn2|AZHkn@z>B`z8B2%iu0Z)Cpwp|E;9wr1&ll#n{`i|MM!+}M>L~i{HtYXyB8Dg6P#+P6z$Icec1E6}JVw~+PgpW}Tvt5~8~-Q9U_o2B96jFc7>Jwomp)En->0pQA&O-*(({v&sM6}3<RKTHG2{Dm57C=k?|Dv9Y#euM?QWJi?l6<QlmhFe@f=xZ@L!X>VFj#zaUtpBaZ1xUP^|h6?sWOgar2F3K0VB4_50-=rkU>IGf%e2QENyW5#z;AFmQ^Q7qM!Fn~<UvAk+!mx93j*W&KXe03Qy(A)u!#{qgh@l^rv<9&G#$SLEP3{ej!7(A>%FhkR6jdHqk)965ytKwcuGJ?oDzoBr;=z{I^Bwx43Y)ktvSkR<3ujqsUbX(BfE45_Tsg2DH}wLVbqYj=xvdd{CZG3r2nDnSQdSiH3e(T;c|KoS7C;+@ZsdyE68-iO<$xn_O2zSEruD%WCd9(>@yyB24PAkq*g81C%iqCiX87AHvt258E%Y62M)%!<HyEC8?hRcq}HS0%8t1E3Q23i5o_a0)x(jDQvZy}zX@8Mz<jWWh3)^Hlb+>dCxh^93nX554r&HYgi0tb(VYqCtk_DEx!fspt1NIE~4?1W$Dof1`>soJ&<s`>`cejk(45t4a3d966|>%j1*3I0k!}UbL`Mr$Zcz+T$yx-9a%m=WVu2K%j}~h!kbOa3SAeEG$SPXw#%S#e=T|wQav(>P){7ABLb+iFB>W+1g*LaLufd`;m+im8Zg5)*7A8E?^D}pwA4wZGV_(hl{QEV{_~3d_p&NRp*{VrsNp5{@Kueun?*yV7dx6z>CRiM=9e{)I42~8~*^b5B8bSZw2CeFG|`#%xXYQBthgSK`<h^7hbqN59*{sX4sKCBJ!u)Hc`Ht#vQ}~yhmA40sMF0-G>l(D%djzi;o}GA=#GCrD(I$d06LK;=^p1RqHU=6R`&RqaiZ*Dc4>HCrs2D@|xeoW>j~vsXvj<1hd$A!XES{M^egY#Ti_Be9?XBR=J8(tv-4R@<HK7^DE}>#xV>elU@<?z2fnoRxc2W82oGhGf{z?*obk+?*CUcxaFN>PJG6XKqKd;44B6ey>M{!@!K^;F`+En**EGsH4B$DA>NzzeB&YjF>l02)x#H(u9xL-gf_$_+ws`qjHJPWtAC}$Lm=KJIKozHGY2Ubd2m2^t~<KREcbn?6te6`JL=>5EkJ4VHBL?@e?WR8PEq)dVzO9}A98;(pC|&hKeeu|S1s-n6ZC}`a=F0Hn=BsDhA7AW;2uUKypZvtzz-TX!1c$3H8SRBH@3!#Fp0>)5%=pSERFe)1}6X1sj9Pi9LoF=iA&Xu@?g7)!d2oE!23g5q_5oXL~+cZ^=r{d+Sr>_#(&jZ>6-pIIcq|Ak#FMrsb)8!W6FFRu40%18(>Fac`zH307W8LR#u2&bYYt+LuKQ!d-<&n>g+-ajEjA)vMO}W&@8bCNfplOiiAn|Jr^<C=!}}F?#1y|1n`s#>0BLcZC+wW{W!*Zy1|O;&&}=~)rJyZCSB&2??gCQw6KYT8)b4#BL8Oar3niDVIm?hMi1dnx8NaQ#=lJ)(BEU%3+Wv=sFPeU1_ay#%9YG=JbuJ{N9=u&9Zul3R<Z4UWj=&g!3p&Mq+DSCLT4?Xkr3x^E-El8fE=Ans<Wg#^70@pbgIlyiM}x_m5+yECGM)))-twoyQC`kphrkA*WWyZfj>Cu<*?;!zj286>$y|J+4vB23Xpv62Cn@fgR;Z64oS+7=-ev6x@MbRoB`9IRW~}$GsJShx%XYtQLFjS_L;QW!-IEkZW_B_xC`{e`RMjNmu%XCI#dUV;$VaH6>R+?>_KT^bZH&qdWI~hIhujAo7~#+dYmpnJ1AW*e@Gw83Fcv`X&E2!2cohXO!~`jqoj^ukv6|NJ>rxis7$@S0v3xX^9!{DPiwu%9}dPn*pl}o0CvR-g+gf*2`L+Yk5bVH6YJ#;CrK)poQMwJ%`LZMz^=9BCnW8_YsqV!r(2u!3|@Sh-PH+#-1p_~LcxJt_7yf(G0+L8=`wl5QuD$^Y`c>`DHU|8as<#hhjk_vyT|i%Vr`pd!Bg98w@+l3U_R)g=`jr}n5D1xVwWYr-w#lZje9$g@+K&Akn*l>O7o}IahqbkAltJtR83<_iSZ~u91`J~rHoe_!~Y3>T1<1hEiG}Z4iFx$LCvD(3Y?Q9jF?`2oPrV5bya_n&!QPwK^M7va49kXm+f!pBVG1E%>rxp+c|nyb1{SHJNQi^JIwK*AgJK4z@*Z*+S^uf44V>I89=aLr?Ey`U?Aq7AXfT+Hbx`7a$P5d1e2LiB8a6s^a2wBIy>4ZEnwx5T00h>&bA1_%ZUeb;0^U~cN0!ilHU;U%egg0=T)c=ff08@xl8p_*V-PN&qp%JSXG5_qd}z1?Gdev#cch%oxjujTotHN&()XS&a-0g5@MJDAf3m_-%nJYiBmNm3j8um*?_mOfI`6RNxz6PMa@*l5ptDSt<h+GFSn_<jMusTwjx8j=)=jo(uQn~gIGRMuxf7F2^2K5)blbj(@0H@fn|=2y#+V?7h<q99a1!_Gd%BmcItZ%Hth)q^o#)auc;*B@HbiY7s$v^>~6UKQ0J5KvqQH}R2X)<AHf-q0X~iG!`HlVs`Y<5BMILjjWB0F7Y)+Ta}?4@G<*U~m?}qoQRz$dX{lU1aOiH`|Fttn^Gfw*ifWty&RB*uN`im__{&#NW<%X1U_fUK!cpIhK(-`9Pl`C%=GGSIc@tIB^tI+o4!M$0V`;zUwYqN)+7U5);MkDv8?oX-MSlq9DkYN@^2<vlFun&eFJ9eU0mx@9z`D5W+i{h9H*+XCNfSOo;qJey`)*mGFmdkk|0hsEJU2H~PV=~HU)${YzJJ=&`Li~<P9w<GzDpe!@~(FcVSm$!<5&T#%}$GfduScdfpj;#QJQ&k6`=9y>oN)&R9F;Pq|D2s6ROzhD8g3r!)O)s9)qpTl7oqql+ARIrvBAXAX34m12CSFx?Txfo>h2pFEq|+=Ik05fpw}%n*VygPchSrrqVLzyEOjuei|!F^!j}8K)h{_H|zdm65`6+k$r3lL%?ktFVl9Q3(4;Ml&89Bgn8H6^N_$<<+Ag*WlwBhN0p)#JFf)G^j!`Jr6&~n6a#joE88ss;rkD6TUJDRqNxcv_EsZ&p2`zr#OLx}cs$=&1A%IDv{kC*WOqrep#6mUrODjdUAGxqBjaV*3@~3Il<82&QKzS{K7GK<*W*6KHN#RY6$V61)9y-6Oty4{tE4z&@V9>b&{938Dcv~(AuvGHm23wTDSg5b3aqs-@$0!}&|?LwgEi9LUc;iMJZnt;+roRrlMQTIsXNc+`VbwBRk@!ZC3_H;%(*Cj_$*;NsK2-(^M>8%Lq_V`O*1w<q8;Q@>1b~nQ&|J8p2{<T-D+0=r>ixbo^HRkgaO>}7K!&ywYl&`2czf*oapntUK3OFt4Us*z19uM7^3cs2w9*@=yZeQKdydR6A@J)*X~<27%jA(qBHt|(wVL9TFpo<$yb?*kSg$Y3mgoG)r4m9$enBVspy%YYEU~leT;K~uN1zg_7cVmJI&>8m9PLz-ct(K7nPLBIWj@Y`xi$HJSqNKu&3-DZAnr}cZ7`5b9$fxiH^~znOI9`S@Vg6u>qHvk88iaP7y;MMJ6@-29TEP8tp5-B@*7Q%<b^cu?^`NI|apZ%Wy)(Wt|-4BL#Rnzj%?SV&*u)iZFiq_9urBu&=s-%Cm&G&;^BU<3&$)!iQe-EF(GgE|Z~L2w!Z|yEr0EYO_7}os5o50`Wz-O!3^uFGRCVfk5)B!ELnVR$&M_SN;m8W%y<rLjSFRM$%{H1$Oj857MHOOb4@0@Y^W6x~=WAnelH~dL|&E^Sy;5hqf`8$Cv&|y^P-XbC?@4(8kv99?$tADv~9hs8TB#meA$|FLl%y-Q3&o3&Ku}2oK0=z4?7a!8iKfD(fINIkSwgc3>o)QocM!gn<jTC&Wo)heqUKKlcsILqC69x>E4hd%hx9B}SG_liv%K`>&5K@@1-8fEN|JbEzcQL9$Sf=B85FpW=LWp0t}SX6$fBDCdAK#dBU`&I{}z<(?eR>5d%#`=sW1aMp)&@uK@xq&QwK9B$j+((9S{-w$t@c3ukr-vC5%tnem2pEWSXUIMgv#1HrZuUWHd%NVX_lZz!?ESS+>rt&syNkw4LM!eXZlH&}EoNjOrpPz;hi4o&Dvh{HyCa~Nf?-<zE-ky`l<gMByN$a#i*YLKx-54%u{N}S>U#-ce*_C#j-omh9=mK`V>fJ0m=m8&O9iy;$r^h~93yRPswb9)+W{!B}|EZ5}`@mH*kD!=ORaQY6Gy70??kid8`pZl7v>>YYs<8boW<nXDnve`r9h^{Kh1MBCV;QDE$=N@NwmRkwm|i3eqlQY!62PLCeKW$=R3$ORd5^5%Ag|X`AB>0C<JJ@_WV2QzO*=4n6!G6gksrn~C*p(B={3NJlSZHZNxr3j-m#oWD26IG7BsxFE8$3?4|zUi54!?@?~q(8>}8kPqh?f)5gVEfSyS`~Au%S(7dE7n_a`0f(HGt=M_*^&-2qFB358W-T<V3ohm9t>RqTEynA{}w<>|v)DeKz6mxu-er7GE5jQ', 'flIXVm0nFZwYE0-nW>YxxJyrV@7d4V'), globals().get('__file__', '<bss_android/delta_key.py>'), 'exec'), globals())
+import re
+import struct
+import threading
+import time
+from .common import FAR, MAX_CLONES, run_root
+from .windows import HANDS, clone_tasks, raise_clones, screen
+OUTLINE = (60, 137, 196)
+PANEL_BG = (26, 28, 36)
+KEY_RE = re.compile('^[A-Za-z0-9_\\-]{6,200}$')
+KEY_LASTS = 24 * 3600
+URL_RE = re.compile('https://[^\\s\'\\"<>{}\\[\\]|\\\\^`\\x00-\\x1f\\x7f-\\uffff]+')
+NOT_KEY_HOSTS = ('roblox.com', 'rbxcdn.com', 'google.com', 'googleapis.com', 'gstatic.com', 'discord.gg', 'discord.com')
+CHROME_LINKS = 'com.android.chrome/com.google.android.apps.chrome.IntentDispatcher'
+HOLD = '/data/local/tmp/bss_hold'
+HOLD_FOR = 30
+
+class DeltaKeyError(Exception):
+    pass
+
+def called(slot: int) -> str:
+    return 'the game' if FAR else f'clone {slot}'
+
+def url_host(url: str) -> str:
+    return url.split('/', 3)[2].split('@')[-1].split(':')[0].lower()
+
+def is_key_link(url: str) -> bool:
+    host = url_host(url)
+    return not any((host == h or host.endswith('.' + h) for h in NOT_KEY_HOSTS))
+
+def parse_clip(dump: str, now_ms: int) -> tuple[int | None, str | None]:
+    words = []
+    for line in dump.splitlines():
+        body = line.split("'", 1)[0]
+        body = re.sub('^\\s*0x[0-9a-f]+:', '', body).replace('Result: Parcel(', '')
+        words += [int(w, 16) for w in re.findall('\\b[0-9a-f]{8}\\b', body)]
+    stamp = None
+    for lo, hi in zip(words, words[1:]):
+        v = hi << 32 | lo
+        if now_ms - 30 * 86400000 < v < now_ms + 60000:
+            stamp = v
+            break
+    text = struct.pack(f'<{len(words)}I', *words).decode('utf-16-le', 'replace')
+    m = URL_RE.search(text)
+    return (stamp, m.group(0) if m else None)
+
+def parse_activity_links(dump: str, pkg: str) -> list[str]:
+    out, by_pkg = ([], False)
+    for line in dump.splitlines():
+        if '* Hist #' in line:
+            by_pkg = False
+        if f'launchedFromPackage={pkg} ' in line + ' ':
+            by_pkg = True
+        m = re.search('intent=\\{.*?dat=(https://\\S+)', line)
+        if m and by_pkg and (m.group(1) not in out):
+            out.append(m.group(1))
+    return out
+
+def _near(px: bytes, rgb: tuple[int, int, int], tol: int=8) -> bool:
+    k = px[2] / rgb[2]
+    return 0.7 <= k <= 1.08 and abs(px[0] - rgb[0] * k) <= tol and (abs(px[1] - rgb[1] * k) <= tol)
+
+def find_panel(pixels: bytes, width: int, window: tuple[int, int, int, int]) -> dict | None:
+    left, top, right, bottom = window
+    height = len(pixels) // (width * 4)
+    right, bottom = (min(right, width), min(bottom, height))
+    need = max(30, (right - left) // 10)
+    runs = []
+    for y in range(top, bottom):
+        row = pixels[(y * width + left) * 4:(y * width + right) * 4]
+        if sum((_near(row[x:x + 3], OUTLINE) for x in range(0, len(row), 32))) < need // 8 - 1:
+            continue
+        best, start = (None, None)
+        for x in range(right - left + 1):
+            hit = x < right - left and _near(row[x * 4:x * 4 + 3], OUTLINE)
+            if hit and start is None:
+                start = x
+            elif not hit and start is not None:
+                if x - start >= need and (best is None or x - start > best[1] - best[0]):
+                    best = (start, x)
+                start = None
+        if best:
+            runs.append((y, left + best[0], left + best[1]))
+    for y0, a0, b0 in runs:
+        for y1, a1, b1 in runs:
+            h = y1 - y0
+            if not 16 <= h <= b0 - a0 or abs(a0 - a1) > 4 or abs(b0 - b1) > 4:
+                continue
+            above = ((y0 - max(4, h // 6)) * width + (a0 + b0) // 2) * 4
+            if above < 0 or not _near(pixels[above:above + 3], PANEL_BG):
+                continue
+            cx, cy = ((a0 + b0) // 2, (y0 + y1) // 2)
+            return {'continue': (cx, cy), 'receive': (cx, round(cy + 1.34 * h)), 'box': (cx, round(cy - 1.49 * h)), 'label': (cx, round(cy - 2.21 * h)), 'h': h}
+    return None
+
+class DeltaPhone:
+
+    def shell(self, cmd: str, timeout: int=15) -> str:
+        return run_root(cmd, timeout=timeout).stdout
+
+    def now_ms(self) -> int:
+        here = self.shell('date +%s').strip()
+        return int(here if here.isdigit() else time.time()) * 1000
+
+    def tap(self, xy: tuple[int, int]):
+        self.shell(f'input tap {xy[0]} {xy[1]}')
+
+    def visible(self, pkg: str) -> bool:
+        return bool((clone_tasks().get(pkg) or {}).get('visible'))
+
+    def panel(self, pkg: str) -> dict | None:
+        t = clone_tasks().get(pkg)
+        if not t or not t['visible']:
+            return None
+        pixels, width = screen()
+        return find_panel(pixels, width, t['bounds'])
+
+    def edit_text(self, pkg: str) -> str | None:
+        xml = self.shell('uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; cat /data/local/tmp/ui.xml; rm -f /data/local/tmp/ui.xml', 20)
+        m = re.search('text="([^"]*)" resource-id="' + re.escape(pkg) + ':id/gl_edit_text"', xml)
+        return m.group(1) if m else None
+
+    def keyboard_open(self) -> bool:
+        return 'mInputShown=true' in self.shell('dumpsys input_method | grep mInputShown')
+
+    def hide_keyboard(self):
+        if self.keyboard_open():
+            self.shell('input keyevent KEYCODE_BACK')
+            time.sleep(0.8)
+
+    def type_into(self, pkg: str, xy: tuple[int, int], value: str) -> bool:
+        for _ in range(3):
+            self.tap(xy)
+            time.sleep(1)
+            if self.edit_text(pkg) is None:
+                continue
+            self.shell('input keyevent KEYCODE_MOVE_END ' + ' '.join(['KEYCODE_DEL'] * 80), 25)
+            self.shell(f'input text {value}', 25)
+            time.sleep(0.5)
+            if self.edit_text(pkg) == value:
+                self.hide_keyboard()
+                return True
+        self.hide_keyboard()
+        return False
+
+    def clip(self) -> tuple[int | None, str | None]:
+        read = 'service call clipboard 3 s16 com.android.shell i32 0'
+        return parse_clip(self.shell(f'if [ "$(id -u)" = 0 ]; then su shell {read}; else {read}; fi'), self.now_ms())
+
+    def links_can_be_off(self) -> bool:
+        out = self.shell("id -u; dumpsys webviewupdate | grep 'Current WebView package'")
+        return out.split('\n', 1)[0].strip() == '0' and 'com.android.chrome' not in out
+
+    def hold(self, pkg: str) -> bool:
+        script = f'type= raw events\\ncount= 1\\nspeed= 1.0\\nstart data >>\\nUserWait({HOLD_FOR * 1000})\\n'
+        self.let_go()
+        self.shell(f"printf '{script}' > {HOLD}; (sh -c 'echo $$ > {HOLD}.pid; exec monkey -v -p {pkg} -f {HOLD} 1' > {HOLD}.log 2>&1 &)")
+        for _ in range(20):
+            if 'Replaying' in self.shell(f'cat {HOLD}.log'):
+                return True
+            time.sleep(0.3)
+        self.let_go()
+        return False
+
+    def let_go(self):
+        self.shell(f'[ -f {HOLD}.pid ] && grep -q monkey /proc/$(cat {HOLD}.pid)/cmdline 2>/dev/null && kill $(cat {HOLD}.pid); rm -f {HOLD} {HOLD}.pid {HOLD}.log')
+
+class DeltaKeyJobs:
+
+    def __init__(self, account, relaunch, log=print):
+        self.phone = DeltaPhone()
+        self.account = account
+        self.relaunch = relaunch
+        self.log = log
+        self.lock = threading.Lock()
+        self.good: tuple[str, float] | None = None
+        self.unlocked: set[int] = set()
+        self.state = {'busy': False, 'kind': None, 'slot': None, 'step': '', 'ok': None, 'error': None, 'link': None, 'link_utc': None, 'link_slot': None}
+
+    def busy_slot(self) -> int | None:
+        with self.lock:
+            return self.state['slot'] if self.state['busy'] else None
+
+    def snapshot(self) -> dict:
+        with self.lock:
+            return dict(self.state)
+
+    def _set(self, **kw):
+        with self.lock:
+            self.state.update(kw)
+
+    def start(self, kind: str, slot: int, key: str='', others: bool=True) -> dict:
+        if kind == 'enter' and (not KEY_RE.fullmatch(key)):
+            return {'ok': False, 'error': "that doesn't look like a delta key"}
+        with self.lock:
+            if self.state['busy']:
+                return {'ok': False, 'error': 'already working on a key, give it a moment'}
+            self.state.update(busy=True, kind=kind, slot=slot, step='looking for the key panel', ok=None, error=None)
+            if kind == 'link':
+                self.state.update(link=None, link_utc=None, link_slot=None)
+        threading.Thread(target=self._run, args=(kind, slot, key, others), daemon=True).start()
+        return {'ok': True}
+
+    def again(self, slot: int) -> bool:
+        if slot not in self.unlocked or not self.good or time.time() - self.good[1] > KEY_LASTS:
+            return False
+        if not self.start('enter', slot, self.good[0], others=False)['ok']:
+            return False
+        self.unlocked.discard(slot)
+        self.log(f'[key] slot {slot}: the panel is back, trying the key it had')
+        return True
+
+    def _run(self, kind: str, slot: int, key: str, others: bool):
+        try:
+            pkg = self._account(slot)['pkg']
+            msg = self._grab(slot, pkg) if kind == 'link' else self._enter(slot, pkg, key)
+            if kind == 'enter' and others:
+                msg = self._enter_others(slot, key) or msg
+            self._set(busy=False, ok=True, step=msg)
+            self.log(f'[key] slot {slot}: {msg}')
+        except Exception as e:
+            err = str(e) if isinstance(e, DeltaKeyError) else f'{type(e).__name__}: {e}'
+            self._set(busy=False, ok=False, error=err, step='')
+            self.log(f'[key] slot {slot} failed: {err}')
+
+    def _enter_others(self, first: int, key: str) -> str:
+        opened, refused = ([first], [])
+        for slot in range(1, MAX_CLONES + 1):
+            row = self.account(slot) if slot != first else None
+            if not row or not row.get('needs_key'):
+                continue
+            self._set(slot=slot, step=f'restarting {called(slot)}, the key counts there too')
+            try:
+                if not self._opens_by_itself(slot, row['pkg']):
+                    self._enter(slot, row['pkg'], key)
+                self.unlocked.add(slot)
+                opened.append(slot)
+            except DeltaKeyError as e:
+                refused.append(slot)
+                self.log(f'[key] slot {slot}: {e}')
+        if len(opened) + len(refused) == 1:
+            return ''
+        names = lambda slots: 'clone ' + ', '.join(map(str, sorted(slots)))
+        return f'{names(opened)} unlocked' + (f". {names(refused)} didn't take this key, get one there" if refused else '')
+
+    def _opens_by_itself(self, slot: int, pkg: str) -> bool:
+        if not self.relaunch(slot, True).get('ok'):
+            raise DeltaKeyError(f"{called(slot)} didn't start")
+        end = time.monotonic() + 180
+        while time.monotonic() < end:
+            if self._script_running(slot):
+                return True
+            if self.phone.panel(pkg):
+                return False
+            time.sleep(2)
+        raise DeltaKeyError(f'{called(slot)} started, but neither the script nor the key panel showed up')
+
+    def _account(self, slot: int) -> dict:
+        acc = self.account(slot)
+        if not acc:
+            raise DeltaKeyError("it isn't set up there yet" if FAR else f"slot {slot} isn't set up on the phone")
+        return acc
+
+    def _script_running(self, slot: int) -> bool:
+        age = self._account(slot).get('presence_age_s')
+        return age is not None and age < 45
+
+    def _open_panel(self, slot: int, pkg: str) -> dict:
+        if not self.phone.visible(pkg):
+            raise_clones(pkg)
+            time.sleep(1)
+        p = self.phone.panel(pkg)
+        if p:
+            return p
+        if self._script_running(slot):
+            raise DeltaKeyError(f'{called(slot)} is already unlocked, no key needed')
+        for close, wait in ((False, 60), (True, 90)):
+            self._set(step=f"{('restarting' if close else 'rejoining')} {called(slot)} to open the key panel")
+            if not self.relaunch(slot, close).get('ok'):
+                raise DeltaKeyError(f"{called(slot)} didn't start")
+            end = time.monotonic() + wait
+            while time.monotonic() < end:
+                p = self.phone.panel(pkg)
+                if p:
+                    time.sleep(1.5)
+                    return self.phone.panel(pkg) or p
+                if self._script_running(slot):
+                    raise DeltaKeyError(f'{called(slot)} is already unlocked, no key needed')
+                time.sleep(1.5)
+        raise DeltaKeyError(f"delta's key panel never showed on {called(slot)}")
+
+    def _grab(self, slot: int, pkg: str) -> str:
+        p = self._open_panel(slot, pkg)
+        ph = self.phone
+        before = parse_activity_links(ph.shell('dumpsys activity activities'), pkg)
+        self._set(step='tapping receive key')
+        t0 = ph.now_ms()
+        with HANDS:
+            off = ph.links_can_be_off()
+            if off:
+                ph.shell(f'pm disable {CHROME_LINKS}')
+            elif not ph.hold(pkg):
+                raise DeltaKeyError("couldn't keep roblox in front, so receive key wasn't pressed. try again")
+            try:
+                link = self._wait_for_link(pkg, p['receive'], t0, before)
+            finally:
+                if off:
+                    ph.shell(f'pm enable {CHROME_LINKS}')
+                else:
+                    ph.let_go()
+        if not ph.visible(pkg):
+            raise_clones(pkg)
+        if not link:
+            raise DeltaKeyError('tapped receive key but delta gave no link, try again')
+        self._set(link=link, link_utc=int(time.time()), link_slot=slot)
+        return 'link ready'
+
+    def _wait_for_link(self, pkg: str, button: tuple[int, int], t0: int, before: list[str]) -> str | None:
+        ph = self.phone
+        ph.tap(button)
+        end = time.monotonic() + 20
+        while time.monotonic() < end:
+            time.sleep(0.4)
+            stamp, url = ph.clip()
+            if url and stamp and (stamp >= t0) and is_key_link(url):
+                time.sleep(1.5)
+                return url
+            for u in parse_activity_links(ph.shell('dumpsys activity activities'), pkg):
+                if u not in before and is_key_link(u):
+                    return u
+        return None
+
+    def _enter(self, slot: int, pkg: str, key: str) -> str:
+        p = self._open_panel(slot, pkg)
+        ph = self.phone
+        self._set(step='typing the key')
+        with HANDS:
+            if not ph.type_into(pkg, p['box'], key):
+                raise DeltaKeyError(f"couldn't type into delta's key box, don't touch {('bluestacks' if FAR else 'the phone')} while it types and try again")
+            self._set(step='pressing continue')
+            p = ph.panel(pkg)
+            if not p:
+                raise DeltaKeyError('the key panel closed before continue was pressed')
+            ph.tap(p['continue'])
+        self._set(step='waiting for delta to accept it')
+        end = time.monotonic() + 20
+        while time.monotonic() < end:
+            time.sleep(2)
+            if not ph.visible(pkg):
+                raise DeltaKeyError(f'{called(slot)} closed while checking the key')
+            if not ph.panel(pkg):
+                break
+        else:
+            raise DeltaKeyError("delta didn't accept that key, the key panel is still open")
+        if not self.good or self.good[0] != key:
+            self.good, self.unlocked = ((key, time.time()), set())
+        self.unlocked.add(slot)
+        self._set(step='key accepted, waiting for the script')
+        end = time.monotonic() + 60
+        while time.monotonic() < end:
+            if self._script_running(slot):
+                return 'unlocked, script is running'
+            time.sleep(3)
+        return "key panel closed, but the script hasn't reported in yet"

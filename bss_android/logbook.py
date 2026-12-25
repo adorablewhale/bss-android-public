@@ -1,12 +1,41 @@
-# bss-android public build
-import base64 as _b, hashlib as _h, zlib as _z
-def _l(_p, _k):
-    _d, _key = _b.b85decode(_p), _b.b85decode(_k)
-    _o, _s, _i = bytearray(len(_d)), _h.sha256(_key).digest(), 0
-    while _i < len(_d):
-        for _j, _v in enumerate(_d[_i:_i + 32]):
-            _o[_i + _j] = _v ^ _s[_j]
-        _s = _h.sha256(_s + _key).digest()
-        _i += 32
-    return _z.decompress(_o).decode('utf-8')
-exec(compile(_l('cbLqj(J{MX=~xU`j}zKY3?|T@6u5;tkB2(vC}N*<NHc>jfgkR8^_YE*g!yooGMqb^gnJ(6w}rubc^5e@nx+q;$Lb7P;1?B&e-CSe7pCTy#o$)U;g$ayc+1_BBZ(TwbXXh3R=P$oNh%YuE?Y2~N%I10oxqge(^Xiir|U{4zi`xGGBasMNpK|({@1=9Y8x;~>V<bQ1WSELhyf8}Y1MCVb*Vh08v*$alUVjDPJ(^u86xXop+9F*7A6{fDY0pVgg8I$;cYUPp1l+37_8KY6CaI)m=p6j-YmWH`~>57o{wq_`$K!LBK?y9r^*cc7YCn+<y^CsB6xzhIrIo~Rx&$jm4A$I+e(z2{m2NH1jQn9Z=cZ3CliYS=_5Crr(5UAw%hnU;5lq(W+FXF{@`RS7cz|`&9%!f>WH79jF1^e`kZgy46nBnyJ_~UNx+)uH0O3**oS2%&2`VRFd0__T@I9DQ<U$q?qjUrkD?FLOqGF+*XG<r@tj<87g*d@nn%l!17ZyrBt8wQhY27pKI=CFf?2i@QI4!Z6V>anZwg*FxN_{lndMlJ3t4Rm4Sqqv02Dj(#BcW581={pK7gk>_nn6qgc^DwBt&x(cAPs$3mn_LqGFOSFSMgXI)IeGpOcy16=pG2_IMZi{<bx3y2sp!&(XHcJo9I}5gv>-H;d@xV}wbdpj7U^GM|LVxn$rU%uvL`PTH+?QkP`q^HLCMB>>fu4C>@8`Ya1mOc%!&R`n;#qiVV8iiR`Cf@Xp%n@gahUnr?>WsCtDkX7xyLJvuMrX>Bdq>CyWO|_ay', 'zSU>Bm0C>VnktsXHr(p^DCBmS!~L)q'), globals().get('__file__', '<bss_android/logbook.py>'), 'exec'), globals())
+import os
+import re
+import sys
+import threading
+import time
+from .common import DATA_DIR, like_its_folder
+PATH = os.path.join(DATA_DIR, 'daemon.log')
+LIMIT = 500000
+ALOUD = False
+SECRETS = re.compile('(?:_\\|WARNING|\\.ROBLOSECURITY).*|\\b[a-z]+://\\S+|\\b(?:KEY|FREE)_[\\w-]+|\\b\\w*(?:LinkCode|accessCode)=\\S+|[\\w+=|-]{80,}', re.I)
+_lock = threading.Lock()
+_said: dict[str, float] = {}
+
+def hide(text) -> str:
+    return SECRETS.sub('[hidden]', ' '.join(str(text).split()))
+
+def log(text: str):
+    line = hide(text)[:600]
+    line = f"{time.strftime('%Y-%m-%d %H:%M:%S')} {line}"
+    with _lock:
+        try:
+            os.makedirs(os.path.dirname(PATH), exist_ok=True)
+            if os.path.exists(PATH) and os.path.getsize(PATH) > LIMIT:
+                os.replace(PATH, PATH.replace('.log', '.old.log'))
+            new = not os.path.exists(PATH)
+            with open(PATH, 'a', encoding='utf-8', newline='\n') as f:
+                f.write(line + '\n')
+            if new:
+                like_its_folder(PATH)
+        except OSError:
+            pass
+    if ALOUD and sys.stdout and sys.stdout.isatty():
+        print(line, flush=True)
+
+def log_seldom(text: str, every: float=1800):
+    now = time.monotonic()
+    if now - _said.get(text, -1000000000.0) >= every:
+        if len(_said) > 200:
+            _said.clear()
+        _said[text] = now
+        log(text)

@@ -1,12 +1,349 @@
-# bss-android public build
-import base64 as _b, hashlib as _h, zlib as _z
-def _l(_p, _k):
-    _d, _key = _b.b85decode(_p), _b.b85decode(_k)
-    _o, _s, _i = bytearray(len(_d)), _h.sha256(_key).digest(), 0
-    while _i < len(_d):
-        for _j, _v in enumerate(_d[_i:_i + 32]):
-            _o[_i + _j] = _v ^ _s[_j]
-        _s = _h.sha256(_s + _key).digest()
-        _i += 32
-    return _z.decompress(_o).decode('utf-8')
-exec(compile(_l('pr~<+s%4o_u7-w-RJ7?Ra5#Xj0%@T`ugyrRRG!@`g=9-5CM<0C><LbewUiura;%F~v=K^UfAk3XH*XLqnw!U9o^{narl{z3+^o!BN@Jwvb1N3S%gsd%;k!PM#KFZ@h~5o~(e}y!S%@6F`VH~o?2iCFaY4rz048sfzL4S_ZzH1xRCTU|pAVCWhg>0n_7c_y=RaD1D-PvzZs=!J?uc1)kEMtK$bOnprnNqtv}v`%(1OVy6*AtiZJX+oFIRi&7kf=Qm5rE*4ASk;6&$8S5u$2G!$R{XMJXU0A*#DJ)}9pchUCCM0a?orVU+>KP}5p2z1V)t0x8FpaHT@LlTsIRudylC(1ByPoTKpu`uwczotecH`~Vz5gXU2bDb=zH{;dow7sq>KlNX`DWGQ$n0bn5Bzm+=Nh^~=x^?^sW;VQI;A%qPW6YpA|j!7BUQmNBr;Z*mXjoMFhH&d2~II1Y+biMgf23!~hW1PXmKC-=na;2;!hBSZeF4r+Z-~Ndk{U`IUqeF6%X$_$uC-&GWmIf2#6h(iWn6)Kqj3aV%at9<|zh2di_}OJYuQt-Rnvt!BZK60^ulDL)u?Q%ni~j^GFoDnWKSB5El|K^OqL>0v%l&atH}vl^C8=|#-@>lf#_J`uu7#ZZ$sh!ONVll_pz}~gJMa|k9^0X&m(lfiqF;TIXh-0Ws>RcFU1`lFAR3~jhxdqZtj;yh`2R?K(B*_EJfqDn!S}&K3yvDZpDe-k{iRphU*;=DUGjdgred;JPIs}@4iZF?qW~ir2q=ZaVaSM8$BhBV>Br+6Pg?J}TYBnK0<&*4MEbbgehT!&hXom)FGV(i9T0CNZwkZp)=Suii(3A9&%6wn<StlrFM580E!;3`d*AALEglc4{f`09aJnGhcCi2m@1V>%<X1Bh#vr%!sTJz#h>Vi6Z~-i7*Zj;`zF4^aNw5R?oN5uKYvd0ant0J(631v1n<TMFx25}AoUR9}Q>kEJ{^O}PWB)41w1F+m&HGPYCB3EArDoA{he6V2L*XDK8bm4iH3f4NZ7_Rf5tJJ%otQ3w6ejW_k)gmK9bLkYj-0`19D;X!65j0&DVOmNWedlKnoX2V0YjrKGfd5}<(qLgnbp;gDv8eCZA?@eKkD#cv}Qtx(w=fu0{-?q8;Q)1yU%rME7TUtq@oRSZ?R*f=ttj?YaFq`#9%`(I<Kp6To)jj`ZIWb#2AIiYF0;Lw)obc-K2vRa*>p)vGsMi^Gqd8Nd`z0%uc^DYQ{>?4b)f4;6He2$J9^uIxT)r7MOuy{WCwsUYszu<rNnMmO$s=+e!0eDkJ-YRd;LoGFpK5q$a>Euvf_n!v)f>H7fh9TEaUA0lAD(i;<|E+@;a~sl-vi!p~acJ=8x{22tydJXt61BxXx^>4#}W8prHHTpFodrOCOvW8YXYCKpmWOh*#U?u}y{`gXlE50$Q){%X-8DTr*inYC-j?a1%OXU-_Kk2j*lCQ77tGHu=_4wvl}1Lq?JsZx37T}t)m^`3czMgkxqmA2SQq1V;{lT8d2In}Jz`L?&6g%cX!*vRJWf|Q=EA<qHWWbUc5RkDo~vxwFj>jM$<pisjx4-NPr&`gN-8!#!#rXpWi6a4$+wh(W3;Um{gFPjV4*Q-2A&`}BHkHS>)Un2H-<u8MP4&^SJ4AbaEHJB?2jtdR`Yp6+;)YEbiC~t;dX);#oAcJxoBIB#?Tpme(#reli%FTo6;~DOTwNsxu`}D(^>(Jw>s-|)_@zvuRDPi<Jz{6WXa4BsqzT(gXI+ZzZ0Dus})wTbBBSRLt)5J&bGIqUD<5w~yF~Ehy3ElW@!fk*scZ&L%%PnEZYJbO5;sK}>;`{m;+f>#AGaW9Jz<sNL#0T^QjCncX9nEFn<PV%nxA4395MBOK0JVmvZQ#<a>+>?xYNDUuh=vCIo6?!oWUoB-*qmGHF(^o^r*Rs(9yN651gHnPK+XARd$j4af(GUE7A}*Mg|xhw0o;{7+DKv5Oz>{6Tk&$8FFq-P!=fYM`h?$K_Kz)Wkf*AE<PqyIkHWgLSrI?>C;*Rj=HAXXOtY-glIF}7;&WXC``KkpeeqdBkMdzdfQl2AS-{;dUBx^l>E`5$pQP3pjpDmGuD4#YCmxfkGeWLGQ{<_OIf>2ub(mpe4BaAhNJZ`O+3~X7!WpolQ0+X=6Hrfe+TOws=iGqTJ>lWdCh_)%CkGR?^c4f*$(N>hFPXLpZMSmny^hPj)F|S%X2Ts9FecA$sS+^gNLI1{Ce+e8A8z(_b}3c9v<;IKEF6S45H|LBHxqxAc~>)VUh|$TXh;4OQD3HdNio$g$pwYzIvXPw1>YBWhRf0}<P$A7^q7=}#XM$6_j$9aZoI(Eo8yPu{Z9QMdz(dT0iL11bsd++W#>ODIZs`>D(W@lsKOV!Va{zdrP+Z)l&D(qW48zjLuxf@?H8+=cM~vNCph6+dz(Z|ABm8OseZ4ld<k+(>l4@?a#YpHW!CEj^R|dsX&u5p7<r3&85uJ{RkUg`Gvr*S{&u86Y8W}~y{h_qY#3bNWos7AlP2Z)fFoO;0i*j=BBp^C5v;m3zn)>h@(BT0?vYuEFA!Qt{@}hmx{-xOY5xNm9IT4OZ!u9>7RNDfo!l9O#Xm^~saS0js<yz;l!69vW6x@kYgc(-qfcWVaV*I*YB|bx;qi0hmSrW~w1FJYeQ^T-23;JK1Eh!I3%S;;UcttB=qVFYRQ<~vzv1PRL6_tA$<(Ep+=)3b4C=j{i2{$Nd3Z)!I8)j$C7(H24hmKg*XF~lgG=F=;XG9;ms)j|2~Cu|7z7CSUKaA5#42r@Tf)RXv$|12My=f%tVpb7AnIa9!FDVXUlNbUSXdfX8L>L(Jz~+#*G=yf7$2-!U7H&f0L2{R!LxNxDpV;l`-AJ&QBruX%5%z27-+UaYRct-bc2TVhc{rpCe(iT7%5o#G9gJBAORz>^uI~u&trn_gAL~J0m{Nr*M8sfQW$C{l0-s9iJR(~gc*3bR<o8Br&F6@;(kT&)8kL=4t?3}^rT4{nImBlzb2`TD5FP5`;sgMl79vb7ZHqxrTpbKmCRoT4rrayY(673m5Pqrv`^k1)(ly0tduj^!;V&@!yl#vz=+c+9|nI2uIw4U6D@*wz9zGxYEgPW*%Jgcg;(rD_H!&X5>E(T&3dyV;h@lzE!)8e&E5S;*MU*-CF^^)DxHa69m6c0bH|#LRT_kV^T-dsg31ZouZb<;1nt>Kv5AlLo?SF>YzVLR!2lAWBw>f*-VBYHyeB5z6t}x9m%OfVV5IsjASIkup^0?(=~ShU?2rZ1al8B4L1X}bdJXFSXEGX2ZFwE!m1q>myQvmT-hE8w4-3P4#5eNoW4qv+Xlp#7)zcq$-e_x5R<_j}3ZCxY!EXH{=7v=bYc6k^-97Y)q&#<^M@0ry6O<t30S)9%#UbE0!?}CL7%5=1aN+$OW8@LJ<zvfV@{?6gc)V0&J&FJ#(tz-Z3+;GKAcSbGodg28J1=EA0%NR}-S;h0R0u<wq+Z*E;YE{&o4?qB*UnxNH{X1TcNq&22Z?^p(0d@;W<r0QnDMKqcQC3%Jr_K03$&9dR<ezd*+T78D>DZc7H&4o!YP}HPekev2XQ|^@iyick)xOA64Rpv=*K2aDh>>-W`xqic=+(xW+8Uo3v1RNAum~9sX?bsA#@T7Tb9&T6ye?Aq`tdOoVW(v63h;|qZGM-cS`iS`@;19XKe+hjBg9f0v{RS)J}6nA)(B?il=kOtvVAzP4J8?FU?8^&)pyifz?+bjXh*<juvGXXVAR(=4O{kWu)PxrTUjsn2+<ygO2MtEH1?^>Jzz74r2XE<g0MwlCIv5BYr{n9h`8|THXa>BVLg&M#8;F0kS%g`h|v}lu`9*NB;dfWB=$kVeXtatJj;(zn0okvW482Oa(Efw$xkzGEVw)P=HzE<+#$_GwP!i5zC4v5!;nq)U(>+oH?zBQD=+5LR7CdD+j6NB=nPB9F=^hE>pe9G0-b8APLFnKYz$knA4QV!;fek$kNxhX8i9c<jD49a6ZS4uIADqIg7`m2bJy8lXs-$e-6)TG;>&co<DNn=E0C;7w=K~qE75E+n}Pyd^RzPG81=Hp;l<}DN-=*P&x5-e27E>v=3f4$Vt1c0JhYZVkeQ!>}q06V(eNQdE#8W&|<oA{kF5aoWNU%V#8kOSV+DAi93fWReAkNF+5l#%q{b&C66D4e+Q^HufX-dc-Y<%iv#@Jg>%Sg%$vzKD-6Wh#F4~!eIi-X*v#7k<&mvS==F?{vZ$?&=3Wpqv&Uvs-faUWi(=Ce6LtN=p8nyS-tuH`igJf)wl4EoKMC51T7n3o)S4y`Wj*?d3H;T%>7A&8;ARzm1@FjF$G;~{MZn7_b*{mxA6BpkftpMa;mLUz))T?k|L~_g?y={QNU1sEPwj%yjG|j=X}n`d)&1CtM_&ft=iTkJYea(xi-hs9W-Y?&BR*H|ZZg(eQ7zDncgYqTzx8*7QitA~T%@$w{4UUD*VLBAWOoQi{LuVQvWEFset-xsj5r|&LZxq)E2WksE1=zPk$--bdLJCyegb-%X3{O*=v(i(JwaK8{yHctOXPjyTpOIi|FG2KiaymS0&=I%q8&dEXGb1{hmsLLJfrpZtLwdH1c!lMN;ns|MJ0T}ML9HQWE1v_+s_QBSVBE|a+q3<KRuG))mQmrR3P)+f_C>*;Qv)3OAhCy@CWZ@u<@v~a;1Gf2u=ak3j2gCB7&Lj1Ru3YWG1?X@W?bJGk@_rvS#><B7)UYWNTx$X%cpkrX$;9O3&jZK-uuTp2T9Trgo>Snxk0`ExgmUHDkG`93Kc%wa~EKMGmR3Msg>MJTg}+nuLn#!Ca1hIj6N2)O&^Aynn}qQ@@xFmZ^Sjp>zq~le`YVt=dC+n`HrY5OjME+e<RxEXaqf*v(7wDAgjZu}E}-PtPZf3g1nwdc!owUiTwx9&aRry%K4W>Lk|KftwK2l0c5#QsahM-kgX#WzHxSv73R3VcduJo#l1!L`lUfb9W#iBf5eh6jXfQYqhb5INlEmzpPt+%PD$=;<X9GtR%MlQ)=My549YJ', '99-c^oO~^m79NSeNgOlGP?P;yi^pe^'), globals().get('__file__', '<bss_android/apk_cloner.py>'), 'exec'), globals())
+import errno
+import hashlib
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import time
+import urllib.error
+import urllib.request
+import zipfile
+from .common import _HOME, DATA_DIR, carry, is_android, load_state, rights, run_root, save_state
+from .delta_key import CHROME_LINKS
+APKTOOL_JAR = os.path.join(DATA_DIR, 'tools', 'apktool.jar')
+SIGNER_JAR = os.path.join(DATA_DIR, 'tools', 'uber-apk-signer.jar')
+APKTOOL_URL = 'https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar'
+SIGNER_URL = 'https://github.com/patrickfav/uber-apk-signer/releases/download/v1.3.0/uber-apk-signer-1.3.0.jar'
+TERMUX_AAPT2 = '/data/data/com.termux/files/usr/bin/aapt2'
+TERMUX_ZIPALIGN = '/data/data/com.termux/files/usr/bin/zipalign'
+CHECKSUMS = {APKTOOL_URL: 'dbf930b076c6b9be08d57c449cacefc3bdd6b71ebd59b3066fc0e1f5b14f9423', SIGNER_URL: 'e1299fd6fcf4da527dd53735b56127e8ea922a321128123b9c32d619bba1d835'}
+ROOM_GB = 3.0
+FULL = f"the phone's storage is full. make {ROOM_GB:.0f} gb of room, then try again"
+
+class CloneError(Exception):
+    pass
+
+def disk_full(e: BaseException) -> bool:
+    return isinstance(e, OSError) and (e.errno in (errno.ENOSPC, errno.EDQUOT) or 'No space left' in str(e))
+
+def _download_file(url: str, dst: str, timeout: int=120):
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    tmp = dst + '.tmp'
+    req = urllib.request.Request(url, headers={'User-Agent': 'bss-android/1.0'})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r, open(tmp, 'wb') as f:
+            shutil.copyfileobj(r, f)
+    except OSError as e:
+        if disk_full(e):
+            raise CloneError(FULL) from None
+        raise CloneError(f'github gave no {os.path.basename(dst)}. is the phone online? try again in a minute') from None
+    if url in CHECKSUMS and sha256_file(tmp) != CHECKSUMS[url]:
+        os.remove(tmp)
+        raise CloneError(f"{os.path.basename(dst)} didn't arrive as its makers published it, try again")
+    os.replace(tmp, dst)
+
+def _is_ours(path: str, url: str) -> bool:
+    return os.path.isfile(path) and (url not in CHECKSUMS or sha256_file(path) == CHECKSUMS[url])
+
+def ensure_apk_tools(download: bool=True, tools_dir: str | None=None) -> dict:
+    tdir = tools_dir or os.path.dirname(APKTOOL_JAR)
+    apktool = os.path.join(tdir, 'apktool.jar')
+    signer = os.path.join(tdir, 'uber-apk-signer.jar')
+    downloaded = []
+    if download:
+        if not _is_ours(apktool, APKTOOL_URL):
+            _download_file(APKTOOL_URL, apktool)
+            downloaded.append('apktool.jar')
+        if not _is_ours(signer, SIGNER_URL):
+            _download_file(SIGNER_URL, signer)
+            downloaded.append('uber-apk-signer.jar')
+    has_java = bool(shutil.which('java'))
+    has_aapt2 = os.path.isfile(TERMUX_AAPT2) or bool(shutil.which('aapt2'))
+    missing = []
+    if not has_java:
+        missing.append('java (run: pkg install -y openjdk-17)')
+    if is_android() and (not has_aapt2):
+        missing.append('aapt2 (run: pkg install -y aapt2)')
+    if is_android() and (not os.path.isfile(TERMUX_ZIPALIGN)):
+        missing.append('zipalign (run: pkg install -y aapt)')
+    if not _is_ours(apktool, APKTOOL_URL):
+        missing.append('apktool.jar')
+    if not _is_ours(signer, SIGNER_URL):
+        missing.append('uber-apk-signer.jar')
+    return {'ok': not missing, 'apktool': apktool, 'signer': signer, 'has_java': has_java, 'has_aapt2': has_aapt2, 'downloaded': downloaded, 'missing': missing}
+
+def sha256_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        while True:
+            chunk = f.read(1024 * 1024)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+def inspect_apk(path: str) -> dict:
+    info = {'path': path, 'size': os.path.getsize(path), 'mtime': os.path.getmtime(path), 'sha256': sha256_file(path), 'has_delta': False, 'package': None, 'version': None}
+    try:
+        with zipfile.ZipFile(path) as z:
+            names = z.namelist()
+            info['has_delta'] = MARK in names
+            m = z.read('AndroidManifest.xml')
+            strs = re.findall(b'(?:[A-Za-z0-9_.\\-]{4,})|(?:\\x00[A-Za-z0-9_.\\-]){4,}', m)
+            words = [s.replace(b'\x00', b'').decode('ascii', 'ignore') for s in strs]
+            for w in words:
+                if not info['version'] and re.fullmatch('2\\.\\d{3}\\.\\d+', w):
+                    info['version'] = w
+                if not info['package'] and w.startswith('com.roblox.'):
+                    info['package'] = w
+    except Exception as exc:
+        info['error'] = str(exc)
+    return info
+
+def get_installed_clones(pkgs: list[str]) -> list[dict]:
+    out = []
+    for pkg in pkgs:
+        res = run_root(f'dumpsys package {pkg}')
+        txt = res.stdout or ''
+        if f'Package [{pkg}]' not in txt:
+            out.append({'pkg': pkg, 'installed': False})
+            continue
+        vc = re.search('versionCode=(\\d+)', txt)
+        vn = re.search('versionName=([^\\s]+)', txt)
+        cp = re.search('codePath=([^\\s]+)', txt)
+        uid = re.search('userId=(\\d+)', txt)
+        base_apk = os.path.join(cp.group(1), 'base.apk') if cp else None
+        out.append({'pkg': pkg, 'installed': True, 'versionCode': int(vc.group(1)) if vc else None, 'versionName': vn.group(1) if vn else None, 'codePath': cp.group(1) if cp else None, 'baseApk': base_apk, 'uid': int(uid.group(1)) if uid else None})
+    return out
+SMALLEST = 50000000
+MARK = 'assets/gloop/dlt.zip'
+NAMES = re.compile('(?i)delta|roblox')
+
+def find_local_apks(download_dir: str='/sdcard/Download') -> list[dict]:
+    try:
+        found = [e.path for e in os.scandir(download_dir) if e.name.lower().endswith('.apk') and NAMES.search(e.name)]
+    except OSError:
+        found = _bring_with_root(download_dir)
+    rows = [inspect_apk(p) for p in found if os.path.isfile(p) and os.path.getsize(p) > SMALLEST]
+    return sorted(rows, key=lambda r: (r['has_delta'], r['mtime']), reverse=True)
+
+def _bring_with_root(folder: str) -> list[str]:
+    if not is_android():
+        return []
+    names = (run_root(f'cd {shlex.quote(folder)} && ls -t').stdout or '').splitlines()
+    names = [n for n in names if n.lower().endswith('.apk') and NAMES.search(n)]
+    if not names:
+        return []
+    name = next((n for n in names if 'delta' in n.lower()), names[0])
+    here = os.path.join(DATA_DIR, 'work', 'download.apk')
+    os.makedirs(os.path.dirname(here), exist_ok=True)
+    if rights() == 'adb':
+        return [here] if carry(f'{folder}/{name}', here) and os.path.isfile(here) else []
+    r = run_root(f"cp -p {shlex.quote(f'{folder}/{name}')} {here} && chown $(stat -c %u:%g {_HOME}) {here} && chmod 600 {here}; restorecon {here} 2>/dev/null; true", timeout=120)
+    return [here] if r.returncode == 0 and os.path.isfile(here) else []
+
+def probe_remote_apk(url: str) -> dict:
+    req = urllib.request.Request(url, method='HEAD', headers={'User-Agent': 'Mozilla/5.0'})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            return {'ok': True, 'status': r.status, 'etag': r.headers.get('ETag'), 'content_length': r.headers.get('Content-Length'), 'last_modified': r.headers.get('Last-Modified'), 'url': r.geturl()}
+    except urllib.error.HTTPError as e:
+        body = ''
+        try:
+            body = e.read(2048).decode('utf-8', 'ignore')
+        except Exception:
+            pass
+        gated = e.code in (403, 429, 503) or '_cf_chl_opt' in body or 'GatewaySentry' in body
+        return {'ok': False, 'status': e.code, 'cloudflare_gated': gated, 'error': str(e)}
+    except Exception as e:
+        return {'ok': False, 'cloudflare_gated': False, 'error': str(e)}
+
+def open_page(url: str) -> bool:
+    run_root(f'pm enable {CHROME_LINKS} 2>/dev/null || true')
+    said = run_root('cmd package resolve-activity --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d https://example.com').stdout or ''
+    m = re.search('^\\s*([\\w.]+)/', said, re.M)
+    browser = f' -p {m.group(1)}' if m and m.group(1) != 'android' else ''
+    r = run_root(f'am start -a android.intent.action.VIEW -d {shlex.quote(url)}{browser}')
+    if r.returncode == 0 and 'Error:' not in (r.stdout or '') + (r.stderr or ''):
+        return True
+    termux = shutil.which('termux-open-url')
+    try:
+        return bool(termux) and subprocess.run([termux, url], capture_output=True, stdin=subprocess.DEVNULL, timeout=20).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+def _listing(folder: str) -> str:
+    try:
+        return '\n'.join(sorted((f'{e.name} {e.stat().st_size}' for e in os.scandir(folder) if e.name.lower().endswith('.apk'))))
+    except OSError:
+        return run_root(f'cd {shlex.quote(folder)} && ls -l *.apk 2>/dev/null').stdout or ''
+
+def tidy(slots: list[int]):
+    work, out = (os.path.join(DATA_DIR, 'work'), os.path.join(DATA_DIR, 'out'))
+    for path in (os.path.join(work, 'base'), *(p for n in slots for p in (os.path.join(work, f'slot_{n}'), os.path.join(out, f'signed_{n}')))):
+        shutil.rmtree(path, ignore_errors=True)
+    for n in slots:
+        for path in (os.path.join(out, f'roblox_{n}_unsigned.apk'), os.path.join(out, f'Roblox_{n}.apk')):
+            if os.path.isfile(path):
+                os.remove(path)
+
+def wait_for_new_apk(download_dir: str, known_hashes: set[str], timeout: int=240) -> dict | None:
+    deadline = time.monotonic() + timeout
+    before = looked = None
+    while time.monotonic() < deadline:
+        now = _listing(download_dir)
+        if now == before and now != looked:
+            looked = now
+            for apk in find_local_apks(download_dir):
+                if apk['sha256'] not in known_hashes and apk.get('has_delta'):
+                    return apk
+        before = now
+        time.sleep(3)
+    return None
+_DOLLAR = re.compile(b'(?<=[/"])\\$(?=[\\w.]+__\\d+["<])')
+
+def plain_names(work_dir: str) -> int:
+    renamed = 0
+    for folder, _dirs, files in os.walk(os.path.join(work_dir, 'res')):
+        for name in files:
+            path = os.path.join(folder, name)
+            if name.endswith('.xml'):
+                with open(path, 'rb') as f:
+                    old = f.read()
+                new = _DOLLAR.sub(b'x_', old) if b'$' in old else old
+                if new != old:
+                    with open(path, 'wb') as f:
+                        f.write(new)
+            if name.startswith('$'):
+                os.replace(path, os.path.join(folder, 'x_' + name[1:]))
+                renamed += 1
+    return renamed
+
+def patch_manifest_and_strings(work_dir: str, pkg: str, label: str, dialog_theme: bool=False):
+    manifest_path = os.path.join(work_dir, 'AndroidManifest.xml')
+    with open(manifest_path, 'r', encoding='utf-8') as f:
+        m = f.read()
+    m = m.replace('package="com.roblox.client"', f'package="{pkg}"')
+    for perm in ('com.roblox.client.permission.CONFIGURATION', 'com.roblox.client.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'):
+        short = perm[len('com.roblox.client.'):]
+        m = m.replace(f'android:name="{perm}"', f'android:name="{pkg}.{short}"')
+        m = m.replace(f'android:permission="{perm}"', f'android:permission="{pkg}.{short}"')
+    m = m.replace('android:authorities="com.roblox.client"', f'android:authorities="{pkg}"')
+    m = re.sub('android:authorities="com\\.roblox\\.client\\.([^"]+)"', f'android:authorities="{pkg}.\\1"', m)
+    m = m.replace('android:taskAffinity="com.roblox.client.calling"', f'android:taskAffinity="{pkg}.calling"')
+    m = m.replace('android:resizeableActivity="false"', 'android:resizeableActivity="true"')
+    m = m.replace('android:largeHeap="false"', 'android:largeHeap="true"')
+    m = m.replace('android:smallScreens="false"', 'android:smallScreens="true"')
+    m = re.sub('android:requiresSmallestWidthDp="\\d+"', 'android:requiresSmallestWidthDp="100"', m)
+    for act in ('com.roblox.client.startup.ActivitySplash', 'com.roblox.client.ActivityNativeMain', 'com.roblox.client.startup.MainGameActivity', 'com.roblox.client.RobloxWebActivity', 'com.roblox.client.ActivityProtocolLaunch'):
+        pat = f'android:name="{act}"'
+        if pat in m:
+            extra = 'android:resizeableActivity="true" android:supportsPictureInPicture="true" '
+            if dialog_theme:
+                extra += 'android:theme="@android:style/Theme.Dialog" '
+            m = m.replace(pat, extra + pat)
+    if 'com.sec.android.support.multiwindow' not in m and '</application>' in m:
+        mw_meta = '        <meta-data android:name="com.sec.android.support.multiwindow" android:value="true"/>\n        <meta-data android:name="com.samsung.android.sdk.multiwindow.enable" android:value="true"/>\n        <meta-data android:name="com.samsung.android.sdk.multiwindow.multiinstance.enable" android:value="true"/>\n    </application>'
+        m = re.sub('[ \\t]*</application>', mw_meta, m, count=1)
+    with open(manifest_path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(m)
+    strings_path = os.path.join(work_dir, 'res', 'values', 'strings.xml')
+    if os.path.exists(strings_path):
+        with open(strings_path, 'r', encoding='utf-8') as f:
+            s = f.read()
+        s = s.replace('<string name="Roblox_Application_Name">Roblox</string>', f'<string name="Roblox_Application_Name">{label}</string>')
+        with open(strings_path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(s)
+
+def _java(jar: str, *args: str):
+    try:
+        subprocess.run(['java', '-jar', jar, *args], check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding='utf-8', errors='replace')
+    except subprocess.CalledProcessError as e:
+        said = [line for line in (e.stdout or '').splitlines() if line.strip() and (not re.match('\\s+(at |\\.\\.\\. \\d)', line))]
+        last = [line for line in said if 'error' in line.lower()][:6] or said[-6:]
+        why = 'it was ended, probably for want of memory: stop the games and try again' if e.returncode < 0 or e.returncode == 137 else '\n'.join(last)
+        raise CloneError(f'{os.path.basename(jar)} failed (code {e.returncode}): {why}') from None
+
+def install_apk(path: str) -> str:
+    r = run_root(f"pm install -r -g '{path}'", timeout=300)
+    said = r.stdout + r.stderr
+    if 'Success' in said or 'INSTALL_' in said:
+        return said
+    there = f'/data/local/tmp/{os.path.basename(path)}'
+    if not carry(path, there):
+        return "the finished app couldn't be copied to where android installs from. is the disk full?"
+    r = run_root(f"chmod 644 '{there}' && pm install -r -g '{there}'; rm -f '{there}'", timeout=300)
+    return r.stdout + r.stderr
+
+def why_not_installed(pkg: str, said: str) -> str:
+    if 'UPDATE_INCOMPATIBLE' in said or 'signatures do not match' in said:
+        return f'another program has already made a {pkg} on this phone. uninstall that app (its login goes with it), then try again'
+    if 'INSUFFICIENT_STORAGE' in said:
+        return "the phone's storage is full"
+    if 'VERSION_DOWNGRADE' in said:
+        return f'the {pkg} on this phone is newer than the downloaded game, get the newest delta'
+    if 'NO_MATCHING_ABIS' in said:
+        return "this delta isn't made for this phone's processor"
+    if 'USER_RESTRICTED' in said or 'ABORTED' in said:
+        return 'the phone refused it. on some phones "install via usb" has to be allowed in the developer options'
+    return f"android didn't install {pkg}: {' '.join(said.split())[:200]}"
+
+def build_and_install_clones(base_apk: str, slots: list[dict], install: bool=True) -> dict:
+    tools = ensure_apk_tools(download=True)
+    if not tools['ok']:
+        raise CloneError('missing: ' + ', '.join(tools['missing']))
+    free = shutil.disk_usage(DATA_DIR).free / 1024 ** 3
+    if is_android() and free < ROOM_GB:
+        raise CloneError(f"only {free:.1f} gb of the phone's storage are free, making the clones needs {ROOM_GB:.0f}")
+    base_info = inspect_apk(base_apk)
+    work_root = os.path.join(DATA_DIR, 'work')
+    base_dec = os.path.join(work_root, 'base')
+    out_dir = os.path.join(DATA_DIR, 'out')
+    if os.path.exists(base_dec):
+        shutil.rmtree(base_dec)
+    os.makedirs(out_dir, exist_ok=True)
+    print('taking the game apart, that and each copy take about a minute, longer on a slow phone')
+    _java(APKTOOL_JAR, 'd', '-s', '-f', base_apk, '-o', base_dec)
+    plain_names(base_dec)
+    built = []
+    for acc in slots:
+        slot = int(acc['slot'])
+        pkg = acc['pkg']
+        label = f'Roblox {slot}'
+        work_slot = os.path.join(work_root, f'slot_{slot}')
+        if os.path.exists(work_slot):
+            shutil.rmtree(work_slot)
+        shutil.copytree(base_dec, work_slot)
+        patch_manifest_and_strings(work_slot, pkg, label)
+        unsigned_apk = os.path.join(out_dir, f'roblox_{slot}_unsigned.apk')
+        if os.path.exists(unsigned_apk):
+            os.remove(unsigned_apk)
+        print(f'building clone {slot}')
+        _java(APKTOOL_JAR, 'b', work_slot, '-o', unsigned_apk, *(['--aapt', TERMUX_AAPT2] if is_android() and os.path.exists(TERMUX_AAPT2) else []))
+        signed_dir = os.path.join(out_dir, f'signed_{slot}')
+        if os.path.exists(signed_dir):
+            shutil.rmtree(signed_dir)
+        _java(SIGNER_JAR, '--apks', unsigned_apk, '--out', signed_dir, *(['--zipAlignPath', TERMUX_ZIPALIGN] if is_android() else []))
+        apks = [os.path.join(signed_dir, fn) for fn in os.listdir(signed_dir) if fn.endswith('.apk')]
+        final_apk = os.path.join(out_dir, f'Roblox_{slot}.apk')
+        shutil.move(apks[0], final_apk)
+        shutil.rmtree(work_slot, ignore_errors=True)
+        shutil.rmtree(signed_dir, ignore_errors=True)
+        if os.path.exists(unsigned_apk):
+            os.remove(unsigned_apk)
+        installed_ok = None
+        if install and is_android():
+            print(f'installing {pkg}')
+            said = install_apk(final_apk)
+            installed_ok = 'Success' in said
+            if not installed_ok:
+                raise CloneError(why_not_installed(pkg, said))
+        built.append({'slot': slot, 'pkg': pkg, 'apk': final_apk, 'installed': installed_ok})
+    shutil.rmtree(base_dec, ignore_errors=True)
+    state = load_state()
+    state['last_base_sha256'] = base_info['sha256']
+    state['last_base_version'] = base_info.get('version')
+    state['last_updated_utc'] = int(time.time())
+    save_state(state)
+    return {'base': base_info, 'clones': built}

@@ -1,12 +1,194 @@
-# bss-android public build
-import base64 as _b, hashlib as _h, zlib as _z
-def _l(_p, _k):
-    _d, _key = _b.b85decode(_p), _b.b85decode(_k)
-    _o, _s, _i = bytearray(len(_d)), _h.sha256(_key).digest(), 0
-    while _i < len(_d):
-        for _j, _v in enumerate(_d[_i:_i + 32]):
-            _o[_i + _j] = _v ^ _s[_j]
-        _s = _h.sha256(_s + _key).digest()
-        _i += 32
-    return _z.decompress(_o).decode('utf-8')
-exec(compile(_l('1_9Nn^`)v<dJo%&XLcJ;JjeA7n#3})&9g^`V%mW0Cmf<h@4O=ZKuRhbv1_HN(wv_efzp5`D`ejMQjj^7-=laXuZgm*OLz{Ao%QB*KbTw2*v3J<>x$2!NL9*UD$k|yAKS(E$v;_9Uxjm+;3Xy+9wk8l;^`$@ou2q06PEJs`ZiIOeNxI7N$s)V1yhNB&HeM8(Js!n;0^^o3&v2821s|nb*bjPu=jl23qFBLjYxIlxzNo16OqFKUMW-oAXKj~BfQYz{A#4naTtgbEPK&WzS+J;F@;GKKc=jd$yHPpnIAOUdVg>|MeVKYmFW(^>Cyo=M_C4!RcNII7(}2|a$vL$7w@m`xms(!l5bX<mBvf$^y@BKc0KvGAl?J%A@KRLr*u9VXY6%EUhmI$?}9}a(+L`G8)+ljH?|dgM|~ux$1()Iv%m}pa-aPHerp}uaRYD;M^P~(nj|&+JUN6DtD-;^6*qQs1~j2}!|tlD_&%DAGoTO{QI1HyTA>|Z;w?y_d~K*+)bjUD4^`20R25VC1MHb9=6ZmVCDL4mFafv95r)S*LsL*-LpK!c&^|(;!Ek0yd20=r!V<`-eZ&5-f$|CCflG|`J-L6P;E;$Xf*^avju~>!AT#mh6M0zl-&aM*{trmZIqQrG;iP+?`5f;uUVYzp)F7RF!*z}UmHs$-E}}J)Y8(hh8B;VH>n(y%`K#*&0EN2~r*nAfXBxaP?HmQv4%U+8`EG(g+g(4(_6aMdjpJSnRv4KhVWyd4amUU%Z()`(u~0KIU`X)jeS_f(B?{giZR9@w$<q%!;+J+|eAiT#Y)(5S&#p6c*I9p=l3%{b$b^b3Z8AuCX8eZbQzY;3KZxxa+{`gumf>s+^O9p^fX^U7UOTMS*`YLC-TBE#LA_kGT=xv$D-eyK4>66fE$kuHHEOPXv?zjSOkyGNuwmXo5qa1Wm(X?fXCL#Mjx#bv8FdFc6mMT~zkWFfzK=Y>`1iO~j9I5#%t-Tw`iE@4$WL04<%zvBsvfv01$mam%6BJ2NcJv@Srq;0gOF_u3o9;__YAzy3@m!dYB%+gE;@zzeSgX;L;(QET%INU(%`_m`__1W@1ES{8~iM&)<(~tA#nih+`r9-r{UGztnA?Dft{+kx&d<vzqKxS37f_gQ>&PRs}$W$hK1(1Tnn#-9Tf482I@u;0q=2$bVJ_Yq}Z`!P<P5*76<C1p)fHxuQ3!`99WY)B^t0}mDtGh=*h7Gjf$Cr%KFxY9Xn55VRzI~XRB9nhWk^ho~mL<$y`w~g@an6r!TnMsFC}0HzC$%T?$O4)qpwyB`F}5th;MI$|RV(5KMXz$KJr_adZw`G+)Lv`-`K0_2=r)e9*Jv2`cf1!PDwUV>m=-jwNzHqD!Duo4~tNq}cf@#{Xl;XT@^xVwq@ai-i<=gNnSIjXk#iEcUx*;`T)$bRowkAaR+O7x!@}l!L|3#>0^<Wj}OZx@bM9&WUeLCnAx8VK~!yB<9MDOchrm$7Oi@&iI9F8$L6>_RHZ4Ju(`|dC1X{lVnuS6}Xr_&4Y-Ppc^HHa~3xm4Xx92dwGZk5)5vw%L=CAwrbwu{$AtgB->+z=nhB-*OQ9N4Lm10j68tet;2AMX<Vn8J}6YfyX-3QlB@b=I?ev>;F1WxXk6pAfK~Jz+BQuIVtAp*Lf6P;@)}26SW@OJ`{leJmM8>HTzMDj6PbIFwAHc@JOHQ^e-JXxpWc-yP(8LLlJyIPBp}l=4BcWL`j`1S3XYy2Fme5S!T2($pgAm;1PtqDvx!~`vV6UTv<^krg{Se??FK6Ul1!l)*00vnQ@)2zh4QZeBvd$<=3G}2it?1s3^{@TT_G!TTd<-iBnktw8{O>LdT@59l6OWCS4HIU@!y6}(P8gPjsm5*%eJYP;$TiQtg0h9l4d=5*Q>Jh<tFn*4y(ESbE$Zc8UAh<sIRaH`^g(;a0^M4Ftl{hy%qh*p?-%{hYl*8)}YLMx~iW?=VeEJ8b?}dL8QVqFb7q2Mc{@(34S-_=s>=%9P<%cC$+dv1h>PX6;is|^EiSu=rF>-vq|EyBNNvgqrzzz^9nB!5Qj+Iq6<Mf{lfss!;*lqNl<ZDWm>H<<!)nDaE*9y5appjkznLg|G^-$TfF%UnZg08$LJZh5yGbE`L{(#fk-OG_kWz4MZ_iK+vy#Zqpa-_Z{V^4cwO$i>?D$iYH6g^4HLH_f!qsX6e&?DEk})%F<H?l4zpzRNv&q_s+;GORY}%5S#eq!Q{d{st={K$j*E}i8i_8o347ZpdI{6~j^ieSYbDFOsT#fN`gPJ~VqFu~6Nu&&gsf3)K>', 'SKWJn^_5HQ!N|vvCvq1EU3{2bD{2)S'), globals().get('__file__', '<bss_android/optimize.py>'), 'exec'), globals())
+import base64
+import json
+import os
+import re
+import time
+from . import far, procs
+from .common import DATA_DIR, DELTA_DIR, FAR, MAX_CLONES, PUBLIC_BUILD, rights, root_env, run_root, write_private
+from .delta_key import CHROME_LINKS, DeltaPhone
+DELTA_CONFIG_PATH = f'{DELTA_DIR}/Internals/Settings/.deltaconfig.json'
+BEFORE_PATH = os.path.join(DATA_DIR, 'phone-before.json')
+DEFAULT_DELTA_CONFIG = {'FocusBlur': True, 'ScriptImages': True, 'FPSCap': '60', 'SelectedUI': 'OLD', 'AntiAFK': False, 'ConsoleRedirection': True, 'ShowStats': True, 'AutoExecute': True, 'Sidebar': True, 'Theme': 'Default', 'LocaleId': 'en'}
+WINDOWS = (('global', 'enable_freeform_support', '1'), ('global', 'force_resizable_activities', '1'))
+CALM = (('global', 'window_animation_scale', '0'), ('global', 'transition_animation_scale', '0'), ('global', 'animator_duration_scale', '0'))
+AWAKE = (('global', 'stay_on_while_plugged_in', '7'), ('system', 'screen_off_timeout', '2147483647'))
+UPRIGHT = (('system', 'accelerometer_rotation', '0'), ('system', 'user_rotation', '0'))
+MEMORY = (('swappiness', '100'), ('vfs_cache_pressure', '150'))
+SAID = {WINDOWS: 'apps may open in windows', CALM: "android's animations are off", AWAKE: 'the screen stays on', UPRIGHT: "the screen doesn't turn"}
+_display: list = [0.0, None]
+
+def parse_display(text: str) -> tuple[int, int, int] | None:
+    size = re.findall('size: (\\d+)x(\\d+)', text or '')
+    dpi = re.findall('density: (\\d+)', text or '')
+    return (int(size[-1][0]), int(size[-1][1]), int(dpi[-1]) if dpi else 320) if size else None
+
+def display(cfg: dict, fresh: bool=False) -> tuple[int, int, int]:
+    want = cfg.get('display') or {}
+    if want.get('width') and want.get('height'):
+        return (int(want['width']), int(want['height']), int(want.get('density') or 200))
+    if fresh or _display[1] is None or time.monotonic() - _display[0] > 600:
+        _display[:] = (time.monotonic(), parse_display(run_root('wm size; wm density').stdout) or _display[1])
+    return _display[1] or (720, 1280, 200)
+
+def room_for(ram_mb: int | None) -> int | None:
+    return max(1, min(MAX_CLONES, (ram_mb - 1500) // 1600)) if ram_mb else None
+
+def wanted(cfg: dict) -> list[tuple]:
+    disp, sup = (cfg.get('display') or {}, cfg.get('supervisor') or {})
+    return [WINDOWS] + ([CALM] if disp.get('animations_off', True) else []) + ([AWAKE] if sup.get('keep_awake', True) else []) + ([UPRIGHT] if disp.get('rotation_lock', True) else [])
+
+def _write_root_json(path: str, data: dict, mode: str='644') -> bool:
+    text = json.dumps(data, indent=2) + '\n'
+    parent = os.path.dirname(path)
+    if FAR:
+        return far.write(path, text)
+    try:
+        os.makedirs(parent, exist_ok=True)
+        tmp = path + '.tmp'
+        with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text)
+        os.replace(tmp, path)
+        try:
+            os.chmod(path, int(mode, 8))
+        except OSError:
+            pass
+        return True
+    except OSError:
+        b64 = base64.b64encode(text.encode('utf-8')).decode('ascii')
+        r = run_root(f"mkdir -p '{parent}' && echo '{b64}' | base64 -d > '{path}.tmp' && mv -f '{path}.tmp' '{path}' && chmod {mode} '{path}'")
+        return r.returncode == 0
+
+def ensure_delta_config(path: str=DELTA_CONFIG_PATH) -> dict:
+    cur = {}
+    try:
+        with open(path, 'r', encoding='utf-8') as f:
+            cur = json.load(f)
+    except (OSError, ValueError):
+        r = run_root(f"cat '{path}' 2>/dev/null")
+        if r.returncode == 0 and r.stdout.strip():
+            try:
+                cur = json.loads(r.stdout)
+            except ValueError:
+                cur = {}
+    if not isinstance(cur, dict):
+        cur = {}
+    merged = dict(DEFAULT_DELTA_CONFIG)
+    merged.update(cur)
+    merged['AutoExecute'] = True
+    merged['SelectedUI'] = 'OLD'
+    ok = _write_root_json(path, merged, mode='660')
+    return {'ok': ok, 'path': path, 'autoExecute': merged['AutoExecute'], 'selectedUI': merged['SelectedUI']}
+
+def look_at_phone() -> dict:
+    out = run_root('; '.join(['wm size', 'wm density'] + [f'echo vm/{n}=$(cat /proc/sys/vm/{n} 2>/dev/null)' for n, _v in MEMORY] + [f"echo '[{t}]'; settings list {t}" for t in ('global', 'system')])).stdout or ''
+    now, table, lines = ({'is': parse_display(out)}, '', {})
+    for line in map(str.strip, out.splitlines()):
+        name, eq, value = line.partition('=')
+        if re.fullmatch('\\[\\w+\\]', line):
+            table = line[1:-1]
+        elif eq and (table or name.startswith('vm/')):
+            lines[f'{table}/{name}' if table else name] = value
+    tables = {n.split('/')[0] for n in lines}
+    now.update({f'{t}/{n}': lines.get(f'{t}/{n}', 'null') for group in SAID for t, n, _v in group if t in tables})
+    now.update({f'vm/{n}': lines[f'vm/{n}'] for n, _v in MEMORY if lines.get(f'vm/{n}')})
+    if now['is']:
+        for name in ('size', 'density'):
+            m = re.search(f'Override {name}: (\\S+)', out)
+            now[f'wm/{name}'] = m.group(1) if m else 'reset'
+    return now
+
+def _before() -> dict:
+    try:
+        with open(BEFORE_PATH, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+def boot_id() -> str:
+    path = '/proc/sys/kernel/random/boot_id'
+    try:
+        with open(path, encoding='ascii') as f:
+            return f.read().strip()
+    except OSError:
+        return (run_root(f'cat {path}').stdout or '').strip()
+
+def restart_first() -> bool:
+    at = _before().get('windows_since')
+    return bool(at) and at == boot_id()
+
+def apply_optimizations(cfg: dict) -> dict:
+    if FAR:
+        done = ensure_delta_config()
+        return {'ok': done['ok'], 'changed': [], 'restart_phone': False, 'deltaConfig': done, 'stderr': ''}
+    now, was = (look_at_phone(), _before())
+    known = len(was)
+    cmds, changed = ([], [])
+
+    def keep(name: str, new: str) -> bool:
+        if now.get(name) in (None, '', new):
+            return False
+        was.setdefault(name, now[name])
+        return True
+    disp = cfg.get('display') or {}
+    if disp.get('width') and disp.get('height'):
+        w, h, dpi = display({'display': {'width': 720, 'height': 1280, **disp}})
+        cmds += [f'wm size {w}x{h}', f'wm density {dpi}']
+        if now['is'] and now['is'] != (w, h, dpi):
+            keep('wm/size', f'{w}x{h}')
+            keep('wm/density', str(dpi))
+            changed.append(f'the screen is {w}x{h} at {dpi} dpi')
+    for group in wanted(cfg):
+        cmds += [f'settings put {t} {n} {v}' for t, n, v in group if now.get(f'{t}/{n}') != v]
+        if any([keep(f'{t}/{n}', v) for t, n, v in group]):
+            changed.append(SAID[group])
+            if group is WINDOWS:
+                was['windows_since'] = boot_id()
+    for n, v in MEMORY:
+        cmds.append(f'sysctl -w vm.{n}={v} >/dev/null 2>&1 || true')
+        keep(f'vm/{n}', v)
+    if len(was) > known:
+        write_private(BEFORE_PATH, json.dumps(was, indent=2) + '\n')
+    res = run_root('; '.join(cmds or ['true']))
+    delta_res = ensure_delta_config()
+    w, h, dpi = display(cfg, fresh=True)
+    return {'ok': res.returncode == 0 and delta_res['ok'], 'display': f'{w}x{h}@{dpi}dpi', 'changed': changed, 'restart_phone': restart_first(), 'deltaConfig': delta_res, 'stderr': res.stderr.strip()}
+
+def restore(only: tuple | None=None) -> dict:
+    was = _before()
+    names = [f'{t}/{n}' for t, n, _v in only] if only else list(was)
+    cmds = []
+    for name in names:
+        table, _, n = name.partition('/')
+        old = was.pop(name, None)
+        if old is None:
+            continue
+        old = str(old)
+        if table in ('global', 'system') and old == 'null':
+            cmds.append(f'settings delete {table} {n}')
+        elif table in ('global', 'system') and re.fullmatch('-?[\\d.]+', old):
+            cmds.append(f'settings put {table} {n} {old}')
+        elif table == 'wm' and re.fullmatch('reset|\\d+(x\\d+)?', old):
+            cmds.append(f'wm {n} {old}')
+        elif table == 'vm' and old.isdigit():
+            cmds.append(f'sysctl -w vm.{n}={old} >/dev/null 2>&1 || true')
+    if not cmds:
+        return {'ok': False, 'error': 'nothing to put back: bss has changed no setting of this phone, or they are back already'}
+    if not only and DeltaPhone().links_can_be_off():
+        cmds.append(f'pm enable {CHROME_LINKS} >/dev/null 2>&1 || true')
+    res = run_root('; '.join(cmds))
+    if res.returncode == 0 and only:
+        write_private(BEFORE_PATH, json.dumps(was, indent=2) + '\n')
+    elif res.returncode == 0:
+        os.remove(BEFORE_PATH)
+    display({}, fresh=True)
+    return {'ok': res.returncode == 0, 'error': None if res.returncode == 0 else (res.stderr or '').strip()[:200]}
+
+def boost_oom_protection(pkgs: list[str], adj: int=-500) -> dict[str, int]:
+    if root_env():
+        return procs.guard(procs.find(pkgs), adj)
+    if rights() != 'root':
+        return {}
+    pids = procs.find(pkgs)
+    for pid in pids.values():
+        run_root(f'echo {int(adj)} > /proc/{pid}/oom_score_adj')
+    return {f'{pkg}:{pid}': int(adj) for pkg, pid in pids.items()}

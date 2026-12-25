@@ -1,19 +1,234 @@
--- bss-android (release build) -- source: private repo; loader: README.md
-local B={{97,{91,238,46,70,32,222,147,46,102,118,119,1,91,192,199,4},"f632f2c2870c8981d41c7072e2c6be08ba10e2b2980e5143b127b9d79292bc08b617d0ac760c979ff164ed0b9899b60cd13d2d2d22d784ac2fa72b5824325ed2e4653c3826dd5d86fb8f3475263665e500a6a7c2fad07eac1df3d85a1240b74b4cec0e296135d61ede9058b986c725cd0caea8ce120cd63d1ff1e74c1666cd81a264abe7140bc73010e4c635167015ef3b1c80dc3531ed692e15079ac337f1cc0ff82c78b6c6cf6b5a5ba04f7bf1798fdcfd6f0b93ead49e81b4f796a73106108c9d31bd46725e0b01183f0332d894a10d26871a95cbce80aee436148f4f3945b306804dd45ca9a4b61a8ea0190de7410365e8841272cbb7f647dcdb571df52dd015a7653cb6f1dd1269cfd26c514e994c8e28eed26cd6dd5fd1676cd6c800591b7f64440ca6010d9209bcdb979cba26f66e352301ae4d94f9ab3f720f4ea94f33e5ea18fde564be31ca72e4c215540d2cf2d9e4db911446f4aa7cdad5157f0bf9a098bac19d68b57932fa605ea52d0215f6fe1a2808e14d0cddf2716db30bc311d6e827554a057050270b8f80e08a55876081d33a471695583d36f4f3931cf6654e86128dd4e29c9ec2c46a782ac4de2d53c868f11532c9a8a8c2708918ef17a6db5eda75adb05a51658b4c7d21d8e1566b028e054f8b494b73d6a713c996b365b62dcd5adf2d2568ca0cf06e1eed0dc80eaf6a42b806d4e52e867cd7d6be23f264fce9910c475fbf43a9d977898800b4f690563ad43e45c739cfd43e5f991edf72586732fb89c044e974c783b7fe6264d599845d02727ad24e0f520a2992181890534f681fa1cb3ace75b66183ef77991bf5fb1ff9a3eaac5e34792359d57176473984916b37ae42241aaa76bc18ef2d1144a1ebc164b6845a4ccae545cf7b894f69a9d2cd87f4a37b65e9066ce9b618f11994fb05cf763d4f743334a96269d6e94cda549caa393e639668a523c1db5a3c76dc609aa44b6d7fb55a6427032dbef37a2ac4f9f399bbccf6b4e4742323bee46500b80e3ceadbfc30fe36e6b2c84a6cdf7c3289a97385b904d314ced30db9fabe7a338fabb40576fa1ba9abc62ed3480dfda75191ade469fffd66454389398931fce76ebfb9f84ab5be65698ff4f3653a0cc358e62279eb9fbf4c4c98fece423624f9a23d59b82ab5dea5c90f94b3453a2c03b83894049639782545830afe927884ab74013bc1671a6a295cd56f7017092a34fa8dcf8d5335a3aefe781412f6fe5b718965f0c3b98b2e0a8ef9e330f10640988d49af66391b9b85e68f568457aefc352bee604e4456f42faf5925533c76d92065732bfd1f26f5ffb07990dcff45b8136c59243569b194b543eade4073cc46dd123ee5091b41f011ab90aa3657fb97306c685285d60ccbfca69bc5619246f29be7f3be01367e61b1765369ee1aca8a3fb421094c84c8bc1aefd511"},
-{102,{190,78,222,30,195,203,249,164,123,163,144,134,18,16},"6d158c236bbe57af22b550e34585961c3df35fe47bc6f965d6383e5660f22fae1564043446d330c2ef2dfc9bab3d506dd0f22f8cf14e7a845faf9a184b99f94170da11815d79235b3b6f8ca90f224f84c9e9a07a407a55829390c9bd9db7c9e8cdc0446f3b804f64886d3a6b6aa07356c70bc1f8b2b8cacbb5d8c8ec8256e4e2b2a27c3c3de9845b6359f693211fd0a62cddffa96f3e07db4fcf3b1a9b6d25c8a543f6b57236980932ec4e04a3422abf6e25ec8ec72036ed4df88903c1389930f28ff9434ce220b22da86cdd68fb9e1c3163581f870b4da168b8f162d67ec5e5cd5076eb185de4247dde6ed5091c1e92a4062155cbfd1163df372754105e549ed10480a9ec3792c8958866b7ab18134f9ed6f9537ddca7b24c8c6cc8da07749daaf43a8a423ec5ebb7cfa17a99777089aac3ab710814bbf7b3bcd0d69687a99f34096ea64c42f3b7eb9b3a661d3dfdc0406cedfeb87e8d753c421a22d6920224dcebaf46532ee9c99e72177fd9c1461aa17259dd4bf2973e7915636101ef8ffae39a31ed9e4ecf42783c9d4db05d20b1f5a96d307cced7b5e86eaaff8ed03ff095e7389bb166c72d8816d42d7924a80afd3e4be22fbd138af8165bcd32b0bed8aa06f778a9e05fb1fb76a1f0bfdfc557498b7fc0569fd3f621521ffb9fdec4f6dfdd1513f717375715e576a96d854733624d2232374afab2304f04febf9fbc975c534847e68ff5f78e873c0815e08c715847d26e9bcb9fb885765a3907f6ecf4aa5d8e7df00f8957684f0fe7c8d65cf918f55610b77f733be0a89370c42771288323b4625cfb975c31157fbbd36fb4810c9d851e89520498c52c1eb4df96078537b712a32bd4dd12e969c172c64b0463cf5fc833677647adef86cd1aaf17770886ced0c47f124ec81066e54578bffe714d2f2d59880b387c0a082da0ff5544491b4b395b72a9072a40a0ec392f2ef85b55a4b1c42e493681b5c7745d054ee52c26f34d64685177b98652d908e6d2c8cb0a0eacd5ef1fedc75c44123a0ea1d5c8979dac7623ee718a55663318eebf6c756d6c04b0dba80d0fca929763cbab8c66ef8ad4b306c721d3ac55eac08161d33e8d68ba65ea88439f35f7c69d0e8a7744b569e57d44bbedb63cac076c930f6d2991ce890357f6962d559aa253923a8de39dfe1f78fa836c8155adfa96eb49a1f640b9ec657e9883123297c00693c9ff63af27270eb223355b54669ade086ec2d8d0e0a5b1bd17e103588c99df1f6b14cd3ca099e0e6b7192a3274b1f180630e50d9150a0c4b51f30d285904c363800d089c9dd8ceb3c9d2e5a2249c9d535e27f61cf39ca39360cd72d6a7fafdb33c4309c6996f6ee63c929631d9865041f2935a3710700442f84e21aa17c42479fab880f454785fc3479df0c45be567e668bb3361335ce0186afd4c82ef5fd2e701e05e"},
-{88,{122,219,182,194,235,230,236,117,179,14,25,161,246,223},"1444609808862255caa2eabff732cb2864cc6f1bdae58498be234345073f6ba129b23c8508cdb157632cbea5c70a6fe4789315f8e1888049bdcfcdb3d4e26681a5837e17c2ae4050444b90e94655a8513ba95929a55e423d7ec3e394e89c69d85f1f7e42fcf0154c593f6e15d01ace84d3ac6627475e64011a9f0f0cae528f56feadbbc0b76f42780f48dd12550da558500816c2a613a09afb34368d17b89f8a8218054bc5cd259caa016ffa8a6551e3bcc8e4a1fb574ccb2b925815c30fcec5d865ba0cfe60b9e386471c91293a87182c1d015199f68320dc1fc9d4e5b4d4c58dc7b805861fc7d01cdcefa3aac37d93bae92c7e0c0043d3e18b8f8b3e171b2e9f0e87b814a875beac981929291a469703115b29086a57297e4c2a250762c5c313c854c7a17aab8d4d4e7ba708dfd1733c4f1cd0421ed6afcade21f3fe9a3d4fcb69b33ab54b1f02f08a58d1589c38c114b50ea1514c62fb0075dad957d3039225ca938d89f6b90c7b46bc35508304a5744d489168c209f867dac20528a77b23fa795198a66a77c0bc3559990fc5a81ce2cad7828f9a52768cba289c2145bd9d9d37312bcce5e4f7479759b7f1fd18caed0a8fc4f43aaf41df1da95b2a738186f122447adf139fcf412222b4701d937b320e5bbc2138934436ac61119557fcff4995b4b611cba419ed7ebba17b5f95cc04fb2ca3388c1292b59e674a703e85699021d9de88167c39fbd6c2949a1d2ebd65ac2db509b55112fa061ebaca318eac3079a555eeaa745771dc8af67181fa6f932caa08a07b75f6de277683e113f36b9be86fe3d05a275ebc67b7030270c952037b27501c59a9878ec694003db059e56b8205f4e2719dcb92e3154ee675f510a16a46fc253ebfbad8fd8804b0f25a434cf6f302b2bedb00367e0220503b45968c6618212f568eb5ea087802f67e6ff88c8f3852ab076f347f3814865d41bf730adbe6e0f9e324be8ce8945fc16f0ae9ceb609ea17b9136220dbf0b65a122a4b814c2e700d2bcb6e9c66fa78798b662438a93e7513609034cb7c666f7de99bfd8643c84a6cfe87e1b48b6e09004ec081c5e607950eab7a4a34c55b94d1c3245e6ece22974efedd4bf22a6918326c527667d478e2a2f48aaaf3c0fbe6be154e60eb7a1568171d47c0bd965d9dd4e7338726750a0ee45c3e1da49c7f83bc0665569b50248d5b22997d52426183102b926e0291896fff0cb9c21870bcc124e179c75e43cfd1c0ca0551ad64a132fb6616ea4820e8d5e921652d69fc82a555ff18f2bb4f5c5d91686d089dd373155015bb68747768f6fb6cbcf495dedb811bbfb5aca45b4c83d3e72d6d3ace69e9bba7b45e3d8cefe055d1e471dd29cc5e46dbb5d8363c96939b122fa86e36f2673a676f2d51520765b713c170208f382732fefcebda2f6dd121bc85b94b63a141241ea7e1"},
-{27,{104,217,52,116,216,138,44,164,169,64},"0060efcf5bb2a941e419acacf185b97cf2e8353768d7ba250da508e9ca784a770e217583932f8fe56f7e9763a7a24e8e9889c67b9e19fbb2d3716408f039de09766c740260a514f671344b349de333285fb4d74e2ecf2ecabb5a40a86286fd13d055ea40a58a0caa9b6cd3135c4b7e33108868075c3c35d9afce4d5cd1fa038c0a3f832a9c5c4b3ce6277e639a31046950f0ffebf2986c854148dd0bea83fd063f175bd3c8b76181cfbac87d89bf67fe14aa97390a1997a21c7251b76484bb92b76fa3a51915230d46f81941e751731adb41e3039573bed198ed5467b07eb4413ef3528ed4bfec4d59c9a4449e7370cc559f5e79e80a1474c6dd101181345f5c0d458a7ca007116649c5f2d9a1fb82934754c30dff6404377c3f9b1402aa4a7ac7ae892536a364d834e68af378be768d194e4fb7053cb9aecb416350dd0b440f38cea8d9a3fcffdace18da18dbc522734278094bbc55b56da18acbea2819229db9f37ee9ea7c5bea9fee9e890e41ff4bd2cde2d43be9b29d3816493754f509603e8addad90248dcd694ab6f5d449919ec7b1f78298810a291bc0932a349a34909b6357eab9c03e1056622169bfc4ffb4dc5848fe67595908ee4af342fd6fc46c52e4676c141578b69cf589b0e8a6f66348e4727a896d81f6e6fd6afc4409e26ee721ddcd335b55c311fb5d4db7625a17865c65f91ebdbb08d56564230b91529c444f867459c84a87efcd1bc2cbaf3b3a74411d8076bd4571af73079155a003f6749870d0658daca1f699ba50d8ef01e8fc8d858d276799604bce627afdaf1b5141ac315b7865bf6f40138db3e0b5bf500d1c97296221ff37e71fa8af1f4d294da486a985d5637e51c1dffe9d78fcb8bc7a0437996ceeb0e62d1a829282ef6d8ea75f66fd12f56a58913fec7675bb1c9fd248137a3d7315046d59f919a3c9250c11a9c6991b3010ddec730c4bf6589d350b8d00f58d7ed1ffd51ea2b9e18dcd2aff8b09161efb058c7a81de6892572a953d6ffaee4c573a91d4c313e5ee7f986af1082700bd3d3676e75d8d51ea2a9fca776cd9bf618bd1c0e98f9efed370b78c760ee035f1fb7abdb72eb22de4cb604dbaa94a70e00e6c4f54b58e27704835ca96e699a4276a5ddf76b52b207a252645207a90a3d7a1db6e6333ab96bc753d8a6c9f0a5536eeb72b76a237d72b361772e3f84be0e22c3f09838f4d08f35451691e9a81f1ae1baedb693295a64265caa3b84342c9cd8100fdfac4b2faafde4e7863d753b64851bd9f0811a19b06207a4827ac9d45d0aeca924b86649b34a8c4531d7ae8d85e011ceeb2055376c693c714b778f5f1a9"},
-{165,{184,169,59,139,21,150,22,182,114,49},"c5dcb4fac62cd97cf534b18b11ee0c17bc08c7b13cbf8b133ff3ded5a23525f8d00cd7322985ed2004ce4f187a3eb0b6917304687e0f45d6d5a320afdd18b5b246a0a14ac3c2660c50fd3e1580987e2b79c9b70ef97a8f51e135183e1441c51af29f0b3a1fe24f21968a276a6453c510fe788df70fd851d9101ad60de920ce2488c998255d2da0922d6e6653c30ffd7554bc040077c6adcd98b17dd09e429ea440083fce06d01d6f8977fe85a62d48b6ecc58f1b32691f3dfa5126c4243e15d917b61b12666b1ef64ebcd14f55053b0ccf4d3a2be80682ad4cdb32722e005c17271e8ec3c9a70a879cfc1cb9be7523a17a72f00ee210e77dea2ae8ac05e34e3edd0909dd51b4d2463fef1bcf50cce0f6729e687215a0001deaaeffd633fc538652cf43b6860b30de12ba70002740122ee74325c52111906fb0355d4ed8000ddf33aeb7fad9726806b23b5227f325e934d364ccf8b682e9ad0e129ce4e880a72e174414addfaf64dedafdae992061ff45acd797626c36a5a5266e6c3cb52545b57bf0d9b975fa0c31ee12d0da76ba1d4310e0501d3737c6090994fc6f7b8e973b66e8991d2d3dfbce82d7b63b9ec68c536f2b6a57d603eba8d133468f760029e6558892b55b6f1557135c538038f0561d3b29b7efe9c42c9caedba4e00ce647ccee09bc93469568f54c6b23ea0b84b578af9f935fb01b1e6c7a05faa13d753c46001179c19b2b34561ad338fb513ac1afa15ecc202b7e6ac1a084299bae752c38e926f57ed1eca0637f337d72dc0bee9fc1dcdf4c4a80b49438b7bfca7b903937fd6fc7d38b2c6ee1fdabdcc6b47ac52a276f77fcec891f5112e3571ebf00a7023b52e45d6d1d7a66e9f1d3a5f54b4c9b9d262a0496d1cdcb373bec2c035f95bb309be8adedcc33552db1cdccc93028773805a811b8c3747a1955d64ea2bf69267b378d2791a376497edde302f386916fea3e471070701325e64c7f78e63780125b37a1aa85041b6b66afab2e2c008cc28b83eab50f56bd26607209ba0397ebbcf4dfc17380ac5eb0ad234cf676e3a65ff6f291af76e30720bc3048ec2bbf01d7b95e8ecac61a0f557847e7585f5f0709678e4e9cd5d267f4f8acfe90b58b35b2bb05fa3d33b0a876fc2a1adb332ecb058fc9ccd388368af504a6dec87fff1b38f919cd18f588e91adca40eda3e2bacd20713c23244b3f1d745670c8da8c7829d5ba6860c67945b1c8955b5a824514e0fa33d82155b28708e64e0f4361b24e51b31fc7cd0c4a74539b2e28ec2c2be52b3b82119de384b18cd0f3d3375286c6e2164943f33c4c2536c1a81a2ab41c30da3ab4399a043aae4240f4834a79559d5ffe5cd1be7314ce0396365ec8dc64a8e4f775325c7d0b996d8bd212ee14baa8c4dd6c008ff6ac5d5c959f31dc0f3a20708ac28609a3a7c66d89746aaf2d6c44239"},
-{103,{31,224,198,221,143,175,202,101,104,154,207,123,213,241,102,123},"0374d052a2d777aafb807d060c28f3f3a116932d90239cf860090fadb9f18f4a069713b5257a3ab14afaf6a4bdf9f20cda8117ca43fa930f9760864470c897c5aa4eaf419118c21b8d473ae13fcdd501ed5f07c142f2e59954144d4c9002f8342dcca09e0eb37427f70d171da0596bb0c28a130dcf748438fe1e5f60cb549c0c1ec8743edcd806d4c9f06251a52986b6eea25425fd1102ded7ed4a6205dd0f89c1a58183688692501154c7fb9879f58ac5d6e7fad1d7292f3d6e1b865a52d57795badb1d3330597aaa1cdb4f2327be3190d3165462b920090b55d81ccfb21ca4135fb0fd134fb7b1f17d2993668634c9203b498c95d02a277d1ffd54689c6555f76780155ad17ed0ffa69f5469a98235d42f850157f3aed405bec6814da88c8a3bc902a20d9663d13d11f8da0b502511e458d54e8400a3f556011ccbe32af2e3b631a062bc7258e75e1a47305adcb1dfc075f78ae77868eb8c61ae87dd340b470ea83719bf976917afb6d0db21c4ef3e17edb7ad34dbb53e0e08524adf7099bc8e732126bab3ad7d62487b6effa4d925582c09e278545c0ed8e23542e78db4060609d2ccb3c910fe0147a4ad28d337a8d8cbe7fae2cfe2b298bd2e57f0b12795b5a9c6dcb5bf21042963e624c788d64dacc4dd0f365dc2a79ae19de6c9ab42d1425995b8a5c646598aefcc351b02690c638bacf6033fa9e70b7855edc5f5af8cf0143683c621b2e054dab827fb12a86b115b990330b6386ee499954e4152f0b766ce37b930a75c91d49aa56f76d8c1cf60f6580e54fdcf51b2482bce0f64494528ac39c2089650de5035331b3dbd9bc87aee60fd903b1c9a5e34622145ad93a79c5feca64be2ac25e5cf09f176f71023e5872118d0856bf9ccb010f87f000d2a03b1897024fa2eddb29ecac932cae1254610fe10bcc2c3621c1c95b244f45cb9dda7625c160213d8b1cd5d7c341553e0f2061246123b6061465cbfe2a378dd59bcc0cdd69ca6dfc2baf375b25b318ffc25234b8286ac302f54900c593c228d1f91aab4ec113e9297af0bd93901219b28718fd72e52983c5ba0fc9801d5d58e3bcf0434889ee759689202eb787a9a723fd30d38ccf87e0262d990904c45987171f77ffda4de4305347e0e17c4e6261e0bbf1964165cd8ac02671430e02596628052f7652a8039f18326ccbf72c3281d291cb04de63c03cb41f8effbf45bedd918d89c573ce47b45be7e68a28a0f90a9bc7e56f2e9a38ea12ed5b9e8c10c87bbfcfcbfab8e4603e6b96a9200f75b2067a2c8bfac8d672e28d1c1db455d12c30c4f4148173bef0821121961bf0cc271aa061d01dee1a9a1c391789f3a642bed67c4ddcbe30afe1488778cb824630de239bb1c2620483250c7e5ec62f56f2739a463a6eafb6087e13567aef487dacbd06511a4d8154e447be5f44bb164ced3d58c29"},
-{186,{183,223,129,185,188,103,164,218,19,173,73,95,227},"e32f53abedf36b2a31e752d1fd032c2d62888fe4433be1e20ccb793e2909deca0d8dfd7aa7efca954dfe071de40a6c1e7a3556fe8f6bfee4b019d1b13d775252f22bdc2ac4962a022441269b76d91492e06e1639e9da210b9850a5cc4464b74376ce98ac36ac437b90a5616ec6e239efe46eca3814dafd9f8a8c3e7d0bd05882bdb2774bfec99c334fba5cc1c8e0b25408734c057a1e68f9efe0f9acf0ac05aa872609365e8052f983f3a1ae43de591409664ae2a50537bae543da187a4f6e037c0e597bc9e82c5c3c72262cca2dacaab2de969ad89eb204ef887ce5e4cd9b242d3c2b5ac394ecf82f03a9a03f111ccea4c85b99475d15a830aa601da08eba361ce6c965d877e77c2c9c625cb8b44726859ff92ba60412ad97b89c22b90a2b5b6a91c0b32bf2f0b11488b6b4c489bed3a4c3201bb5f96d281a3818427d7063e3a823529a32f4f8a5415018e8530d69674f0baa912301e5887ab23d754f61ff7b3e6ad6b40d9770cad77e64d413b0eb48ba10802e7a65fabfcb0e7dae29b5f93d1c43188ade0c28731760c6eb0cb3ac3b9ff4e9c9b9506f8a5d8c1a008067beaf374105031dfc2a5407637bb28127099f7d78312d81164f431379c43fb17702926d49aea6471da016b4bf30b5d98a6c9b994a187e7a0333a93c3ddeb9edcd5704f82589a3f6183bb56c29d639b9747cb0a6e6374049dfba4b90ee865e783bed08d6e66d0876959326d5c5554640e0f338a0b39c78ec39c73f08d2705163e4fb985bdd107c7c27e95b1929372feace1747d11854c1cd766a9065ef8dd8fd4565b9f7f76b26f67292e4c0c30607102c005609fd9fa4d9a35241e3c7c57e88d866a48fa14fe2a725ebc0582f2ee436366018704fe2c36400dc0386b8a183db1987e9a1639d7496eaeda571ea3db30183ef1dbfa8a6509e2f3967e41661c200961f360318b3e0acf0db328ea608b66ed2da5d6957871c3c8073b03ecb487bcb563030f5fb05cfef43f94f3c752ea253dfb468e0a4b606e2c6da79a368e39b65f689a20b04d7c543a1030c9d327720205746ab2b7fae0b12872256a354320988312f065864c4f7e51dd0e398fd3f24e9ea9d98ab7998fda1fafb26e58868fad8c96858833aa3c4cb66e2cb7d6f78f3cce95268250d87e97ec159026920185e4ceaa9f507bf1bc17ef06b7bd6e1450f62bd427af78d9f009fc9ab3098d4e5232a8aeb154ae2a85bc25b48191f0c58afc5df49fe5e6ba372260fac8d7e3031790b4c3c53fb8853c16f723e4e61fd3a1916cd7b3f8128c764569ae7de7e791fa15f86008dd5724f7e58d886c8e43f4ca11136b173782d8c081041b679da4561c28fb86992ffe4ed2505257ea5f75b146db52b41fbed8eacf4ef3b84246c607f32c8961aeac3614a79f61defe777ee91c8aaa34c4188cdfcc9ae55d873d043e72a042f97ad"}}
-local O={6,1,2,3,5,7,4}
-local G=0 for n=1,#B do local c=B[n][3] for j=1,#c do G=(G*31+c:byte(j))%2147483647 end end
-if G~=1114509258 then print("bss-android: damaged release; download again") return nil end
-local P,H={},0
-for n=1,#O do local b=B[O[n]] local i,v=0,b[1] local k=b[2]
-P[n]=b[3]:gsub("%x%x",function(x) i=i+1 local c=tonumber(x,16) local z=(c-k[(i-1)%#k+1]-v-i*17)%256 v=c H=(H*31+z)%2147483647 return string.char(z) end) end
-if H~=7415080 then print("bss-android: damaged release; download again") return nil end
-local S=table.concat(P) B=nil P=nil
-local f,e=(loadstring or load)(S,"bss-android")
-if not f then print("bss-android: "..tostring(e)) return nil end
-return f(...)
+-- starts bss in every clone by itself. delta runs what lies in its Autoexecute folder each time a game has loaded.
+-- it does what the line in the readme of bss does: fetch the starter from github and run it. and besides that
+--   it tries again when github or the game's data isn't there yet,
+--   it writes down how this account is doing (presence.json and autoexec-status.json in the account's own folder) for bss on this phone,
+--   an account that was farming when the game was lost goes on farming after bss on this phone has brought it back.
+-- the question about the recordings and the login with discord are the starter's, and nobody answers them but you.
+local MAIN, GAME = 1537690962, 601130232
+local STARTER = "https://raw.githubusercontent.com/adorablewhale/bss-public/main/loader.luau"
+local PLACES = { [15579077077] = "Hive Hub", [17579225831] = "Classic Minigame", [17579226768] = "Retro Challenge Lobby" }
+if game.PlaceId ~= MAIN and game.GameId ~= GAME then return end
+
+local other = _G.BSSAndroid
+if type(other) == "table" and not other.quiet and os.time() - (tonumber(other.at) or 0) < 30 then return end -- the first one still works
+local me = { at = os.time(), state = "waiting", detail = "" }
+_G.BSSAndroid = me
+
+if not game:IsLoaded() then game.Loaded:Wait() end
+local Players, Http, Teleport = game:GetService("Players"), game:GetService("HttpService"), game:GetService("TeleportService")
+while not Players.LocalPlayer do task.wait(0.25) end
+local player = Players.LocalPlayer
+local root = "bss-public-" .. tostring(player.UserId) -- where the starter keeps this account's files too: every account has its own
+
+-- the game is always the active window here
+if type(isrbxactive) ~= "function" and type(isgameactive) ~= "function" then
+    isrbxactive = function() return true end
+end
+
+local function put(name, value)
+    pcall(function()
+        if not isfolder(root) then makefolder(root) end
+        writefile(root .. "/" .. name, type(value) == "string" and value or Http:JSONEncode(value))
+    end)
+end
+local function read(name)
+    local ok, value = pcall(function() return Http:JSONDecode(readfile(root .. "/" .. name)) end)
+    return ok and type(value) == "table" and value or nil
+end
+local function manager()
+    local m = _G.BSSManager
+    return type(m) == "table" and m.alive == true and m.ready == true and type(m.state) == "table" and m or nil
+end
+local function status(state, detail)
+    me.state, me.detail = state, tostring(detail or ""):gsub("https?://%S+", "[link]"):sub(1, 600)
+    put("autoexec-status.json", { state = state, detail = me.detail, utc = os.time(), place = game.PlaceId, version = manager() and _G.BSSManager.version or "" })
+end
+
+-- does bss on this phone look after this account right now? it says so every few seconds
+local function managed()
+    local s = read("studio-status.json")
+    if not s or s.backend ~= "bss-android" or math.abs(os.time() - (tonumber(s.utc) or 0)) > 60 then return false end
+    for _, a in ipairs(type(s.accounts) == "table" and s.accounts or {}) do
+        if tonumber(a.userId) == player.UserId then return a.recoveryArmed == true end
+    end
+    return false
+end
+
+-- the window a kicked player looks at, or nil
+local function lost()
+    local ok, prompt = pcall(function() return game:GetService("CoreGui").RobloxPromptGui.promptOverlay:FindFirstChild("ErrorPrompt") end)
+    if ok and prompt and prompt.Visible then
+        local texts = {}
+        for _, label in ipairs(prompt:GetDescendants()) do
+            if label:IsA("TextLabel") and label.Text ~= "" then texts[#texts + 1] = label.Text end
+        end
+        return { code = table.concat(texts, " "):match("[Cc]ode:?%s*(%d+)") }
+    end
+    local m = _G.BSSManager
+    local info = type(m) == "table" and m.alive == true and m.lastDisconnect
+    return type(info) == "table" and { code = info.code } or nil
+end
+
+-- the starter's own two windows
+local function question()
+    for _, where in ipairs({ function() return gethui() end, function() return game:GetService("CoreGui") end, function() return player:FindFirstChild("PlayerGui") end }) do
+        local ok, name = pcall(function()
+            local gui = where()
+            return gui:FindFirstChild("BSSConsentModal") and "consent" or gui:FindFirstChild("BSSLogin") and "login"
+        end)
+        if ok and name then return name end
+    end
+end
+local ASKS = {
+    consent = "waits for you: bss asks about its recordings. answer on the helper's page or in the game's window",
+    login = "waits for you: log in with discord, with the button on the helper's page or the link in the game's window",
+}
+
+-- was it farming? the script keeps that itself (state.json), but a fresh start of it writes a no there: so it is read now, before the starter runs.
+-- android.json says when that was. a no counts only when it stays: an update stops the script for a moment as well
+local kept, paused = read("android.json") or {}, 0
+do
+    local last = read("state.json")
+    if last and type(last.desiredRunning) == "boolean" then kept.farming = last.desiredRunning end
+end
+local function remember(farming, version)
+    paused = farming and 0 or paused + 1
+    if not farming and (paused < 3 or kept.farming ~= true) then return end
+    if farming and kept.farming == true and os.time() - (tonumber(kept.at) or 0) < 60 then return end
+    kept = { farming = farming, at = os.time(), version = version }
+    put("android.json", kept)
+end
+
+local arrived, stuck = os.clock(), os.clock()
+local function presence()
+    local m, gone, asks = manager(), lost(), question()
+    local away = game.PlaceId ~= MAIN and (PLACES[game.PlaceId] or "another place of the game") or nil
+    if m or asks or away or me.state == "needs you" then stuck = os.clock() end
+    if m then me.quiet = nil end -- started by hand after all
+    if asks and not m then
+        if me.state ~= "needs you" or me.detail ~= ASKS[asks] then status("needs you", ASKS[asks]) end -- the login comes right behind the first question
+    elseif me.state == "needs you" and me.detail ~= me.told then
+        status(me.told and "needs you" or "starting", me.told)
+    end
+    -- nothing of it moves any more: bss on this phone takes silence for a lost game and joins again
+    if me.quiet or not gone and os.clock() - stuck > ((me.state == "ready" or me.state == "partial") and 180 or 600) then return end
+    me.at = os.time()
+    local over
+    if away then
+        -- an account that was farming is fetched after a moment, somebody who went there to play is left alone for half an hour
+        over = os.clock() - arrived > ((kept.farming == true and managed()) and 20 or 1800)
+    end
+    local p = {
+        utc = DateTime.now().UnixTimestampMillis / 1000, userId = player.UserId, name = player.Name, jobId = game.JobId, root = root, edition = "public",
+        placeId = away and not over and MAIN or game.PlaceId, visiting = away and not over and away or nil, wrongPlace = over and away or nil, tripOver = over or nil,
+        disconnected = gone ~= nil or over == true, code = gone and gone.code or nil,
+        running = false, safe = false, loading = m == nil and not away or nil,
+        doing = not m and not away and me.detail ~= "" and me.detail or nil,
+        asks = asks, -- "consent" or "login" while that window of the starter is open: the helper's page shows it as well
+    }
+    pcall(function() p.honey = player.CoreStats.Honey.Value end)
+    pcall(function() p.memoryMb = math.floor(game:GetService("Stats"):GetTotalMemoryUsageMb()) end)
+    if m then
+        local s = m.state
+        p.version, p.running, p.phase, p.job, p.field, p.doing = m.version, s.enabled == true, s.phase, s.job, s.field, s.current
+        p.safe = not m.busy and not m.activeCommand and not s.job and s.phase ~= "converting"
+        if not gone and not away then remember(s.desiredRunning == true or s.enabled == true, m.version) end
+        -- `teleporting`: the script is on it by itself, and bss on this phone keeps off for up to three minutes (LEFT_WAIT). newer scripts leave the rejoin to bss
+        -- on this phone and say so with `refused`, older ones when roblox lets nobody in that way, as with private servers. then it steps in at once
+        local r = m.Reconnect
+        local on = type(m.Get) ~= "function" or m.Get("misc.autorejoin2") == true
+        if gone and type(r) == "table" and r.pending == true and not r.refused and on then p.teleporting = { place = MAIN, tries = r.attempts } end
+    end
+    put("presence.json", p)
+end
+task.spawn(function()
+    while _G.BSSAndroid == me do
+        pcall(presence)
+        task.wait(5)
+    end
+end)
+if game.PlaceId ~= MAIN then return status("away", PLACES[game.PlaceId]) end -- bss only plays in the main place
+
+-- after a rejoin the public script comes up paused. it takes this note as the word of its own rejoin and then asks its settings (extras, auto rejoin)
+local function resume()
+    if kept.farming ~= true or os.time() - (tonumber(kept.at) or 0) > 3600 or not managed() then return end
+    local ok, own = pcall(function() return Teleport:GetTeleportSetting("BSSReconnect") end)
+    if ok and type(own) == "table" and os.time() - (tonumber(own.at) or 0) < 600 then return end -- the script has rejoined by itself and brings its own
+    _G.BSSReconnectHandoff = { reconnect = true, resume = true, destination = "Public server", root = root, userId = player.UserId, placeId = game.PlaceId, from = kept.version, at = os.time() }
+end
+
+local function starter()
+    local ok, text = pcall(function() return game:HttpGet(STARTER) end)
+    if ok and type(text) == "string" and #text > 5000 and text:find("bss", 1, true) then
+        local run, why = loadstring(text, "@bss-starter")
+        if run then put("starter.lua", text); return run end
+        return nil, "the starter came broken: " .. tostring(why)
+    end
+    -- github is away: the one from the last time still finds the script that ran here
+    local had, old = pcall(readfile, root .. "/starter.lua")
+    local run = had and type(old) == "string" and #old > 5000 and loadstring(old, "@bss-starter")
+    if run then return run end
+    return nil, "github doesn't answer"
+end
+
+-- the starter says what is wrong with warn(). it hears its own warn here, everything else stays what it is
+local said
+local function run(chunk)
+    said = nil
+    pcall(function()
+        local env = getfenv(chunk)
+        setfenv(chunk, setmetatable({ warn = function(text, ...)
+            local words = tostring(text):match("^bss loader: (.+)")
+            if words and not words:find("^logged in") then said = words end
+            return warn(text, ...)
+        end }, { __index = env }))
+    end)
+    local ok, err = pcall(chunk)
+    if not ok then return tostring(err) end
+    for _ = 1, 40 do
+        if manager() or said then break end
+        task.wait(0.5)
+    end
+    return said or "the script did not become ready"
+end
+
+status("waiting", "for the game's data")
+local untilAt = os.clock() + 240 -- several games that start at once on one phone take their time
+while os.clock() < untilAt and not manager() do
+    if player:FindFirstChild("CoreStats") and game:GetService("ReplicatedStorage"):FindFirstChild("ClientStatCache") then break end
+    task.wait(0.5)
+end
+
+local why
+for try, wait in ipairs({ 10, 30, 60, 120, 240, 0 }) do
+    if manager() or _G.BSSAndroid ~= me then break end
+    local chunk
+    chunk, why = starter()
+    if chunk then
+        resume()
+        status("starting", "try " .. try)
+        me.again = wait > 0 or managed() -- the starter says "it tries again by itself" only when that is so: here, or because bss on this phone joins again
+        why = run(chunk)
+        me.again = nil
+        if manager() then break end
+        if why:find("^closed") or why:find("this executor", 1, true) then
+            -- a person's no, or a delta that can't: starting it again and again helps nobody
+            status("needs you", why:find("^closed") and "you closed the window of bss. start this clone again and it asks again" or why)
+            me.told = me.detail
+            return
+        end
+    end
+    status("retrying", why)
+    task.wait(wait)
+end
+if _G.BSSAndroid ~= me then return end
+local m = manager()
+if m then
+    local broken = {}
+    for name, err in pairs(type(m.loadErrors) == "table" and m.loadErrors or {}) do broken[#broken + 1] = tostring(name) .. ": " .. tostring(err):sub(1, 200) end
+    status(#broken > 0 and "partial" or "ready", table.concat(broken, " | "))
+else
+    me.quiet = true
+    status("failed", why)
+    warn("[bss-android] bss did not start: " .. tostring(why))
+end
