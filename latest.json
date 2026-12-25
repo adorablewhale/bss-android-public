@@ -1,10 +1,12 @@
 {
- "version": "0.3.2",
- "sha256": "63b1a591e46715f925727b115e660cbaed199a7a7953ee61a7929065d51242ad",
- "size": 284564,
- "url": "https://github.com/adorablewhale/bss-android-public/releases/download/v0.3.2/bss-helper.zip",
+ "version": "0.3.3",
+ "sha256": "ca652845f5832a8f139f532e8e10efa472bebb265b2f5ce2952d5fd48b7fdb7e",
+ "size": 332904,
+ "url": "https://github.com/adorablewhale/bss-android-public/releases/download/v0.3.3/bss-helper.zip",
  "notes": [
-  "the helper asks once whether it may send its cleaned log to help fix what goes wrong on your pc, with a switch in settings and a button to delete what was sent"
+  "the helper runs without a black window now: an icon near the clock, a switch to start with windows, and a message when you are needed",
+  "ugphone: tailscale is set to start on boot automatically when installed, and ugphone is no longer asked to restart for windows",
+  "the helper runs at lower cpu priority on windows so games always come first"
  ],
- "phone": "0.3.2"
+ "phone": "0.3.3"
 }
