@@ -1,12 +1,10 @@
 {
- "version": "0.3.4",
- "sha256": "ebb733c0f47479e596aa109c326fa4063709251a78aff0d75b4175a00bd6e97c",
- "size": 333785,
- "url": "https://github.com/adorablewhale/bss-android-public/releases/download/v0.3.4/bss-helper.zip",
+ "version": "0.3.5",
+ "sha256": "48661319d812ffd0825ce01f9ed2da537f62dd175466c3c6296918530a134862",
+ "size": 334140,
+ "url": "https://github.com/adorablewhale/bss-android-public/releases/download/v0.3.5/bss-helper.zip",
  "notes": [
-  "ugphone: your vpn is left alone. 0.3.3 made tailscale the always-on vpn when it was installed: \"put it back as it was\" in the settings undoes that",
-  "the helper runs below your games now. in 0.3.3 that didn't work, and nothing said so. bluestacks and your browser start as usual",
-  "the readme says what the log holds, and how to close the helper for good"
+  "hive hub: from the next version of the script on it goes there by itself for its quests and the free sticker. this version starts the script there too and brings the account back when it is done"
  ],
- "phone": "0.3.4"
+ "phone": "0.3.5"
 }
