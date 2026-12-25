@@ -58,7 +58,8 @@ on ugphone the phone has a part of its own. with root it follows the helper by i
 
 ### what it sends, and what it doesn't
 
-- **to beeswarm67.sbs:** the key it got at the login, its version, and whether you play in bluestacks or on ugphone. at the start, a few times a day, and when you change it. like every website it sees the address you come from. it keeps your discord name, number and picture, when you logged the helper in, when it was last on, its version, and that one word. nothing else about your pc or phone.
+- **to beeswarm67.sbs:** the key it got at the login, its version, and whether you play in bluestacks or on ugphone. at the start, a few times a day, and when you change it. like every website it sees the address you come from. it keeps your discord name, number and picture, when you logged the helper in, when it was last on, its version, and that one word. nothing else about your pc or phone, unless you say yes to the next one.
+- **its log, to the same site, only after your yes:** the helper asks once. it holds what the helper did and what went wrong, your roblox names, the versions of windows, bluestacks, android, delta and the helper, the name of your browser, the size of the screen, how many games are open, whether delta asks for its key, whether a private server is saved, and whether the games draw less to save power. it lies under your discord name for 30 days and only i see it. **sending the log** in its settings shows it, switches it off and has **delete what was sent**.
 - **to github:** the question for the newest version, and the download of it, by itself or when you press the button.
 - **to roblox:** your login, when you sign an account in. it goes from you to roblox and into the copy of roblox on your phone, nowhere else.
 - **to discord:** a message in your own channel when a game is down, only if you switch that on.
@@ -100,7 +101,7 @@ bss doctor             # what is missing and what to do about it
 
 ### what it changes
 
-- **on your pc:** nothing outside of its own folder and `%LOCALAPPDATA%\bss-android`, where its settings are. with your press it lets windows install adb, a small program from google. it doesn't start with windows.
+- **on your pc:** nothing outside of its own folder and `%LOCALAPPDATA%\bss-android`, where its settings are. with your press it lets windows install adb, a small program from google. it starts with windows only if you switch that on in its settings: one line in the registry, which goes when you switch it off.
 - **in bluestacks:** it installs delta, puts the starter of bss into its folder and switches autoexecute on. the settings of bluestacks stay as they are.
 - **on ugphone:** it installs termux, its own part and the copies of roblox. at the first start games open in windows, animations go off, the screen doesn't turn, and some memory settings of the kernel change until the phone is restarted. `bss restore` puts back what was there before.
 
@@ -108,7 +109,7 @@ the size of your screen stays as it is. it may still go off by itself, and the g
 
 ### removing it completely
 
-1. **log out** in the settings of the helper, then close its window.
+1. in the settings of the helper switch **start with windows** off, if it is on, and **log out**. then right click its icon near the clock, behind the small arrow there, and choose **quit**.
 2. delete its folder, and the folder `%LOCALAPPDATA%\bss-android` (paste that into the address bar of the explorer).
 3. bluestacks: uninstall roblox in it and delete the folder `Delta` in its files, or delete the whole window in the multi-instance manager.
 4. ugphone: `bss restore`, then `bss down`, uninstall the copies of roblox like any app, and delete the folders `~/bss-android` and `~/.bss-android`. `bss boot` told you which file starts it with the phone, delete that one too.

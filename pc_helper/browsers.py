@@ -4,6 +4,7 @@ import os
 import re
 import subprocess
 import webbrowser
+from pc_helper import priority
 try:
     import winreg
 except ImportError:
@@ -188,10 +189,11 @@ def open_page(url: str, browser: dict | None=None) -> bool:
         return False
     try:
         if browser and (not browser.get('default')) and browser.get('exe') and os.path.isfile(browser['exe']):
-            subprocess.Popen([browser['exe'], url], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True)
+            subprocess.Popen([browser['exe'], url], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True, creationflags=priority.AS_USUAL)
             return True
         if os.name == 'nt':
-            os.startfile(url)
+            with priority.as_usual():
+                os.startfile(url)
             return True
         return webbrowser.open(url)
     except OSError:

@@ -17,7 +17,7 @@ from .delta_key import CHROME_LINKS, DeltaKeyJobs, find_panel
 from .door import is_own_device, refuse
 from .front import Front, nobody_there
 from .logbook import hide, log, log_seldom
-from .optimize import AWAKE, apply_optimizations, boost_oom_protection, boot_id, display, ensure_tailscale_autostart, restart_first, restore
+from .optimize import AWAKE, apply_optimizations, boost_oom_protection, boot_id, display, restart_first, restore
 from .windows import HANDS, WINDOW, clone_tasks, not_responding, raise_clones, screen, screen_png
 PORT_TAKEN = 4
 STARTED = time.monotonic()
@@ -1043,13 +1043,6 @@ def run_server_and_watchdog(port: int=8775):
             run_root(f'pm enable {CHROME_LINKS}')
     except OSError as e:
         log(f'[bss-android] {e}')
-    if not FAR:
-        try:
-            ts = ensure_tailscale_autostart()
-            if ts.get('changed'):
-                log('[bss-android] tailscale set to start on boot (always-on vpn)')
-        except Exception as e:
-            log(f'[bss-android] tailscale autostart check failed: {e}')
     beat = [time.monotonic()]
     threading.Thread(target=dead_man, args=(beat,), daemon=True).start()
     cfg, tidy_at, warned = ({}, time.monotonic() + 300, -1000000000.0)

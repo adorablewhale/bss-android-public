@@ -159,46 +159,22 @@ def apply_optimizations(cfg: dict) -> dict:
     if len(was) > known:
         write_private(BEFORE_PATH, json.dumps(was, indent=2) + '\n')
     res = run_root('; '.join(cmds or ['true']))
-    ts_res = ensure_tailscale_autostart()
-    if ts_res.get('changed'):
-        changed.append('tailscale starts on boot')
     delta_res = ensure_delta_config()
     w, h, dpi = display(cfg, fresh=True)
-    return {'ok': res.returncode == 0 and delta_res['ok'], 'display': f'{w}x{h}@{dpi}dpi', 'changed': changed, 'restart_phone': restart_first(), 'deltaConfig': delta_res, 'tailscale': ts_res, 'stderr': res.stderr.strip()}
+    return {'ok': res.returncode == 0 and delta_res['ok'], 'display': f'{w}x{h}@{dpi}dpi', 'changed': changed, 'restart_phone': restart_first(), 'deltaConfig': delta_res, 'stderr': res.stderr.strip()}
 
-def ensure_tailscale_autostart(root=None) -> dict:
-    if FAR:
-        return {'ok': True, 'installed': False, 'changed': False}
-    root = root or run_root
-    pkg = root(f'pm path {TAILSCALE_PKG} 2>/dev/null').stdout or ''
-    if 'package:' not in pkg:
-        return {'ok': True, 'installed': False, 'changed': False}
-    cur_app = (root('settings get secure always_on_vpn_app 2>/dev/null').stdout or '').strip() or 'null'
-    cur_lock = (root('settings get secure always_on_vpn_lockdown 2>/dev/null').stdout or '').strip() or 'null'
-    if cur_app not in ('null', '', TAILSCALE_PKG):
-        return {'ok': True, 'installed': True, 'changed': False, 'skipped': f'another always-on vpn is set ({cur_app})'}
-    was = _before()
-    known = len(was)
-    cmds = []
-    changed = False
-    if cur_app != TAILSCALE_PKG:
-        was.setdefault('secure/always_on_vpn_app', cur_app)
-        cmds.append(f'settings put secure always_on_vpn_app {TAILSCALE_PKG}')
-        changed = True
-    if cur_lock != '0':
-        was.setdefault('secure/always_on_vpn_lockdown', cur_lock)
-        cmds.append('settings put secure always_on_vpn_lockdown 0')
-        changed = True
-    cmds.extend([f'dumpsys deviceidle whitelist +{TAILSCALE_PKG} >/dev/null 2>&1 || true', f'cmd appops set {TAILSCALE_PKG} RUN_IN_BACKGROUND allow >/dev/null 2>&1 || true', f'cmd appops set {TAILSCALE_PKG} RUN_ANY_IN_BACKGROUND allow >/dev/null 2>&1 || true'])
-    if len(was) > known:
-        write_private(BEFORE_PATH, json.dumps(was, indent=2) + '\n')
-    res = root('; '.join(cmds))
-    return {'ok': res.returncode == 0, 'installed': True, 'changed': changed}
+def _tailscale_in_background(sign: str, may: str) -> list[str]:
+    return [f'dumpsys deviceidle whitelist {sign}{TAILSCALE_PKG} >/dev/null 2>&1 || true', *(f'cmd appops set {TAILSCALE_PKG} {op} {may} >/dev/null 2>&1 || true' for op in ('RUN_IN_BACKGROUND', 'RUN_ANY_IN_BACKGROUND'))]
 
 def restore(only: tuple | None=None) -> dict:
     was = _before()
     names = [f'{t}/{n}' for t, n, _v in only] if only else list(was)
     cmds = []
+    if any((n.startswith('secure/always_on_vpn') for n in names)):
+        if 'secure/always_on_vpn_app' in names:
+            cmds += _tailscale_in_background('-', 'default')
+        if (run_root('settings get secure always_on_vpn_app').stdout or '').strip() != TAILSCALE_PKG:
+            was = {n: v for n, v in was.items() if not n.startswith('secure/always_on_vpn')}
     for name in names:
         table, _, n = name.partition('/')
         old = was.pop(name, None)

@@ -17,7 +17,7 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 from bss_android import __version__, common
 from bss_android.common import PUBLIC_BUILD
-from pc_helper import bluestacks, key_page, logfile, setup, start
+from pc_helper import bluestacks, key_page, logfile, priority, setup, start
 from pc_helper.connection import Connection
 from pc_helper.get_key import GetKey
 from pc_helper.browsers import choices as browser_choices, default_browser, open_page, pick_browser as resolve_browser, signin_browser
@@ -749,15 +749,10 @@ def main():
     if start.needed():
         sys.exit(start.begin(args.port, sys.argv[1:], page=not args.no_browser))
     alone = start.hidden()
-    if os.name == 'nt':
-        try:
-            import ctypes
-            k32 = ctypes.windll.kernel32
-            k32.SetPriorityClass(k32.GetCurrentProcess(), 16384)
-        except Exception:
-            pass
     if alone:
         logfile.begin(args.port)
+    if not priority.lower():
+        print("[bss-android helper] windows didn't let the helper run below the games. it goes on as any program")
     phone = Phone(Settings(), args.phone, args.adb)
     srv = make_server(args.port, phone)
     icon = None

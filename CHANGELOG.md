@@ -2,6 +2,11 @@
 
 what changed for people who use bss android and its helper, the newest first. the script has a list of its own.
 
+## 0.3.4 - 2026-12-25
+- ugphone: your vpn is left alone. 0.3.3 made tailscale the always-on vpn when it was installed: "put it back as it was" in the settings undoes that
+- the helper runs below your games now. in 0.3.3 that didn't work, and nothing said so. bluestacks and your browser start as usual
+- the readme says what the log holds, and how to close the helper for good
+
 ## 0.3.3 - 2026-12-25
 - the helper runs without a black window now: an icon near the clock, a switch to start with windows, and a message when you are needed
 - ugphone: tailscale is set to start on boot automatically when installed, and ugphone is no longer asked to restart for windows

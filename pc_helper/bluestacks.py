@@ -5,6 +5,7 @@ import re
 import socket
 import subprocess
 import time
+from pc_helper import priority
 from pc_helper.browsers import reg
 ADB_SWITCH = 'in bluestacks open the settings (the gear), then advanced, and switch on android debug bridge'
 KEY = re.compile('bst\\.(?:instance\\.(\\w+)\\.(display_name|adb_port|status\\.adb_port)|(enable_adb_access))="([^"]*)"')
@@ -86,7 +87,7 @@ def open_one(who: str) -> str | None:
     if not path:
         return "the helper doesn't find the program of bluestacks on this pc. start it yourself"
     try:
-        subprocess.Popen([path, '--instance', who], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True)
+        subprocess.Popen([path, '--instance', who], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True, creationflags=priority.AS_USUAL)
     except OSError:
         return "windows didn't start bluestacks. start it yourself"
     return None

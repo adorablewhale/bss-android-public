@@ -9,6 +9,7 @@ import subprocess
 import time
 import urllib.request
 from bss_android.cookie_login import validate_cookie
+from pc_helper import priority
 LOGIN_PAGE = 'https://www.roblox.com/login'
 _direct = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
@@ -135,7 +136,7 @@ def sign_in(profile_dir: str, browser: dict, timeout: float=280, fresh: bool=Fal
     os.makedirs(profile_dir, exist_ok=True)
     port, ws_url = (free_port(), None)
     try:
-        proc = subprocess.Popen([browser['exe'], f'--user-data-dir={profile_dir}', f'--remote-debugging-port={port}', '--no-first-run', '--no-default-browser-check', '--disable-features=Translate,MediaRouter', *extra, page], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        proc = subprocess.Popen([browser['exe'], f'--user-data-dir={profile_dir}', f'--remote-debugging-port={port}', '--no-first-run', '--no-default-browser-check', '--disable-features=Translate,MediaRouter', *extra, page], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=priority.AS_USUAL)
     except OSError:
         return {'ok': False, 'error': f"windows couldn't start {name}. paste the cookie instead"}
     try:
