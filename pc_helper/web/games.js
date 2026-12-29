@@ -9,6 +9,7 @@
     const o = now.look || {}, signing = o.signing || {}, opening = (o.opening || {})[a.slot];
     if (opening) return ['starting', 'busy', opening];
     if (signing.busy && signing.slot === a.slot) return ['signing in', 'busy', `sign in to roblox in the ${signing.browser || 'browser'} window that opened`];
+    if (a.logged_out && !(open && fresh)) return ['logged out', 'warn', 'roblox ended this login. sign in once more, then the game opens'];
     if (where === 'new') return ['not set up', 'warn', 'delta and bss are missing in this window'];
     if (where === 'closed') return ['closed', '', 'this bluestacks window is closed'];
     if (where === 'starting') return ['starting', 'busy', 'the helper gets ready for this window'];
@@ -24,7 +25,7 @@
 
   // the big sentence, and the one below it
   bss.statement = o => {
-    const mine = o.accounts.filter(a => inUse(a) && (a.enabled || a.process || shut(a))), n = mine.length;
+    const mine = o.accounts.filter(a => inUse(a) && (a.enabled || a.process || a.logged_out || shut(a))), n = mine.length;
     const kinds = mine.map(a => [a, state(a)]), good = kinds.filter(k => k[1][1] === 'good'), busy = kinds.filter(k => k[1][1] === 'busy'), warn = kinds.filter(k => k[1][1] === 'warn');
     const pace = good.reduce((sum, [a]) => sum + (a.honeyPerHour || 0), 0);
     const say = !n ? 'nobody plays yet.' : good.length === n ? n === 1 ? `${called(mine[0])} plays.` : n === 2 ? 'both play.' : `all ${n} play.` : good.length ? `${good.length} of ${n} play.`
@@ -88,17 +89,32 @@
     text(q('.serverend'), a.stack && a.stack.state === 'closed' ? '–' : a.has_vip ? a.vip_end ? '…' + a.vip_end : 'saved' : 'public');
     text(q('.mb'), a.process ? Math.round(a.process.rss_mb) + ' mb' : '–');
 
-    const signing = ((now.look || {}).signing || {}).busy, starts = !!((now.look || {}).opening || {})[a.slot], play = q('[data-act=launch]'), stop = q('[data-act=stop]'), outside = there && !byHand() && !a.has_cookie;
+    const signing = ((now.look || {}).signing || {}).busy, starts = !!((now.look || {}).opening || {})[a.slot], play = q('[data-act=launch]'), stop = q('[data-act=stop]'), outside = there && !byHand() && (!a.has_cookie || !!a.logged_out);
     text(play, open ? 'join the server again' : byHand() && free ? 'open it to sign in' : 'open the game');
     play.className = open ? 'act' : 'button';
-    show(play, (there || where === 'closed') && (!free || byHand()) && !starts);
+    show(play, (there || where === 'closed') && (!free || byHand()) && !starts && !a.logged_out);
     if (!stop.dataset.sure) show(stop, open);
     show(q('[data-setup]'), where === 'new');
     show(q('[data-signin]'), outside); show(q('[data-paste]'), outside); show(q('[data-more]'), !free);
     if (q('[data-signin]').__busy !== !!signing) { q('[data-signin]').__busy = !!signing; q('[data-signin]').disabled = !!signing; }
   }
 
+  function drawOut(list) {
+    const out = list.filter(a => a.logged_out), s = (now.look || {}).signing || {}, at = s.busy && list.find(a => a.slot === s.slot);
+    show($('#outNeed'), out.length > 0);
+    if (!out.length) return;
+    text($('#outTitle'), out.length > 1 ? `roblox logged ${out.length} accounts out` : `roblox logged ${called(out[0])} out`);
+    text($('#outWho'), at ? `sign in as ${called(at)} in the window that opened` : out.length > 1 ? `${out.map(called).join(', ')}. one window opens after the other, and this page says whose turn it is` : 'sign in once more, then its game opens by itself');
+    text($('#outGo'), out.length > 1 ? 'sign them all in' : 'sign in to roblox');
+    $('#outGo').disabled = !!s.busy;
+  }
+  $('#outGo').onclick = async e => {
+    const d = await post('/api/signin', { all: true }, e.currentTarget, 'a window opens, sign in to roblox there');
+    if (!d.ok && now.browser.ready === false) bss.openSettings('accounts', '#cookieVal');
+  };
+
   bss.drawAccounts = list => {
+    drawOut(list);
     const used = list.filter(inUse);
     // on a phone the next free slot stands behind the others. a bluestacks window always stands there, whoever plays in it. without its copy nobody can sign in
     const shown = stacks() ? list : [...used, ...list.filter(a => !inUse(a) && a.installed !== false).slice(0, 1)];
@@ -106,7 +122,7 @@
     shown.forEach(drawAccount);
     shown.forEach((a, i) => { const n = cards.get(a.slot); if ($('#accounts').children[i] !== n) $('#accounts').insertBefore(n, $('#accounts').children[i] || null); });
 
-    const open = used.filter(a => a.process).length, closed = used.filter(a => (a.enabled || shut(a)) && !a.process).length;
+    const open = used.filter(a => a.process).length, closed = used.filter(a => (a.enabled || shut(a)) && !a.process && !a.logged_out).length;
     show($('#startAll'), closed > 0); $('#startAll').className = open ? 'act' : 'button big';
     if (!$('#stopAll').dataset.sure) show($('#stopAll'), open > 0);
     text($('#startAll'), used.length > 1 ? open ? 'open the closed ones' : 'open all games' : 'open the game');
@@ -133,7 +149,7 @@
       const st = await ask('/api/look');
       if (!st.accounts) { toast(st.error, true); return; }
       // the open ones stay as they are: joining again throws them out of the game for a moment
-      const closed = st.accounts.filter(a => (a.enabled || shut(a)) && !a.process && inUse(a)), some = st.accounts.some(a => a.process);
+      const closed = st.accounts.filter(a => (a.enabled || shut(a)) && !a.process && !a.logged_out && inUse(a)), some = st.accounts.some(a => a.process);
       if (!closed.length) toast(some ? 'they are all open' : 'nobody is signed in yet', !some);
       for (const a of closed) if (!(await post('/api/control', { action: 'launch', account: a.slot }, null, `${called(a)} is starting`)).ok) break;
       bss.guide();

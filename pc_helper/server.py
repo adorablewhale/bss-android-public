@@ -4,6 +4,7 @@ import json
 import os
 import re
 import secrets
+import shutil
 import socketserver
 import subprocess
 import sys
@@ -357,7 +358,10 @@ class Helper:
         return n if 1 <= n <= 99 else None
 
     def sign(self, data) -> dict:
-        slot = self.slot(data)
+        out = [int(a['slot']) for a in self.phone.last.get('accounts') or [] if a.get('logged_out')]
+        if data.get('all') is True and (not out):
+            return {'ok': False, 'error': 'nobody is logged out'}
+        slot = out[0] if data.get('all') is True else self.slot(data)
         if not slot:
             return {'ok': False, 'error': 'pick an account slot first'}
         if self.phone.on_stacks:
@@ -373,20 +377,36 @@ class Helper:
             if self.signing['busy']:
                 return {'ok': False, 'error': f"a sign-in window is already open, for slot {self.signing['slot']}"}
             self.signing.update(busy=True, slot=slot, browser=browser['name'], ok=None, error=None, name=None)
-        threading.Thread(target=self._sign, args=(slot, browser, data.get('fresh') is True), daemon=True).start()
+        threading.Thread(target=self._sign_in_turn, args=(out if data.get('all') is True else [slot], browser, data.get('fresh') is True), daemon=True).start()
         return {'ok': True, 'browser': browser['name'], 'why': browser['why']}
 
-    def _sign(self, slot: int, browser: dict, fresh: bool):
+    def _sign_in_turn(self, slots: list[int], browser: dict, fresh: bool):
+        for i, slot in enumerate(slots):
+            with self.lock:
+                self.signing.update(slot=slot)
+            if not self._sign(slot, browser, fresh, more=i + 1 < len(slots)):
+                break
+
+    def _sign(self, slot: int, browser: dict, fresh: bool, more: bool=False) -> bool:
+        row = next((a for a in self.phone.last.get('accounts') or [] if a.get('slot') == slot), {})
+        back = bool(row.get('logged_out')) and (not fresh)
+        profile = os.path.join(self.profiles, f'slot_{slot}')
         try:
-            res = self.signin(os.path.join(self.profiles, f'slot_{slot}'), browser, fresh=fresh)
+            res = self.signin(profile, browser, fresh=fresh)
+            if res.get('ok') and back and row.get('userId') and (res.get('userId') != row['userId']):
+                shutil.rmtree(profile, ignore_errors=True)
+                res = {'ok': False, 'error': f"that was {res.get('name')}, but slot {slot} belongs to {row.get('name')}. nothing was changed, press sign in again"}
             if res.get('ok'):
                 put = self.phone.ask('/login', {'account': slot, 'cookie': res['cookie']}, timeout=60)
                 res = {'ok': bool(put.get('ok')), 'name': res.get('name'), 'error': None if put.get('ok') else f"signed in as {res.get('name')}, but the phone didn't take it: {put.get('error') or 'it gave no reason'}. press sign in again, it needs no password now"}
         except Exception as e:
             res = {'ok': False, 'error': f'the sign-in broke off ({type(e).__name__})'}
         self.log(f'slot {slot}', f"signed in as {res.get('name')}" if res['ok'] else f"sign-in failed: {res['error']}")
+        if res['ok'] and back:
+            self.phone.ask('/control', {'action': 'launch', 'account': slot, 'force': False}, timeout=30)
         with self.lock:
-            self.signing.update(busy=False, ok=res['ok'], error=hide(res['error']) if res.get('error') else None, name=res.get('name'), n=self.signing['n'] + 1)
+            self.signing.update(busy=more and res['ok'], ok=res['ok'], error=hide(res['error']) if res.get('error') else None, name=res.get('name'), n=self.signing['n'] + 1)
+        return res['ok']
 
     def paste(self, data) -> dict:
         if self.phone.on_stacks:

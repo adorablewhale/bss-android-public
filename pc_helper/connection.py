@@ -204,10 +204,10 @@ class Connection:
             back = a.get('back')
             if isinstance(back, dict) and (not a.get('needs_key')):
                 out.append([f"opening {called(a['slot'])} again: {back.get('why') or 'it was gone'} ", {'ago': back.get('ago', 0) + (p.heard.ago or 0)}, f", try {back['try']}" if back.get('try', 1) > 1 else ''])
-        asks = {'wants a delta key': [a for a in rows if a.get('needs_key') and (not key['busy'])], 'wants to be logged in with discord': [a for a in rows if (a.get('login') or {}).get('state') == 'waits' or (a.get('login') or {}).get('window')], 'asks you something': [a for a in rows if a.get('consent')]}
+        asks = {'wants a delta key': [a for a in rows if a.get('needs_key') and (not key['busy'])], 'has to sign in to roblox again': [] if h.signing['busy'] else [a for a in rows if a.get('logged_out')], 'wants to be logged in with discord': [a for a in rows if (a.get('login') or {}).get('state') == 'waits' or (a.get('login') or {}).get('window')], 'asks you something': [a for a in rows if a.get('consent')]}
         for what, some in asks.items():
             if some:
-                out.append([f"waiting for you: {names([called(a['slot']) for a in some])} {(what if len(some) == 1 else what.replace('wants', 'want').replace('asks', 'ask'))}"])
+                out.append([f"waiting for you: {names([called(a['slot']) for a in some])} {(what if len(some) == 1 else what.replace('wants', 'want').replace('asks', 'ask').replace('has', 'have'))}"])
         watch = p.last.get('watch') if isinstance(p.last.get('watch'), dict) else {}
         if not on:
             why = 'every window is closed' if p.on_stacks and (not p.stacks.on) else 'no game is switched on' if any((a.get('userId') or a.get('has_cookie') for a in rows)) else 'nobody plays here yet'

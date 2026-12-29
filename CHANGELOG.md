@@ -2,6 +2,11 @@
 
 what changed for people who use bss android and its helper, the newest first. the script has a list of its own.
 
+## 0.3.6 - 2026-12-28
+- ugphone: when roblox ends the login of an account, the helper says so and stops opening its game again and again
+- ugphone: "sign them all in" opens one window after the other, and each game starts by itself afterwards
+- signing in as somebody else than the account of that place is refused, so nobody gets mixed up
+
 ## 0.3.5 - 2026-12-25
 - hive hub: from the next version of the script on it goes there by itself for its quests and the free sticker. this version starts the script there too and brings the account back when it is done
 

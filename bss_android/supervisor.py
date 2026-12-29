@@ -9,7 +9,7 @@ import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from . import __version__, far, load, procs, upkeep
+from . import __version__, far, load, logins, procs, upkeep
 from .common import DELTA_AUTOEXEC, DELTA_WORKSPACE, FAR, MAIN_PLACE_ID, MAX_CLONES, PUBLIC_BUILD, REPO_DIR, account_root_name, account_workspace_dir, edit_config, find_account, is_android, load_config, rights, root_env, run_root
 from .cookie_login import clean_cookie, inject_cookie_to_clone, validate_cookie
 from .alerts import Alerts
@@ -365,7 +365,7 @@ def collect_status(cfg: dict, slot: int | None=None) -> dict:
         goal = sub(story, 'goal')
         eta, plan = (sub(goal, 'eta'), sub(goal, 'economyPlan'))
         missing = [{'item': m.get('item'), 'name': m.get('name'), 'have': m.get('have', 0), 'need': m.get('need', 0)} for m in (goal['missing'] if isinstance(goal.get('missing'), list) else []) if isinstance(m, dict) and number(m.get('need')) > 0][:6]
-        accounts_out.append({'slot': acc.get('slot'), 'name': acc.get('name'), 'role': acc.get('role', 'alt'), 'userId': acc.get('userId'), 'pkg': acc.get('pkg'), 'enabled': acc.get('enabled', False), 'installed': installed(acc.get('pkg')), 'has_cookie': has_login(acc), 'found': bool(acc.get('found')), 'has_vip': bool(normalize_vip_uri(acc.get('vipLink'))), 'vip_end': link_end(acc.get('vipLink')), 'vip_own': bool(acc.get('vipOwn')), 'login': login, 'consent': consent, 'process': proc_map.get(acc.get('pkg')), 'needs_key': bool(proc_map.get(acc.get('pkg')) and NEEDS_KEY.get(acc.get('pkg'))), 'closes': bool(CLOSES.get(acc.get('pkg'))), 'asked': bool(proc_map.get(acc.get('pkg')) and ASKED.get(acc.get('pkg'))), 'presence_age_s': p_age, 'placeId': pres.get('placeId'), 'disconnected': pres.get('disconnected'), 'wrongPlace': pres.get('wrongPlace'), 'visiting': pres.get('visiting'), 'memoryMb': pres.get('memoryMb'), 'safe': pres.get('safe'), 'running': pres.get('running'), 'phase': pres.get('phase'), 'job': pres.get('job'), 'field': pres.get('field') or agent.get('field'), 'doing': agent.get('doing') or story.get('doing') or pres.get('doing'), 'why': agent.get('why') or story.get('why'), 'honey': agent.get('honey') or pres.get('honey'), 'honeyPerHour': econ.get('inflowPerHour') if number(econ.get('seconds')) >= 60 else None, 'goal': {'name': goal.get('name') or plan.get('goal'), 'line': goal.get('line'), 'nextLine': goal.get('nextLine'), 'hours': eta.get('hours'), 'have': goal.get('honeyHave', 0), 'need': goal.get('honeyNeed', 0), 'items': missing}, 'control_online': bool(ctrl)})
+        accounts_out.append({'slot': acc.get('slot'), 'name': acc.get('name'), 'role': acc.get('role', 'alt'), 'userId': acc.get('userId'), 'pkg': acc.get('pkg'), 'enabled': acc.get('enabled', False), 'installed': installed(acc.get('pkg')), 'has_cookie': has_login(acc), 'logged_out': bool(logins.OUT.get(acc.get('pkg'))), 'found': bool(acc.get('found')), 'has_vip': bool(normalize_vip_uri(acc.get('vipLink'))), 'vip_end': link_end(acc.get('vipLink')), 'vip_own': bool(acc.get('vipOwn')), 'login': login, 'consent': consent, 'process': proc_map.get(acc.get('pkg')), 'needs_key': bool(proc_map.get(acc.get('pkg')) and NEEDS_KEY.get(acc.get('pkg'))), 'closes': bool(CLOSES.get(acc.get('pkg'))), 'asked': bool(proc_map.get(acc.get('pkg')) and ASKED.get(acc.get('pkg'))), 'presence_age_s': p_age, 'placeId': pres.get('placeId'), 'disconnected': pres.get('disconnected'), 'wrongPlace': pres.get('wrongPlace'), 'visiting': pres.get('visiting'), 'memoryMb': pres.get('memoryMb'), 'safe': pres.get('safe'), 'running': pres.get('running'), 'phase': pres.get('phase'), 'job': pres.get('job'), 'field': pres.get('field') or agent.get('field'), 'doing': agent.get('doing') or story.get('doing') or pres.get('doing'), 'why': agent.get('why') or story.get('why'), 'honey': agent.get('honey') or pres.get('honey'), 'honeyPerHour': econ.get('inflowPerHour') if number(econ.get('seconds')) >= 60 else None, 'goal': {'name': goal.get('name') or plan.get('goal'), 'line': goal.get('line'), 'nextLine': goal.get('nextLine'), 'hours': eta.get('hours'), 'have': goal.get('honeyHave', 0), 'need': goal.get('honeyNeed', 0), 'items': missing}, 'control_online': bool(ctrl)})
     return {'utc': int(now), 'version': __version__, 'public': True, 'vip_end': link_end(shared_link(cfg)), 'ram': ram, 'ram_summary': [f"ram {ram['total_mb'] - ram['free_mb']:,} of {ram['total_mb']:,} mb used, {ram['free_mb']:,} mb free"], 'accounts': accounts_out}
 MEMORY_REJOIN_EVERY = 3600
 SETTLE = 10
@@ -714,6 +714,11 @@ class WatchdogState:
         if CLOSES.get(pkg):
             self.note(acc, 'closes', ': the game closed right after its start, twice. it stays closed until bluestacks was closed and opened again')
             return 'the game closes right after its start'
+        if reason and logins.OUT.get(pkg):
+            self.backoff_idx[pkg] = 0
+            self.waiting.pop(pkg, None)
+            self.note(acc, 'logged out', ": roblox ended its login, so it isn't opened again until somebody signs in")
+            return "logged out of roblox, sign in again on the helper's page"
         if reason and now - (last or 0) >= self.delays[min(tries, len(self.delays) - 1)] and HANDS.acquire(blocking=False):
             try:
                 if not self.still_wanted(acc) or self.busy_slot() == int(acc['slot']):
@@ -723,6 +728,8 @@ class WatchdogState:
                 self.backoff_idx[pkg] = tries + 1
                 self.waiting.setdefault(pkg, now)
                 self.told.pop(pkg, None)
+                if reason != 'trip_over' and (not reason.startswith('memory_')):
+                    logins.suspect(pkg)
                 log(f"[watchdog] {name}: {in_words(reason, pres, gone, now)}, {('closing the app and starting it' if close else 'joining again' if pid else 'starting it')}" + (f' (try {tries + 1})' if tries else ''))
                 self.why[pkg] = hide(why_again(reason, pres, gone, now))[:160]
                 self.did(acc['slot'], f"{('closed and opened' if close else 'opened')} again, {self.why[pkg]}" + (f', try {tries + 1}' if tries else ''))
@@ -849,9 +856,15 @@ def sign_in(acc: dict, cookie: str, keep_name: bool=False) -> dict:
     with HANDS:
         JOINED[acc['pkg']] = time.time()
         res = inject_cookie_to_clone(acc['pkg'], cookie, verify=False)
+        if res.get('ok'):
+            logins.signed(acc['pkg'])
     if res.get('ok'):
         edit_config(lambda c: find_account(c, acc['pkg']).update(change))
     return {'ok': res.get('ok', False), 'pkg': acc['pkg'], 'userId': meta.get('userId'), 'name': meta.get('name')}
+
+def script_talks(acc: dict) -> bool:
+    pres = read_dict(os.path.join(account_workspace_dir(acc.get('userId')), 'presence.json'))
+    return number(pres.get('utc')) > time.time() - 60 and (not pres.get('disconnected'))
 
 def run_server_and_watchdog(port: int=8775):
 
@@ -1043,6 +1056,7 @@ def run_server_and_watchdog(port: int=8775):
             run_root(f'pm enable {CHROME_LINKS}')
     except OSError as e:
         log(f'[bss-android] {e}')
+    threading.Thread(target=logins.watch, args=(has_login, script_talks, lambda pkg: JOINED.update({pkg: time.time()})), daemon=True).start()
     beat = [time.monotonic()]
     threading.Thread(target=dead_man, args=(beat,), daemon=True).start()
     cfg, tidy_at, warned = ({}, time.monotonic() + 300, -1000000000.0)

@@ -265,7 +265,7 @@ def status(helper) -> str:
     if not p.last:
         return 'looking for bluestacks' if p.on_stacks else 'looking for the phone'
     there = [a for a in rows(helper) if taken(a)]
-    for words, some in (('delta wants its key', [a for a in there if a.get('process') and a.get('needs_key')]), ('logged out', [a for a in there if logged_out(a)])):
+    for words, some in (('delta wants its key', [a for a in there if a.get('process') and a.get('needs_key')]), ('logged out', [a for a in there if logged_out(a)]), ('logged out of roblox', [a for a in rows(helper) if a.get('logged_out')])):
         if some:
             return f'{words}: {names(helper, some)}'
     good = [a for a in there if plays(a)]
@@ -391,6 +391,8 @@ class Tray:
             slot = a.get('slot')
             if a.get('process') and a.get('needs_key'):
                 out[f'key {slot}'] = (self.KEY, 'delta wants its key', '{} waits for it. press here to see what to do')
+            elif a.get('logged_out'):
+                out[f'ended {slot}'] = (self.LOGIN, 'roblox logged an account out', "{} can't play until you sign in again. press here")
             elif logged_out(a):
                 out[f'login {slot}'] = (self.LOGIN, 'an account is logged out', '{} waits for your login with discord. press here')
             elif signs_in(a):
