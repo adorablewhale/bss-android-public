@@ -1,14 +1,14 @@
 {
- "version": "0.3.7",
- "sha256": "ab0dbc281bc5f5c4bcceee7b442be52c4c43bca8c4f92e5d43fea5118e2dc7e8",
- "size": 369563,
- "url": "https://github.com/adorablewhale/bss-android-public/releases/download/v0.3.7/bss-helper.zip",
+ "version": "0.3.8",
+ "sha256": "799c66d5c6c699c2eb10c1beaece802f08e47a94f6b5aa9cdaa446e3c871ad25",
+ "size": 371034,
+ "url": "https://github.com/adorablewhale/bss-android-public/releases/download/v0.3.8/bss-helper.zip",
  "notes": [
-  "live view: press watch live on an account's page on beeswarm67.sbs to see its game move. only you can see it and nothing is kept. it is off until you switch it on in the helper's settings",
-  "when roblox says it is out of date, the helper presses not now, never upgrade, and looks for the new delta. it asks you once before it installs one, and does one clone after the other",
-  "a clone that doesn't come back with the new delta gets the old one again, and the others keep theirs",
-  "delta's key goes in more reliably: the helper finds the key box on more screens, and tries once more when a tap or a letter got lost",
-  "a game whose window was hidden, or that android calls not responding, is brought back sooner"
+  "bluestacks: when a game loses its connection or comes back from the hive hub and stays in roblox's own menu, its link goes out again after 45 s. before, that took more than four minutes",
+  "bluestacks: the helper waits until a window has really started, so it no longer opens a game too early, says \"android refused it\", or sends the link twice",
+  "bluestacks: roblox may crash twice right after a window has started. the helper tries four times now before it leaves the game closed",
+  "bluestacks: your private server link can be saved while all windows are closed, and a game that never answers says that roblox may want you to sign in there",
+  "two bluestacks windows are no longer mixed up in the first seconds after they open"
  ],
- "phone": "0.3.7"
+ "phone": "0.3.8"
 }
