@@ -31,6 +31,26 @@ def display(cfg: dict, fresh: bool=False) -> tuple[int, int, int]:
         _display[:] = (time.monotonic(), parse_display(run_root('wm size; wm density').stdout) or _display[1])
     return _display[1] or (720, 1280, 200)
 
+def wanted_display(cfg: dict) -> tuple[int, int, int] | None:
+    disp = cfg.get('display') or {}
+    if disp.get('width') and disp.get('height'):
+        return (int(disp['width']), int(disp['height']), int(disp.get('density') or 200))
+    return None
+
+def ensure_display(cfg: dict) -> bool:
+    if FAR:
+        return False
+    want = wanted_display(cfg)
+    if not want:
+        return False
+    actual = parse_display(run_root('wm size; wm density').stdout)
+    if not actual or actual == want:
+        if actual:
+            _display[:] = (time.monotonic(), actual)
+        return False
+    apply_optimizations(cfg)
+    return True
+
 def room_for(ram_mb: int | None) -> int | None:
     return max(1, min(MAX_CLONES, (ram_mb - 1500) // 1600)) if ram_mb else None
 

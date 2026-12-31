@@ -77,6 +77,11 @@
     </section>
 
     <section id="behind" class="need quiet" aria-label="the part of bss on the phone" hidden><p id="behindWords" class="soft"></p><button id="behindGo" class="press" type="button">update the phone's part</button></section>
+    <section id="renew" class="need" aria-label="a new version of roblox" hidden>
+      <p id="renewWords" class="soft exact" role="status"></p>
+      <p id="renewAsk" class="soft">install new versions of delta by itself? one game after the other, and only while it isn't busy. your logins stay, and the old one comes back when the new one doesn't run.</p>
+      <div class="row"><button id="renewYes" class="button" type="button">yes, by itself</button><button id="renewNo" class="press" type="button">no, i press it myself</button><button id="renewGo" class="button" type="button">install it</button><button id="renewLook" class="press" type="button">look now</button><a id="renewPage" class="press" target="_blank" rel="noopener noreferrer">delta's page</a></div>
+    </section>
     <section id="older" class="need quiet" aria-label="a newer delta" data-only="stacks" hidden><p id="olderWords" class="soft exact"></p><button id="olderGo" class="press" type="button">put the new one in</button></section>
     <section id="news" class="need quiet" aria-label="a new version" hidden><p id="newsWords" class="soft" role="status"></p><button id="newsGo" class="press" type="button">install it</button></section>
   </div>
@@ -193,12 +198,22 @@
     <ul id="updateNotes" class="facts"></ul>
     <p id="updateWhy" class="dim"></p>
     <div id="updateLine" class="line"><div><h3 id="updateItselfName">install updates by itself</h3><p class="dim">at a quiet moment. the page is gone for a few seconds then, the games go on</p></div><button id="updateItself" class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="updateItselfName"></button></div>
+    <div id="renewLine" class="line" hidden><div><h3 id="renewName">install new versions of delta by itself</h3><p class="dim">when roblox asks for a new version. one game after the other, the old one comes back when the new one doesn't run</p></div><button id="renewItself" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="renewName"></button></div>
     <div class="row"><button id="updateGo" class="button" type="button" hidden>install it</button><button id="updateLook" class="act" type="button" hidden>look for a new one</button><button id="updateBack" class="press" type="button" hidden>go back to the one before</button></div>
   </div></details>
 
   <details id="set-login" name="settings"><summary><span>your login</span><small class="value"></small></summary><div>
     <p id="loginWords" class="soft"></p>
     <button id="logout" class="act" type="button">log out</button>
+  </div></details>
+
+  <details id="set-live" name="settings" hidden><summary><span>live on the website</span><small class="value"></small></summary><div>
+    <div class="line"><div><h3 id="liveName">show my games live on the website</h3><p class="dim">you then see on beeswarm67.sbs what your games show right now</p><p id="liveWords" class="soft" role="status" hidden></p></div><button id="liveOn" class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="liveName"></button></div>
+    <dl class="known">
+      <div><dt>what is sent</dt><dd data-in-phone="the picture of the whole screen of your phone, also of what isn't a game. no sound." data-in-stacks="the picture of the whole window of each bluestacks you look at, also of what isn't a game. no sound."></dd></div>
+      <div><dt>when</dt><dd>only while you look at it there. it goes through beeswarm67.sbs, and nothing of it is kept.</dd></div>
+      <div><dt>who sees it</dt><dd>only you, logged in there with your discord.</dd></div>
+    </dl>
   </div></details>
 
   <details id="set-report" name="settings" hidden><summary><span>sending the log</span><small class="value"></small></summary><div>
@@ -288,6 +303,8 @@
 <script src="/connection.js"></script>
 <script src="/settings.js"></script>
 <script src="/reports.js"></script>
+<script src="/live.js"></script>
+<script src="/renew.js"></script>
 <script src="/tray.js"></script>
 <script src="/app.js"></script>
 </body>

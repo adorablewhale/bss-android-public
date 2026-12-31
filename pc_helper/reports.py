@@ -73,6 +73,11 @@ def panel(account: dict) -> str:
     said = account.get('key_panel', bool(account.get('needs_key')))
     return said if said in PANELS else 'hidden' if said is None else 'seen' if said else 'not seen'
 
+def person(helper) -> str | None:
+    site = helper.site
+    st = site.state() if site and helper.allowed() else {}
+    return hashlib.sha256(str(st.get('person') or '').encode('utf-8', 'replace')).hexdigest()[:16] if st.get('state') in ('in', 'resting') else None
+
 class Reports:
     MOST, LESS = (2000, 1800)
     PART, BYTES = (300, 60000)
@@ -103,9 +108,7 @@ class Reports:
         self.hear('helper', f'version {VERSION} was started')
 
     def _person(self) -> str | None:
-        site = self.helper.site
-        st = site.state() if site and self.helper.allowed() else {}
-        return hashlib.sha256(str(st.get('person') or '').encode('utf-8', 'replace')).hexdigest()[:16] if st.get('state') in ('in', 'resting') else None
+        return person(self.helper)
 
     def _kept(self) -> dict:
         path = os.path.join(self.folder, 'answer.json')

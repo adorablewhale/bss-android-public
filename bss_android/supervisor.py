@@ -17,7 +17,8 @@ from .delta_key import CHROME_LINKS, DeltaKeyJobs, find_panel
 from .door import is_own_device, refuse
 from .front import Front, nobody_there
 from .logbook import hide, log, log_seldom
-from .optimize import AWAKE, apply_optimizations, boost_oom_protection, boot_id, display, restart_first, restore
+from .renew import BEHIND, Renew, itself
+from .optimize import AWAKE, apply_optimizations, boost_oom_protection, boot_id, display, ensure_display, restart_first, restore
 from .windows import HANDS, WINDOW, clone_tasks, not_responding, raise_clones, screen, screen_png
 PORT_TAKEN = 4
 STARTED = time.monotonic()
@@ -117,19 +118,32 @@ def back_in_place(tries: int=6, wait: float=0.7) -> bool:
     cfg = load_config()
     place = places(cfg)
     w, h, _dpi = display(cfg)
+    repaired = False
+    raised_any = False
     for n in range(tries):
         if n:
             time.sleep(wait)
         tasks = clone_tasks()
         wrong = [p for p, at in place.items() if p in tasks and tuple(tasks[p]['bounds']) != at]
-        if not wrong:
+        hidden = [p for p in place if p in tasks and (not tasks[p]['visible'])]
+        if not wrong and (not hidden):
             return True
+        if wrong and n == 1 and (not repaired) and is_android():
+            repaired = True
+            if ensure_display(cfg):
+                place = places(cfg)
+                w, h, _dpi = display(cfg)
         full = [p for p in wrong if tuple(tasks[p]['bounds']) in ((0, 0, w, h), (0, 0, h, w)) and len(place) > 1]
         if full:
             raise_clones(*[p for p in tasks if p not in full], tasks=tasks)
             raise_clones(*full, tasks=tasks)
+            raised_any = True
         else:
-            run_root('; '.join(('am task resize {} {} {} {} {} >/dev/null 2>&1'.format(tasks[p]['task'], *place[p]) for p in wrong)))
+            if wrong:
+                run_root('; '.join(('am task resize {} {} {} {} {} >/dev/null 2>&1'.format(tasks[p]['task'], *place[p]) for p in wrong)))
+            if hidden or (wrong and (not raised_any)):
+                raise_clones(*[p for p in place if p in tasks], tasks=tasks)
+                raised_any = True
     return False
 
 def _write_text_file(path: str, text: str):
@@ -179,8 +193,14 @@ def _launch(acc: dict, cfg: dict, total_tiles: int, restart: bool) -> dict:
     on = [a for a in cfg.get('accounts', []) if a.get('enabled') and a['pkg'] != pkg] + [acc]
     bounds = places(cfg, on)[pkg] if len(on) >= total_tiles else tile_bounds(slot, total_tiles, *display(cfg))
     r = run_root(go)
-    if 'Error:' in (r.stdout or '') + (r.stderr or ''):
-        return {'ok': False, 'pkg': pkg, 'slot': slot, 'vip': bool(vip), 'bounds': bounds, 'resized': False, 'error': f"android can't open {pkg}. is that clone installed?"}
+    combined = (r.stdout or '') + '\n' + (r.stderr or '')
+    if r.returncode != 0 or 'Error:' in combined:
+        time.sleep(2.0)
+        r = run_root(go)
+        combined = (r.stdout or '') + '\n' + (r.stderr or '')
+    if r.returncode != 0 or 'Error:' in combined:
+        detail = hide(' '.join(combined.split()))[:140]
+        return {'ok': False, 'pkg': pkg, 'slot': slot, 'vip': bool(vip), 'bounds': bounds, 'resized': False, 'error': f"android can't open {pkg}: {detail}" if detail else f"android can't open {pkg}. is that clone installed?"}
     resized = False
     for delay in (2.0, 1.5, 1.5):
         time.sleep(delay)
@@ -365,7 +385,7 @@ def collect_status(cfg: dict, slot: int | None=None) -> dict:
         goal = sub(story, 'goal')
         eta, plan = (sub(goal, 'eta'), sub(goal, 'economyPlan'))
         missing = [{'item': m.get('item'), 'name': m.get('name'), 'have': m.get('have', 0), 'need': m.get('need', 0)} for m in (goal['missing'] if isinstance(goal.get('missing'), list) else []) if isinstance(m, dict) and number(m.get('need')) > 0][:6]
-        accounts_out.append({'slot': acc.get('slot'), 'name': acc.get('name'), 'role': acc.get('role', 'alt'), 'userId': acc.get('userId'), 'pkg': acc.get('pkg'), 'enabled': acc.get('enabled', False), 'installed': installed(acc.get('pkg')), 'has_cookie': has_login(acc), 'logged_out': bool(logins.OUT.get(acc.get('pkg'))), 'found': bool(acc.get('found')), 'has_vip': bool(normalize_vip_uri(acc.get('vipLink'))), 'vip_end': link_end(acc.get('vipLink')), 'vip_own': bool(acc.get('vipOwn')), 'login': login, 'consent': consent, 'process': proc_map.get(acc.get('pkg')), 'needs_key': bool(proc_map.get(acc.get('pkg')) and NEEDS_KEY.get(acc.get('pkg'))), 'closes': bool(CLOSES.get(acc.get('pkg'))), 'asked': bool(proc_map.get(acc.get('pkg')) and ASKED.get(acc.get('pkg'))), 'presence_age_s': p_age, 'placeId': pres.get('placeId'), 'disconnected': pres.get('disconnected'), 'wrongPlace': pres.get('wrongPlace'), 'visiting': pres.get('visiting'), 'memoryMb': pres.get('memoryMb'), 'safe': pres.get('safe'), 'running': pres.get('running'), 'phase': pres.get('phase'), 'job': pres.get('job'), 'field': pres.get('field') or agent.get('field'), 'doing': agent.get('doing') or story.get('doing') or pres.get('doing'), 'why': agent.get('why') or story.get('why'), 'honey': agent.get('honey') or pres.get('honey'), 'honeyPerHour': econ.get('inflowPerHour') if number(econ.get('seconds')) >= 60 else None, 'goal': {'name': goal.get('name') or plan.get('goal'), 'line': goal.get('line'), 'nextLine': goal.get('nextLine'), 'hours': eta.get('hours'), 'have': goal.get('honeyHave', 0), 'need': goal.get('honeyNeed', 0), 'items': missing}, 'control_online': bool(ctrl)})
+        accounts_out.append({'slot': acc.get('slot'), 'name': acc.get('name'), 'role': acc.get('role', 'alt'), 'userId': acc.get('userId'), 'pkg': acc.get('pkg'), 'enabled': acc.get('enabled', False), 'installed': installed(acc.get('pkg')), 'has_cookie': has_login(acc), 'logged_out': bool(logins.OUT.get(acc.get('pkg'))), 'found': bool(acc.get('found')), 'has_vip': bool(normalize_vip_uri(acc.get('vipLink'))), 'vip_end': link_end(acc.get('vipLink')), 'vip_own': bool(acc.get('vipOwn')), 'login': login, 'consent': consent, 'process': proc_map.get(acc.get('pkg')), 'needs_key': bool(proc_map.get(acc.get('pkg')) and NEEDS_KEY.get(acc.get('pkg'))), 'closes': bool(CLOSES.get(acc.get('pkg'))), 'asked': bool(proc_map.get(acc.get('pkg')) and ASKED.get(acc.get('pkg'))), 'covered': bool(proc_map.get(acc.get('pkg')) and acc.get('pkg') in BEHIND), 'presence_age_s': p_age, 'placeId': pres.get('placeId'), 'disconnected': pres.get('disconnected'), 'wrongPlace': pres.get('wrongPlace'), 'visiting': pres.get('visiting'), 'memoryMb': pres.get('memoryMb'), 'safe': pres.get('safe'), 'running': pres.get('running'), 'phase': pres.get('phase'), 'job': pres.get('job'), 'field': pres.get('field') or agent.get('field'), 'doing': agent.get('doing') or story.get('doing') or pres.get('doing'), 'why': agent.get('why') or story.get('why'), 'honey': agent.get('honey') or pres.get('honey'), 'honeyPerHour': econ.get('inflowPerHour') if number(econ.get('seconds')) >= 60 else None, 'goal': {'name': goal.get('name') or plan.get('goal'), 'line': goal.get('line'), 'nextLine': goal.get('nextLine'), 'hours': eta.get('hours'), 'have': goal.get('honeyHave', 0), 'need': goal.get('honeyNeed', 0), 'items': missing}, 'control_online': bool(ctrl)})
     return {'utc': int(now), 'version': __version__, 'public': True, 'vip_end': link_end(shared_link(cfg)), 'ram': ram, 'ram_summary': [f"ram {ram['total_mb'] - ram['free_mb']:,} of {ram['total_mb']:,} mb used, {ram['free_mb']:,} mb free"], 'accounts': accounts_out}
 MEMORY_REJOIN_EVERY = 3600
 SETTLE = 10
@@ -417,6 +437,8 @@ def in_words(reason: str, pres: dict, gone: dict, now: float) -> str:
         return 'its window was closed'
     if reason == 'left_while_hidden':
         return 'roblox left the game while its window was hidden'
+    if reason == 'not_responding':
+        return "android says the app isn't responding"
     if reason.startswith('memory_'):
         return f'the game uses {reason[7:-2]} mb'
     return 'neither the script nor the key panel showed up' if reason.startswith('no_script') else f"the script is {reason.replace('_', ' for ')}"
@@ -481,7 +503,9 @@ class WatchdogState:
         self.why: dict[str, str] = {}
         self.deeds: list[dict] = []
         self.rests: float | None = None
-        self.front = Front(busy_slot, back_in_place, self.at_front)
+        self.hidden_since: dict[str, float] = {}
+        self.display_checked = 0.0
+        self.front = Front(busy_slot, back_in_place, self.at_front, dedicated=False)
 
     def jumped(self) -> float:
         (at, ran), self.clocks = (self.clocks, (time.time(), self.stopwatch()))
@@ -643,6 +667,15 @@ class WatchdogState:
             for pkg, pid in {**{p: s[0] for p, s in seen.items()}, **{p: str((r or {}).get('pid', '')) for p, r in others.items()}}.items():
                 self.closes_at_once(pkg, pid, now)
         busy = self.busy_slot()
+        if not FAR and is_android() and (busy is None) and enabled and (time.monotonic() - self.display_checked >= 60.0):
+            self.display_checked = time.monotonic()
+            try:
+                if ensure_display(cfg):
+                    log('[phone] display settings drifted, restored and re-tiling games')
+                    self.did(None, 'restored display settings and tiled games')
+                    back_in_place()
+            except Exception as e:
+                log_seldom(f'[phone] display check failed: {type(e).__name__}: {e}')
         try:
             if busy is None:
                 self.look(quiet)
@@ -651,6 +684,24 @@ class WatchdogState:
         except Exception as e:
             self.key_panel.update(dict.fromkeys(quiet))
             log_seldom(f"[watchdog] can't look at the screen: {type(e).__name__}: {e}")
+        if not FAR and busy is None:
+            stuck_hidden = []
+            for p in quiet:
+                if self.key_panel.get(p) is None:
+                    first = self.hidden_since.setdefault(p, now)
+                    if now - first >= 30.0:
+                        stuck_hidden.append(p)
+                else:
+                    self.hidden_since.pop(p, None)
+            for p in list(self.hidden_since):
+                if p not in quiet:
+                    self.hidden_since.pop(p, None)
+            if stuck_hidden and HANDS.acquire(blocking=False):
+                try:
+                    back_in_place()
+                    raise_clones(*stuck_hidden)
+                finally:
+                    HANDS.release()
         down = {}
         for acc in enabled:
             try:
@@ -707,7 +758,8 @@ class WatchdogState:
                 self.waiting.pop(pkg, None)
                 self.note(acc, 'key', ' waits for a delta key')
         up = now - max(self.pids[pkg][1], self.may_be_silent.get(pkg, 0))
-        reason = rejoin_reason(bool(pid), pres, age, up, rss, key, silent_limit, mem_limit, since, loading, hold)
+        eff_key = False if key is None and pkg in self.hidden_since and (now - self.hidden_since[pkg] >= loading + 60) else key
+        reason = 'not_responding' if pid and self.hung == pkg else rejoin_reason(bool(pid), pres, age, up, rss, eff_key, silent_limit, mem_limit, since, loading, hold)
         if pid and (not reason) and (not key) and (not hold):
             mono = time.monotonic()
             reason = self.front.why(pkg, mono, None if age is None else mono - age, -1000000000.0 if since is None else mono - since)
@@ -733,9 +785,12 @@ class WatchdogState:
                 log(f"[watchdog] {name}: {in_words(reason, pres, gone, now)}, {('closing the app and starting it' if close else 'joining again' if pid else 'starting it')}" + (f' (try {tries + 1})' if tries else ''))
                 self.why[pkg] = hide(why_again(reason, pres, gone, now))[:160]
                 self.did(acc['slot'], f"{('closed and opened' if close else 'opened')} again, {self.why[pkg]}" + (f', try {tries + 1}' if tries else ''))
-                if not launch_account(acc, cfg, total_tiles=total_tiles, restart=close).get('ok'):
-                    log(f'[watchdog] {name}: android refused to start it')
-                    self.did(acc['slot'], 'android refused to start it')
+                launch_res = launch_account(acc, cfg, total_tiles=total_tiles, restart=close)
+                if not launch_res.get('ok'):
+                    err = launch_res.get('error') or 'android refused to start it'
+                    log(f'[watchdog] {name}: {err}')
+                    self.did(acc['slot'], err[:160])
+                    self.backoff_idx[pkg] = min(self.backoff_idx[pkg], 1)
             finally:
                 HANDS.release()
         return what
@@ -879,10 +934,20 @@ def run_server_and_watchdog(port: int=8775):
             acc = find_account(cfg, data.get('account', ''))
             if acc and keys.busy_slot() == int(acc['slot']):
                 return {'ok': False, 'error': 'a key is being entered there, give it a moment'}
+            if acc and delta.hold == int(acc['slot']):
+                return {'ok': False, 'error': 'the new delta is being installed there, give it a moment'}
         return control(data, cfg)
-    keys = DeltaKeyJobs(account_row, relaunch, log)
+
+    def prepare_for_key():
+        if not FAR:
+            ensure_display(load_config())
+            back_in_place()
+    keys = DeltaKeyJobs(account_row, relaunch, log, prepare=prepare_for_key)
     watchdog = WatchdogState(keys.busy_slot)
     alerts = Alerts()
+    delta = Renew(load_config, lambda acc: watchdog.said(acc, time.time()), lambda acc: launch_account(acc, load_config()), alerts.tell, watchdog.did, keys.busy_slot, NEEDS_KEY.get, log)
+    watchdog.busy_slot = lambda: delta.hold if keys.busy_slot() is None else keys.busy_slot()
+    watchdog.front.needed = lambda: bool(delta.kept.get('needs'))
 
     def pings(data: dict) -> dict:
         if data.get('test'):
@@ -942,7 +1007,7 @@ def run_server_and_watchdog(port: int=8775):
                 return
             cfg = load_config()
             if self.path.startswith('/status'):
-                st = {**collect_status(cfg), 'daemon': own_cost(), 'restart_phone': restart_first(), 'keep_awake': bool((cfg.get('supervisor') or {}).get('keep_awake', True)), 'rights': rights(), 'watch': watchdog.tells()}
+                st = {**collect_status(cfg), 'daemon': own_cost(), 'restart_phone': restart_first(), 'keep_awake': bool((cfg.get('supervisor') or {}).get('keep_awake', True)), 'rights': rights(), 'watch': watchdog.tells(), 'update': delta.info(), 'new_delta': itself(cfg)}
                 if FAR:
                     st['android'] = procs.heard()
                 for a in st['accounts']:
@@ -968,7 +1033,7 @@ def run_server_and_watchdog(port: int=8775):
                 rows = [{'slot': a.get('slot'), 'name': a.get('name'), 'role': a.get('role'), 'userId': a.get('userId'), 'pkg': a.get('pkg'), 'enabled': bool(a.get('enabled')), 'has_cookie': has_login(a), 'has_vip': bool(normalize_vip_uri(a.get('vipLink'))), 'vip_end': link_end(a.get('vipLink')), 'vip_own': bool(a.get('vipOwn'))} for a in cfg.get('accounts', [])]
                 self._send(200, {'ok': True, 'vip_end': link_end(shared_link(cfg)), 'accounts': rows})
             else:
-                eps = ['/status', '/accounts', '/login', '/consent', '/login-link', '/control', '/key', '/alerts', '/screen.png']
+                eps = ['/status', '/accounts', '/login', '/consent', '/login-link', '/control', '/key', '/alerts', '/renew', '/screen.png']
                 self._send(200, {'ok': True, 'service': 'bss-android', 'version': __version__, 'endpoints': eps})
 
         def _post(self):
@@ -1028,6 +1093,8 @@ def run_server_and_watchdog(port: int=8775):
                 self._send(200, start_key(keys, data))
             elif self.path == '/alerts':
                 self._send(200, pings(data))
+            elif self.path == '/renew':
+                self._send(200, delta.order(data))
             elif self.path == '/control':
                 self._send(200, pressed(data, cfg))
             else:
@@ -1051,6 +1118,7 @@ def run_server_and_watchdog(port: int=8775):
     log(f'[bss-android] {__version__} answers on {host}:{port}')
     if root_env() or rights() == 'adb':
         watchdog.front.start(log_seldom)
+    delta.start()
     try:
         if keys.phone.links_can_be_off():
             run_root(f'pm enable {CHROME_LINKS}')

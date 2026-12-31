@@ -32,6 +32,12 @@ def not_responding(focus: str) -> str | None:
     m = re.search('Application Not Responding: ([\\w.]+)', focus)
     return m.group(1) if m else None
 
+def ui_dump(there: str='/data/local/tmp/bss-ui.xml') -> str:
+    try:
+        return run_root(f'uiautomator dump {there} >/dev/null 2>&1; cat {there} 2>/dev/null; rm -f {there}', timeout=25).stdout or ''
+    except subprocess.TimeoutExpired:
+        return ''
+
 def _capture(cmd: str) -> bytes:
     args, env = root_command(cmd, raw=True) if is_android() else (['sh', '-c', cmd], None)
     try:

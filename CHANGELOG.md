@@ -2,6 +2,13 @@
 
 what changed for people who use bss android and its helper, the newest first. the script has a list of its own.
 
+## 0.3.7 - 2026-12-31
+- live view: press watch live on an account's page on beeswarm67.sbs to see its game move. only you can see it and nothing is kept. it is off until you switch it on in the helper's settings
+- when roblox says it is out of date, the helper presses not now, never upgrade, and looks for the new delta. it asks you once before it installs one, and does one clone after the other
+- a clone that doesn't come back with the new delta gets the old one again, and the others keep theirs
+- delta's key goes in more reliably: the helper finds the key box on more screens, and tries once more when a tap or a letter got lost
+- a game whose window was hidden, or that android calls not responding, is brought back sooner
+
 ## 0.3.6 - 2026-12-28
 - ugphone: when roblox ends the login of an account, the helper says so and stops opening its game again and again
 - ugphone: "sign them all in" opens one window after the other, and each game starts by itself afterwards

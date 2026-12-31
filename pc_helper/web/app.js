@@ -58,7 +58,7 @@
     text($('#behindWords'), `the part of bss on the phone is ${o.version || 'an old one'}, this helper is ${now.me.version}`);
     show($('#behindWords'), there); $('#behindGo').className = there ? 'press' : 'button';
     const d = bss.delta(), old = there && !(bss.missing && bss.missing.first) && !bss.working() && d.older || [];
-    show($('#older'), old.length > 0);
+    show($('#older'), old.length > 0 && !(o.renew || {}).state);
     if (old.length) text($('#olderWords'), `${d.file.name} in your downloads is newer than the delta in ${old.join(' and ')}. roblox lets an old one in only for some days`);
     if (there) {
       const back = now.misses > 0 || !now.seen;

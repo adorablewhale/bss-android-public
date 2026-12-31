@@ -16,6 +16,7 @@
 - **several accounts** — side by side, each with a roblox of its own.
 - **bss** — delta starts the bee swarm script by itself in every game, and it goes on where it was after a rejoin.
 - **delta's key** — the helper opens delta's page when a game asks for the key. you do the ads there, it types the key in.
+- **a new delta** — when roblox says its version is too old, the helper looks for the new delta and puts it in, one game after the other. it asks you once whether it may do that by itself.
 
 ### bluestacks or ugphone
 
@@ -60,6 +61,7 @@ on ugphone the phone has a part of its own. with root it follows the helper by i
 
 - **to beeswarm67.sbs:** the key it got at the login, its version, and whether you play in bluestacks or on ugphone. at the start, a few times a day, and when you change it. like every website it sees the address you come from. it keeps your discord name, number and picture, when you logged the helper in, when it was last on, its version, and that one word. nothing else about your pc or phone, unless you say yes to the next one.
 - **its log, to the same site, only after your yes:** the helper asks once. it holds what the helper did and what went wrong, your roblox names, the versions of windows, bluestacks, android, delta and the helper, the name of your browser, the size of the screen, how many games are open, whether delta asks for its key, whether a private server is saved, and whether the games draw less to save power. it lies under your discord name for 30 days and only i see it. **sending the log** in its settings shows it, switches it off and has **delete what was sent**.
+- **the live picture, to the same site, only if you switch it on:** **live on the website** in its settings is off until you say yes. then, and only while you look at an account on the site and pressed **watch live**, the picture of the whole phone or of the whole bluestacks window goes through beeswarm67.sbs to your own browser, also what isn't a game on it. only you can see it, logged in with your discord. nothing of it is kept, not there and not on your pc.
 - **to github:** the question for the newest version, and the download of it, by itself or when you press the button.
 - **to roblox:** your login, when you sign an account in, and on ugphone every few hours to see whether it still works. it goes from you to roblox and into the copy of roblox on your phone, nowhere else.
 - **to discord:** a message in your own channel when a game is down, only if you switch that on.

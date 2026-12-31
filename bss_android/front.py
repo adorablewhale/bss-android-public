@@ -6,6 +6,7 @@ from .common import run_root
 from .windows import HANDS, clone_tasks, parse_tasks, raise_clones, user_idle
 SEEN = ('/foreground', '/top-app', '/')
 LOOK = "am stack list; dumpsys window | grep mCurrentFocus; dumpsys power | grep -E 'mWakefulness=|mLastUserActivityTime='"
+INTRUSIVE = ('com.android.chrome', 'com.android.browser', 'org.chromium.webview_shell')
 _home: list[str] = []
 
 def home_app() -> str:
@@ -28,6 +29,16 @@ def covers_others(pkg: str, tasks: dict) -> bool:
     t = tasks.get(pkg)
     return bool(t) and any((overlaps(t['bounds'], o['bounds']) for p, o in tasks.items() if p != pkg))
 
+def visible_intrusive(stack_list: str) -> list[str]:
+    found = []
+    for line in stack_list.splitlines():
+        if 'visible=true' not in line:
+            continue
+        m = re.search('taskId=\\d+: ([\\w.]+)/\\S+', line)
+        if m and m.group(1) in INTRUSIVE and (m.group(1) not in found):
+            found.append(m.group(1))
+    return found
+
 def nobody_there(focus: str, tasks: dict, home: str | None=None) -> bool:
     app = in_front(focus)
     if app is None:
@@ -39,23 +50,31 @@ def nobody_there(focus: str, tasks: dict, home: str | None=None) -> bool:
 class Front:
     EVERY = 1.0
     SURE = 10
+    SURE_DEDICATED = 5
     IDLE = 20
     TWICE = 10
     LEFT = 25
+    COOLDOWN = 2.0
 
-    def __init__(self, busy=lambda: None, tile=lambda: None, log=print):
+    def __init__(self, busy=lambda: None, tile=lambda: None, log=print, dedicated: bool=True, needed=lambda: False):
         self.busy, self.tile, self.log = (busy, tile, log)
+        self.alone, self.needed = (dedicated, needed)
         self.hidden: dict[str, float] = {}
         self.closed: dict[str, float] = {}
         self.back: dict[str, tuple[float, float]] = {}
-        self.sure = self.raised = self.away = 0.0
+        self.sure = self.raised = self.away = self.tried = 0.0
         self.keep_awake = True
         self.pids: dict[str, int] = {}
+
+    @property
+    def dedicated(self) -> bool:
+        return self.alone and (not self.needed())
 
     def suspicious(self, now: float) -> bool:
         if not self.pids:
             return False
-        if self.hidden or self.closed or now - self.sure >= self.SURE:
+        interval = self.SURE_DEDICATED if self.dedicated else self.SURE
+        if self.hidden or self.closed or now - self.sure >= interval:
             return True
         return any((g and g not in SEEN for g in map(procs.group, self.pids.values())))
 
@@ -88,10 +107,34 @@ class Front:
                 fresh = True
         asleep = re.search('mWakefulness=(\\w+)', text)
         asleep = bool(asleep) and asleep.group(1) != 'Awake'
-        if not self.hidden or self.busy() is not None:
+        if self.busy() is not None:
             return
         focus = next((line for line in text.splitlines() if 'mCurrentFocus' in line), '')
         app, idle = (in_front(focus), user_idle(text))
+        dedicated = self.dedicated
+        intrusive = visible_intrusive(text) if dedicated else []
+        if dedicated:
+            overlapping = any((covers_others(p, tasks) for p in pids if p in tasks))
+            stray_focus = bool(app) and app not in pids
+            if not (asleep or self.hidden or overlapping or stray_focus or intrusive):
+                return
+            if self.tried and now - self.tried < self.COOLDOWN:
+                return
+            if asleep:
+                why = 'the screen went off' if self.keep_awake else None
+            elif intrusive:
+                why = f'{intrusive[0]} opened over the games'
+            elif stray_focus:
+                why = 'home was pressed' if nobody_there(focus, tasks) else f'{app} lay over them'
+            elif overlapping:
+                why = 'one window was made big'
+            else:
+                why = 'a game window was hidden'
+            if why:
+                self.bring(now, why, asleep, tasks, intrusive=intrusive)
+            return
+        if not self.hidden:
+            return
         if asleep:
             why = 'the screen went off' if self.keep_awake else None
         elif nobody_there(focus, tasks) or (app is None and (idle is None or idle >= 3)):
@@ -106,17 +149,25 @@ class Front:
         if why:
             self.bring(now, why, asleep, tasks)
 
-    def bring(self, now: float, why: str, asleep: bool, tasks: dict) -> None:
+    def bring(self, now: float, why: str, asleep: bool, tasks: dict, intrusive: list[str] | None=None) -> None:
         if not HANDS.acquire(blocking=False):
             return
         try:
+            self.tried = now
             if asleep:
                 run_root('input keyevent 224; wm dismiss-keyguard')
+            for bad in intrusive or ():
+                run_root(f'am force-stop {bad}')
             gone = list(self.hidden)
-            if not any((covers_others(p, tasks) for p in tasks)):
+            want = [p for p in self.pids if p in tasks]
+            if gone and (not any((covers_others(p, tasks) for p in tasks))):
                 raise_clones(*gone, tasks=tasks)
             self.tile()
             left = clone_tasks()
+            still = [p for p in gone or want if p in left and (not left[p]['visible'])]
+            if still:
+                raise_clones(*still, tasks=left)
+                left = clone_tasks()
             done = [p for p in gone if left.get(p, {}).get('visible')]
             at = time.monotonic()
             for p in done:
@@ -125,6 +176,9 @@ class Front:
                 self.raised = at
                 most = max((self.back[p][1] for p in done))
                 self.log(f'[front] {why}: {len(done)} of {len(gone)} hidden games are on the screen again after {most + self.EVERY:.0f} s')
+            elif intrusive or any((covers_others(p, tasks) for p in tasks)):
+                self.raised = at
+                self.log(f'[front] {why}: games put back in place')
         finally:
             HANDS.release()
 

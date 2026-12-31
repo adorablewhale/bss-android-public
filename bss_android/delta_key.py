@@ -1,4 +1,6 @@
+import html
 import re
+import shlex
 import struct
 import threading
 import time
@@ -59,6 +61,36 @@ def _near(px: bytes, rgb: tuple[int, int, int], tol: int=8) -> bool:
     k = px[2] / rgb[2]
     return 0.7 <= k <= 1.08 and abs(px[0] - rgb[0] * k) <= tol and (abs(px[1] - rgb[1] * k) <= tol)
 
+def _find_band(pixels: bytes, width: int, height: int, xs: list[int], y_start: int, step: int, limit: int, min_h: int, max_h: int) -> int | None:
+
+    def is_bg(y: int) -> bool:
+        bg = 0
+        for x in xs:
+            i = (y * width + x) * 4
+            if _near(pixels[i:i + 3], PANEL_BG, tol=6):
+                bg += 1
+        return bg >= len(xs) - 1
+    edge0 = None
+    max_gap = max(8, int(max_h * 0.7))
+    for step_n in range(limit):
+        y = y_start + step * step_n
+        if not 0 <= y < height:
+            break
+        bg = is_bg(y)
+        if edge0 is None:
+            if not bg:
+                if step_n == 0:
+                    continue
+                edge0 = y
+            elif step_n > max_gap:
+                return None
+        elif bg:
+            band_h = abs(y - edge0)
+            if min_h <= band_h <= max_h:
+                return (edge0 + (y - step)) // 2
+            return None
+    return None
+
 def find_panel(pixels: bytes, width: int, window: tuple[int, int, int, int]) -> dict | None:
     left, top, right, bottom = window
     height = len(pixels) // (width * 4)
@@ -80,16 +112,33 @@ def find_panel(pixels: bytes, width: int, window: tuple[int, int, int, int]) -> 
                 start = None
         if best:
             runs.append((y, left + best[0], left + best[1]))
-    for y0, a0, b0 in runs:
-        for y1, a1, b1 in runs:
-            h = y1 - y0
+    bands = []
+    for y, a, b in runs:
+        if bands and y - bands[-1][1] <= 2 and (abs(a - bands[-1][2]) <= 4) and (abs(b - bands[-1][3]) <= 4):
+            bands[-1][1] = y
+            bands[-1][2] = min(bands[-1][2], a)
+            bands[-1][3] = max(bands[-1][3], b)
+        else:
+            bands.append([y, y, a, b])
+    for ts, te, a0, b0 in bands:
+        for bs, be, a1, b1 in bands:
+            if bs <= te:
+                continue
+            h = round((bs + be) / 2 - (ts + te) / 2)
             if not 16 <= h <= b0 - a0 or abs(a0 - a1) > 4 or abs(b0 - b1) > 4:
                 continue
-            above = ((y0 - max(4, h // 6)) * width + (a0 + b0) // 2) * 4
+            above = ((ts - max(4, h // 6)) * width + (a0 + b0) // 2) * 4
             if above < 0 or not _near(pixels[above:above + 3], PANEL_BG):
                 continue
-            cx, cy = ((a0 + b0) // 2, (y0 + y1) // 2)
-            return {'continue': (cx, cy), 'receive': (cx, round(cy + 1.34 * h)), 'box': (cx, round(cy - 1.49 * h)), 'label': (cx, round(cy - 2.21 * h)), 'h': h}
+            cx = (a0 + b0) // 2
+            cy = round(((ts + te) / 2 + (bs + be) / 2) / 2)
+            pad = max(6, (b0 - a0) // 8)
+            xs = [a0 + pad + (b0 - a0 - 2 * pad) * i // 4 for i in range(5)]
+            limit = max(30, round(2.4 * h))
+            min_h, max_h = (max(12, h // 2), max(24, round(1.6 * h)))
+            box_y = _find_band(pixels, width, height, xs, ts - 1, -1, limit, min_h, max_h)
+            rec_y = _find_band(pixels, width, height, xs, be + 1, 1, limit, min_h, max_h)
+            return {'continue': (cx, cy), 'receive': (cx, rec_y if rec_y is not None else round(cy + 1.2 * h)), 'box': (cx, box_y if box_y is not None else round(cy - 1.28 * h)), 'label': (cx, round(cy - 2.15 * h)), 'h': h}
     return None
 
 class DeltaPhone:
@@ -115,9 +164,19 @@ class DeltaPhone:
         return find_panel(pixels, width, t['bounds'])
 
     def edit_text(self, pkg: str) -> str | None:
-        xml = self.shell('uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; cat /data/local/tmp/ui.xml; rm -f /data/local/tmp/ui.xml', 20)
-        m = re.search('text="([^"]*)" resource-id="' + re.escape(pkg) + ':id/gl_edit_text"', xml)
-        return m.group(1) if m else None
+        rid = f'resource-id="{pkg}:id/gl_edit_text"'
+        for attempt in range(2):
+            xml = self.shell('uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; cat /data/local/tmp/ui.xml 2>/dev/null; rm -f /data/local/tmp/ui.xml', 20)
+            if rid in xml:
+                for node in re.findall('<node\\b[^>]+>', xml):
+                    if rid in node:
+                        m = re.search('\\btext="([^"]*)"', node)
+                        if m:
+                            return html.unescape(m.group(1))
+            if xml.strip() or attempt:
+                break
+            time.sleep(0.3)
+        return None
 
     def keyboard_open(self) -> bool:
         return 'mInputShown=true' in self.shell('dumpsys input_method | grep mInputShown')
@@ -127,18 +186,54 @@ class DeltaPhone:
             self.shell('input keyevent KEYCODE_BACK')
             time.sleep(0.8)
 
-    def type_into(self, pkg: str, xy: tuple[int, int], value: str) -> bool:
-        for _ in range(3):
-            self.tap(xy)
-            time.sleep(1)
-            if self.edit_text(pkg) is None:
+    def _wait_edit(self, pkg: str, timeout: float=2.4) -> str | None:
+        end = time.monotonic() + timeout
+        while True:
+            got = self.edit_text(pkg)
+            if got is not None:
+                return got
+            if time.monotonic() >= end:
+                return None
+            time.sleep(0.35)
+
+    def _send_text(self, value: str, chunked: bool=False):
+        if not chunked or len(value) <= 24:
+            self.shell(f'input text {shlex.quote(value)}', 25)
+            return
+        for i in range(0, len(value), 20):
+            self.shell(f'input text {shlex.quote(value[i:i + 20])}', 25)
+            time.sleep(0.15)
+
+    def type_into(self, pkg: str, xy: tuple[int, int], value: str, h: int=0) -> bool:
+        step = max(6, h // 5) if h else 8
+        offsets = (0, 0, step, -step)
+        for idx, dy in enumerate(offsets):
+            if idx:
+                self.hide_keyboard()
+                p = self.panel(pkg)
+                if p:
+                    xy = p['box']
+            self.tap((xy[0], max(1, xy[1] + dy)))
+            cur = self._wait_edit(pkg)
+            if cur is None:
                 continue
-            self.shell('input keyevent KEYCODE_MOVE_END ' + ' '.join(['KEYCODE_DEL'] * 80), 25)
-            self.shell(f'input text {value}', 25)
-            time.sleep(0.5)
-            if self.edit_text(pkg) == value:
+            if cur == value:
                 self.hide_keyboard()
                 return True
+            if cur:
+                n = min(80, max(len(cur) + 6, 12))
+                self.shell('input keyevent KEYCODE_MOVE_END ' + ' '.join(['KEYCODE_DEL'] * n), 25)
+                time.sleep(0.2)
+            self._send_text(value, chunked=idx >= 1)
+            end = time.monotonic() + 2.0
+            while True:
+                got = self.edit_text(pkg)
+                if got == value:
+                    self.hide_keyboard()
+                    return True
+                if time.monotonic() >= end:
+                    break
+                time.sleep(0.4)
         self.hide_keyboard()
         return False
 
@@ -166,11 +261,12 @@ class DeltaPhone:
 
 class DeltaKeyJobs:
 
-    def __init__(self, account, relaunch, log=print):
+    def __init__(self, account, relaunch, log=print, prepare=None):
         self.phone = DeltaPhone()
         self.account = account
         self.relaunch = relaunch
         self.log = log
+        self.prepare = prepare
         self.lock = threading.Lock()
         self.good: tuple[str, float] | None = None
         self.unlocked: set[int] = set()
@@ -265,6 +361,11 @@ class DeltaKeyJobs:
         return age is not None and age < 45
 
     def _open_panel(self, slot: int, pkg: str) -> dict:
+        if self.prepare:
+            try:
+                self.prepare()
+            except Exception:
+                pass
         if not self.phone.visible(pkg):
             raise_clones(pkg)
             time.sleep(1)
@@ -317,7 +418,9 @@ class DeltaKeyJobs:
     def _wait_for_link(self, pkg: str, button: tuple[int, int], t0: int, before: list[str]) -> str | None:
         ph = self.phone
         ph.tap(button)
-        end = time.monotonic() + 20
+        tapped_at = time.monotonic()
+        retried = False
+        end = tapped_at + 20
         while time.monotonic() < end:
             time.sleep(0.4)
             stamp, url = ph.clip()
@@ -327,6 +430,10 @@ class DeltaKeyJobs:
             for u in parse_activity_links(ph.shell('dumpsys activity activities'), pkg):
                 if u not in before and is_key_link(u):
                     return u
+            if not retried and time.monotonic() - tapped_at >= 6.0:
+                retried = True
+                p = ph.panel(pkg)
+                ph.tap((p or {}).get('receive', button))
         return None
 
     def _enter(self, slot: int, pkg: str, key: str) -> str:
@@ -334,21 +441,37 @@ class DeltaKeyJobs:
         ph = self.phone
         self._set(step='typing the key')
         with HANDS:
-            if not ph.type_into(pkg, p['box'], key):
+            raise_clones(pkg)
+            time.sleep(0.4)
+            p = ph.panel(pkg) or p
+            if not ph.type_into(pkg, p['box'], key, h=p.get('h', 0)):
                 raise DeltaKeyError(f"couldn't type into delta's key box, don't touch {('bluestacks' if FAR else 'the phone')} while it types and try again")
             self._set(step='pressing continue')
-            p = ph.panel(pkg)
+            p = None
+            wait_panel = time.monotonic() + 5.0
+            while time.monotonic() < wait_panel:
+                p = ph.panel(pkg)
+                if p:
+                    break
+                time.sleep(0.5)
             if not p:
                 raise DeltaKeyError('the key panel closed before continue was pressed')
             ph.tap(p['continue'])
         self._set(step='waiting for delta to accept it')
-        end = time.monotonic() + 20
+        tapped_cont = time.monotonic()
+        retried_cont = False
+        end = tapped_cont + 25
         while time.monotonic() < end:
-            time.sleep(2)
+            time.sleep(1.5)
             if not ph.visible(pkg):
                 raise DeltaKeyError(f'{called(slot)} closed while checking the key')
-            if not ph.panel(pkg):
+            still = ph.panel(pkg)
+            if not still:
                 break
+            if not retried_cont and time.monotonic() - tapped_cont >= 5.0:
+                retried_cont = True
+                with HANDS:
+                    ph.tap(still['continue'])
         else:
             raise DeltaKeyError("delta didn't accept that key, the key panel is still open")
         if not self.good or self.good[0] != key:

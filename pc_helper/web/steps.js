@@ -4,7 +4,8 @@
   const { $, el, text, show, plural, button, page, options, fill, toast, ask, post, sure, copy, goTo, now, stacks, rows, inUse, firstSlot, calm } = bss;
 
   const JOBS = { setup: ['setting the phone up', 'the phone is set up'], refresh: ["renewing the phone's part, the games go on", "the phone's part is new"], copies: ['making the copies of roblox', 'the copies are made'],
-                 adb: ['getting adb', 'adb is there'], stack_setup: ['setting up bluestacks', 'bluestacks is set up'] };
+                 adb: ['getting adb', 'adb is there'], stack_setup: ['setting up bluestacks', 'bluestacks is set up'],
+                 renew: ['putting the new delta in', 'the new delta is in'] };
   let mine = false, jobTimer, delta = {}, deltaAt = 0; // mine: it was seen at work here, so its end is news
   bss.working = () => mine;
   bss.hasDelta = () => !!delta.file;

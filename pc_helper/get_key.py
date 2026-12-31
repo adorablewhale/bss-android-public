@@ -79,7 +79,15 @@ class GetKey:
             if not got.get('ok'):
                 raise RuntimeError(got.get('error') or 'there was no key')
             self._set(step='typing the key into the game')
-            out = {'ok': True, 'error': None, 'step': self._there(slot, 600, kind='enter', key=got['key']).get('step') or 'the key is in'}
+            try:
+                step_done = self._there(slot, 600, kind='enter', key=got['key']).get('step') or 'the key is in'
+            except RuntimeError as first_err:
+                if "didn't accept" in str(first_err) or self.halt.is_set():
+                    raise
+                self._set(step='retrying key entry in the game')
+                time.sleep(min(2.0, self.pause * 2))
+                step_done = self._there(slot, 600, kind='enter', key=got['key']).get('step') or 'the key is in'
+            out = {'ok': True, 'error': None, 'step': step_done}
             got['close']()
         except RuntimeError as e:
             out['error'] = str(e)

@@ -136,12 +136,49 @@ def _bring_with_root(folder: str) -> list[str]:
     if not names:
         return []
     name = next((n for n in names if 'delta' in n.lower()), names[0])
-    here = os.path.join(DATA_DIR, 'work', 'download.apk')
+    here = bring(f'{folder}/{name}', os.path.join(DATA_DIR, 'work', 'download.apk'))
+    return [here] if here else []
+
+def bring(there: str, here: str) -> str | None:
     os.makedirs(os.path.dirname(here), exist_ok=True)
     if rights() == 'adb':
-        return [here] if carry(f'{folder}/{name}', here) and os.path.isfile(here) else []
-    r = run_root(f"cp -p {shlex.quote(f'{folder}/{name}')} {here} && chown $(stat -c %u:%g {_HOME}) {here} && chmod 600 {here}; restorecon {here} 2>/dev/null; true", timeout=120)
-    return [here] if r.returncode == 0 and os.path.isfile(here) else []
+        return here if carry(there, here) and os.path.isfile(here) else None
+    r = run_root(f'cp -p {shlex.quote(there)} {here} && chown $(stat -c %u:%g {_HOME}) {here} && chmod 600 {here}; restorecon {here} 2>/dev/null; true', timeout=120)
+    return here if r.returncode == 0 and os.path.isfile(here) else None
+
+def signers(path: str) -> set[str]:
+
+    def parts(data: bytes) -> list[bytes]:
+        out, at = ([], 0)
+        while at + 4 <= len(data):
+            n = int.from_bytes(data[at:at + 4], 'little')
+            out.append(data[at + 4:at + 4 + n])
+            at += 4 + n
+        return out
+    with open(path, 'rb') as f:
+        size = f.seek(0, 2)
+        f.seek(max(0, size - 65557))
+        tail = f.read()
+        end = tail.rfind(b'PK\x05\x06')
+        if end < 0:
+            return set()
+        start = int.from_bytes(tail[end + 16:end + 20], 'little')
+        f.seek(max(0, start - 24))
+        foot = f.read(24)
+        length = int.from_bytes(foot[:8], 'little')
+        if foot[8:] != b'APK Sig Block 42' or not 24 <= length <= start:
+            return set()
+        f.seek(start - length)
+        block = f.read(length - 24)
+    found, at = (set(), 0)
+    while at + 12 <= len(block):
+        n = int.from_bytes(block[at:at + 8], 'little')
+        if block[at + 8:at + 12] in (b'\x1a\x87\tq', b'\xc0hS\xf0'):
+            for signer in (s for whole in parts(block[at + 12:at + 8 + n])[:1] for s in parts(whole)):
+                inner = parts((parts(signer) or [b''])[0])
+                found |= {hashlib.sha256(c).hexdigest() for c in parts(inner[1] if len(inner) > 1 else b'')}
+        at += 8 + max(4, n)
+    return found
 
 def probe_remote_apk(url: str) -> dict:
     req = urllib.request.Request(url, method='HEAD', headers={'User-Agent': 'Mozilla/5.0'})
@@ -159,12 +196,15 @@ def probe_remote_apk(url: str) -> dict:
     except Exception as e:
         return {'ok': False, 'cloudflare_gated': False, 'error': str(e)}
 
-def open_page(url: str) -> bool:
-    run_root(f'pm enable {CHROME_LINKS} 2>/dev/null || true')
+def browser() -> str:
     said = run_root('cmd package resolve-activity --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d https://example.com').stdout or ''
     m = re.search('^\\s*([\\w.]+)/', said, re.M)
-    browser = f' -p {m.group(1)}' if m and m.group(1) != 'android' else ''
-    r = run_root(f'am start -a android.intent.action.VIEW -d {shlex.quote(url)}{browser}')
+    return m.group(1) if m and m.group(1) != 'android' else ''
+
+def open_page(url: str) -> bool:
+    run_root(f'pm enable {CHROME_LINKS} 2>/dev/null || true')
+    app = browser()
+    r = run_root(f"am start -a android.intent.action.VIEW -d {shlex.quote(url)}{(f' -p {app}' if app else '')}")
     if r.returncode == 0 and 'Error:' not in (r.stdout or '') + (r.stderr or ''):
         return True
     termux = shutil.which('termux-open-url')
@@ -256,24 +296,25 @@ def patch_manifest_and_strings(work_dir: str, pkg: str, label: str, dialog_theme
         with open(strings_path, 'w', encoding='utf-8', newline='\n') as f:
             f.write(s)
 
-def _java(jar: str, *args: str):
+def _java(jar: str, *args: str, gently: bool=False):
     try:
-        subprocess.run(['java', '-jar', jar, *args], check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding='utf-8', errors='replace')
+        subprocess.run([*(['nice', '-n', '19'] if gently else []), 'java', '-jar', jar, *args], check=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, encoding='utf-8', errors='replace')
     except subprocess.CalledProcessError as e:
         said = [line for line in (e.stdout or '').splitlines() if line.strip() and (not re.match('\\s+(at |\\.\\.\\. \\d)', line))]
         last = [line for line in said if 'error' in line.lower()][:6] or said[-6:]
         why = 'it was ended, probably for want of memory: stop the games and try again' if e.returncode < 0 or e.returncode == 137 else '\n'.join(last)
         raise CloneError(f'{os.path.basename(jar)} failed (code {e.returncode}): {why}') from None
 
-def install_apk(path: str) -> str:
-    r = run_root(f"pm install -r -g '{path}'", timeout=300)
+def install_apk(path: str, older: bool=False) -> str:
+    how = '-r -d -g' if older else '-r -g'
+    r = run_root(f"pm install {how} '{path}'", timeout=300)
     said = r.stdout + r.stderr
     if 'Success' in said or 'INSTALL_' in said:
         return said
     there = f'/data/local/tmp/{os.path.basename(path)}'
     if not carry(path, there):
         return "the finished app couldn't be copied to where android installs from. is the disk full?"
-    r = run_root(f"chmod 644 '{there}' && pm install -r -g '{there}'; rm -f '{there}'", timeout=300)
+    r = run_root(f"chmod 644 '{there}' && pm install {how} '{there}'; rm -f '{there}'", timeout=300)
     return r.stdout + r.stderr
 
 def why_not_installed(pkg: str, said: str) -> str:
@@ -289,7 +330,7 @@ def why_not_installed(pkg: str, said: str) -> str:
         return 'the phone refused it. on some phones "install via usb" has to be allowed in the developer options'
     return f"android didn't install {pkg}: {' '.join(said.split())[:200]}"
 
-def build_and_install_clones(base_apk: str, slots: list[dict], install: bool=True) -> dict:
+def build_and_install_clones(base_apk: str, slots: list[dict], install: bool=True, gently: bool=False) -> dict:
     tools = ensure_apk_tools(download=True)
     if not tools['ok']:
         raise CloneError('missing: ' + ', '.join(tools['missing']))
@@ -304,7 +345,7 @@ def build_and_install_clones(base_apk: str, slots: list[dict], install: bool=Tru
         shutil.rmtree(base_dec)
     os.makedirs(out_dir, exist_ok=True)
     print('taking the game apart, that and each copy take about a minute, longer on a slow phone')
-    _java(APKTOOL_JAR, 'd', '-s', '-f', base_apk, '-o', base_dec)
+    _java(APKTOOL_JAR, 'd', '-s', '-f', base_apk, '-o', base_dec, gently=gently)
     plain_names(base_dec)
     built = []
     for acc in slots:
@@ -320,11 +361,11 @@ def build_and_install_clones(base_apk: str, slots: list[dict], install: bool=Tru
         if os.path.exists(unsigned_apk):
             os.remove(unsigned_apk)
         print(f'building clone {slot}')
-        _java(APKTOOL_JAR, 'b', work_slot, '-o', unsigned_apk, *(['--aapt', TERMUX_AAPT2] if is_android() and os.path.exists(TERMUX_AAPT2) else []))
+        _java(APKTOOL_JAR, 'b', work_slot, '-o', unsigned_apk, *(['--aapt', TERMUX_AAPT2] if is_android() and os.path.exists(TERMUX_AAPT2) else []), gently=gently)
         signed_dir = os.path.join(out_dir, f'signed_{slot}')
         if os.path.exists(signed_dir):
             shutil.rmtree(signed_dir)
-        _java(SIGNER_JAR, '--apks', unsigned_apk, '--out', signed_dir, *(['--zipAlignPath', TERMUX_ZIPALIGN] if is_android() else []))
+        _java(SIGNER_JAR, '--apks', unsigned_apk, '--out', signed_dir, *(['--zipAlignPath', TERMUX_ZIPALIGN] if is_android() else []), gently=gently)
         apks = [os.path.join(signed_dir, fn) for fn in os.listdir(signed_dir) if fn.endswith('.apk')]
         final_apk = os.path.join(out_dir, f'Roblox_{slot}.apk')
         shutil.move(apks[0], final_apk)
@@ -341,6 +382,8 @@ def build_and_install_clones(base_apk: str, slots: list[dict], install: bool=Tru
                 raise CloneError(why_not_installed(pkg, said))
         built.append({'slot': slot, 'pkg': pkg, 'apk': final_apk, 'installed': installed_ok})
     shutil.rmtree(base_dec, ignore_errors=True)
+    if not install:
+        return {'base': base_info, 'clones': built}
     state = load_state()
     state['last_base_sha256'] = base_info['sha256']
     state['last_base_version'] = base_info.get('version')

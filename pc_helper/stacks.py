@@ -226,7 +226,7 @@ class Stacks:
             there, name = ('accounts' in st and bool(st['accounts']), self.names.get(who, who))
             state = 'closed' if who not in self.on else 'new' if not k.get('ready') else 'ok' if there else 'starting'
             row = st['accounts'][0] if there else {'name': '', 'role': 'alt', 'userId': None, 'pkg': PKG, 'enabled': False, 'installed': None, 'has_cookie': False, 'has_vip': False, 'process': None, 'login': {'state': 'none'}, 'consent': None}
-            rows.append({**row, 'slot': k['slot'], 'stack': {'id': who, 'name': name, 'state': state, 'signed': bool(k.get('signed') or row.get('userId'))}})
+            rows.append({**row, 'update': st.get('update'), 'slot': k['slot'], 'stack': {'id': who, 'name': name, 'state': state, 'signed': bool(k.get('signed') or row.get('userId'))}})
             if there:
                 did += [{**d, 'slot': k['slot']} for d in (st.get('watch') or {}).get('did') or []]
                 ram += [f'{name}: {line}' if len(got) > 1 else line for line in st.get('ram_summary') or []]
