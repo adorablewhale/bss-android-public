@@ -1,12 +1,14 @@
 {
- "version": "0.3.6",
- "sha256": "bb573b6696025d589bbb6927ef46c3ff9b1227ed31b2f925a961bc80848fa7ca",
- "size": 336248,
- "url": "https://github.com/adorablewhale/bss-android-public/releases/download/v0.3.6/bss-helper.zip",
+ "version": "0.3.7",
+ "sha256": "ab0dbc281bc5f5c4bcceee7b442be52c4c43bca8c4f92e5d43fea5118e2dc7e8",
+ "size": 369563,
+ "url": "https://github.com/adorablewhale/bss-android-public/releases/download/v0.3.7/bss-helper.zip",
  "notes": [
-  "ugphone: when roblox ends the login of an account, the helper says so and stops opening its game again and again",
-  "ugphone: \"sign them all in\" opens one window after the other, and each game starts by itself afterwards",
-  "signing in as somebody else than the account of that place is refused, so nobody gets mixed up"
+  "live view: press watch live on an account's page on beeswarm67.sbs to see its game move. only you can see it and nothing is kept. it is off until you switch it on in the helper's settings",
+  "when roblox says it is out of date, the helper presses not now, never upgrade, and looks for the new delta. it asks you once before it installs one, and does one clone after the other",
+  "a clone that doesn't come back with the new delta gets the old one again, and the others keep theirs",
+  "delta's key goes in more reliably: the helper finds the key box on more screens, and tries once more when a tap or a letter got lost",
+  "a game whose window was hidden, or that android calls not responding, is brought back sooner"
  ],
- "phone": "0.3.6"
+ "phone": "0.3.7"
 }
