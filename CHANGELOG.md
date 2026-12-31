@@ -2,6 +2,13 @@
 
 what changed for people who use bss android and its helper, the newest first. the script has a list of its own.
 
+## 0.3.8 - 2026-12-31
+- bluestacks: when a game loses its connection or comes back from the hive hub and stays in roblox's own menu, its link goes out again after 45 s. before, that took more than four minutes
+- bluestacks: the helper waits until a window has really started, so it no longer opens a game too early, says "android refused it", or sends the link twice
+- bluestacks: roblox may crash twice right after a window has started. the helper tries four times now before it leaves the game closed
+- bluestacks: your private server link can be saved while all windows are closed, and a game that never answers says that roblox may want you to sign in there
+- two bluestacks windows are no longer mixed up in the first seconds after they open
+
 ## 0.3.7 - 2026-12-31
 - live view: press watch live on an account's page on beeswarm67.sbs to see its game move. only you can see it and nothing is kept. it is off until you switch it on in the helper's settings
 - when roblox says it is out of date, the helper presses not now, never upgrade, and looks for the new delta. it asks you once before it installs one, and does one clone after the other

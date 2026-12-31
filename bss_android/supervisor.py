@@ -19,7 +19,7 @@ from .front import Front, nobody_there
 from .logbook import hide, log, log_seldom
 from .renew import BEHIND, Renew, itself
 from .optimize import AWAKE, apply_optimizations, boost_oom_protection, boot_id, display, ensure_display, restart_first, restore
-from .windows import HANDS, WINDOW, clone_tasks, not_responding, raise_clones, screen, screen_png
+from .windows import HANDS, WINDOW, clone_tasks, not_responding, raise_clones, screen, screen_png, user_idle
 PORT_TAKEN = 4
 STARTED = time.monotonic()
 JOINED: dict[str, float] = {}
@@ -435,6 +435,8 @@ def in_words(reason: str, pres: dict, gone: dict, now: float) -> str:
         return 'disconnected' + (f" (error {code}{(': ' + words if words else '')})" if code else '')
     if reason == 'window_closed':
         return 'its window was closed'
+    if reason == 'not_in_yet':
+        return "it isn't in the game yet"
     if reason == 'left_while_hidden':
         return 'roblox left the game while its window was hidden'
     if reason == 'not_responding':
@@ -454,7 +456,7 @@ def why_again(reason: str, pres: dict, gone: dict, now: float) -> str:
         return f'the game had grown to {reason[7:-2]} mb'
     if reason.startswith('silent_'):
         return f'its script said nothing for {reason[7:-1]} s'
-    return "its script didn't start" if reason.startswith('no_script') else in_words(reason, pres, gone, now)
+    return "its script didn't start" if reason.startswith('no_script') else "it wasn't in the game yet" if reason == 'not_in_yet' else in_words(reason, pres, gone, now)
 
 def must_close(tries: int, script_alive: bool) -> bool:
     return tries >= (6 if script_alive else 2)
@@ -472,7 +474,9 @@ def still_signing_in(cfg: dict) -> list[dict]:
 
 class WatchdogState:
     LOOK_EVERY = 10 if FAR else 30
-    AT_ONCE = 30
+    AT_ONCE, TIMES = (30, 4)
+    SOON = (45, 75)
+    TOUCHED = 30
     NUDGE_EVERY = 480
     STOOD_STILL = 300
     REST = 5
@@ -497,6 +501,7 @@ class WatchdogState:
         self.waiting: dict[str, float] = {}
         self.gone_at: dict[str, float] = {}
         self.told: dict[str, str] = {}
+        self.twice: dict[str, float] = {}
         self.hung: str | None = None
         self.shut: dict[str, tuple[float, int]] = {}
         self.boot = ('', 0.0)
@@ -514,7 +519,7 @@ class WatchdogState:
         return by if abs(by) > 5 else 0.0
 
     def move(self, by: float):
-        for book in (self.last_rejoin, self.nudged, self.may_be_silent, self.steady, self.waiting, self.gone_at, JOINED, FRESH):
+        for book in (self.last_rejoin, self.nudged, self.may_be_silent, self.steady, self.waiting, self.gone_at, self.twice, JOINED, FRESH):
             for key in list(book):
                 book[key] += by
         self.pids = {p: (pid, at + by) for p, (pid, at) in self.pids.items()}
@@ -601,7 +606,7 @@ class WatchdogState:
                 self.shut[pkg] = (began, 0)
             elif not pid and began != counted and (4 < now - began < self.AT_ONCE + 15):
                 self.shut[pkg] = (began, times + 1)
-        CLOSES[pkg] = self.shut.get(pkg, (0, 0))[1] >= 2
+        CLOSES[pkg] = self.shut.get(pkg, (0, 0))[1] >= self.TIMES
         if not CLOSES[pkg]:
             self.boot = ('', 0.0)
         elif time.monotonic() - self.boot[1] > 30:
@@ -611,6 +616,17 @@ class WatchdogState:
                 self.shut.pop(pkg)
                 CLOSES[pkg] = False
         return CLOSES[pkg]
+
+    def once_more(self, pkg: str, since: float | None, up: float) -> bool:
+        if not FAR:
+            return False
+        last = max(self.last_rejoin.get(pkg, 0), JOINED.get(pkg, 0))
+        if since is None or abs(last - self.twice.get(pkg, -1000000000.0)) < 5:
+            return False
+        if min(up, since) < self.SOON[0 if self.pids[pkg][1] <= last else 1]:
+            return False
+        idle = user_idle(run_root('dumpsys power | grep mLastUserActivityTime=').stdout or '')
+        return idle is None or idle > self.TOUCHED
 
     def tick(self, cfg: dict):
         by = self.jumped()
@@ -739,7 +755,7 @@ class WatchdogState:
             self.gone_at.pop(pkg, None)
         tries = self.backoff_idx.get(pkg, 0)
         if what == SILENT and tries >= 2:
-            what += ', also after joining again. when roblox wants an update there, it needs the newest delta'
+            what += ', also after joining again. ' + ('look at its window: roblox may want somebody to sign in there, or an update, and that needs the newest delta' if FAR else 'when roblox wants an update there, it needs the newest delta')
         if not what and (not from_before(age, since)):
             self.steady.setdefault(pkg, now)
             began = self.waiting.pop(pkg, None)
@@ -763,34 +779,40 @@ class WatchdogState:
         if pid and (not reason) and (not key) and (not hold):
             mono = time.monotonic()
             reason = self.front.why(pkg, mono, None if age is None else mono - age, -1000000000.0 if since is None else mono - since)
+        early = bool(pid and (not reason) and (key is False) and (not hold) and (not ASKED.get(pkg)) and (age is None or from_before(age, since)) and self.once_more(pkg, since, up))
+        if early:
+            reason = 'not_in_yet'
         if CLOSES.get(pkg):
-            self.note(acc, 'closes', ': the game closed right after its start, twice. it stays closed until bluestacks was closed and opened again')
+            self.note(acc, 'closes', f': the game closed right after its start, {self.TIMES} times in a row. it stays closed until bluestacks was closed and opened again')
             return 'the game closes right after its start'
         if reason and logins.OUT.get(pkg):
             self.backoff_idx[pkg] = 0
             self.waiting.pop(pkg, None)
             self.note(acc, 'logged out', ": roblox ended its login, so it isn't opened again until somebody signs in")
             return "logged out of roblox, sign in again on the helper's page"
-        if reason and now - (last or 0) >= self.delays[min(tries, len(self.delays) - 1)] and HANDS.acquire(blocking=False):
+        if reason and (early or now - (last or 0) >= self.delays[min(tries, len(self.delays) - 1)]) and HANDS.acquire(blocking=False):
             try:
                 if not self.still_wanted(acc) or self.busy_slot() == int(acc['slot']):
                     return None
-                close = bool(pid) and (must_close(tries, age is not None and age < silent_limit) or self.hung == pkg)
+                close = bool(pid) and (not early) and (must_close(tries, age is not None and age < silent_limit) or self.hung == pkg)
                 self.last_rejoin[pkg] = now
-                self.backoff_idx[pkg] = tries + 1
+                if not early:
+                    self.backoff_idx[pkg] = tries + 1
                 self.waiting.setdefault(pkg, now)
                 self.told.pop(pkg, None)
                 if reason != 'trip_over' and (not reason.startswith('memory_')):
                     logins.suspect(pkg)
-                log(f"[watchdog] {name}: {in_words(reason, pres, gone, now)}, {('closing the app and starting it' if close else 'joining again' if pid else 'starting it')}" + (f' (try {tries + 1})' if tries else ''))
+                log(f"[watchdog] {name}: {in_words(reason, pres, gone, now)}, {('closing the app and starting it' if close else 'joining again' if pid else 'starting it')}" + (f' (try {tries + 1})' if tries and (not early) else ''))
                 self.why[pkg] = hide(why_again(reason, pres, gone, now))[:160]
-                self.did(acc['slot'], f"{('closed and opened' if close else 'opened')} again, {self.why[pkg]}" + (f', try {tries + 1}' if tries else ''))
+                self.did(acc['slot'], f"{('closed and opened' if close else 'opened')} again, {self.why[pkg]}" + (f', try {tries + 1}' if tries and (not early) else ''))
                 launch_res = launch_account(acc, cfg, total_tiles=total_tiles, restart=close)
+                if early:
+                    self.twice[pkg] = max(now, JOINED.get(pkg, 0))
                 if not launch_res.get('ok'):
                     err = launch_res.get('error') or 'android refused to start it'
                     log(f'[watchdog] {name}: {err}')
                     self.did(acc['slot'], err[:160])
-                    self.backoff_idx[pkg] = min(self.backoff_idx[pkg], 1)
+                    self.backoff_idx[pkg] = min(self.backoff_idx.get(pkg, 0), 1)
             finally:
                 HANDS.release()
         return what
@@ -821,6 +843,8 @@ def control(data: dict, cfg: dict) -> dict:
         return {'ok': False, 'error': 'account required'}
     if act not in ('launch', 'stop'):
         return {'ok': False, 'error': "the phone doesn't know that"}
+    if FAR and act == 'launch' and (not data.get('force')) and (time.time() - JOINED.get(acc['pkg'], 0) < 20) and procs.running([acc['pkg']]):
+        return {'ok': True, 'pkg': acc['pkg'], 'slot': acc['slot']}
     log(f"[order] {('stop' if act == 'stop' else 'restart' if data.get('force') else 'join')} {acc.get('name')}" + (f" ({data['by']})" if data.get('by') else ''))
     if act == 'launch' and installed(acc['pkg']) is False:
         return {'ok': False, 'error': "delta isn't installed there yet, set it up first" if FAR else f"clone {acc['slot']} isn't made yet: type bss update in termux on the phone"}

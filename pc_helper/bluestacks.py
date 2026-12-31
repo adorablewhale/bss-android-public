@@ -103,6 +103,26 @@ def windows_of(who: str, only: bool) -> list[int]:
     mine = [pid for pid, line in rows if re.search(f'--instance[ =]\\"?{re.escape(who)}\\"?(?:\\s|$)', line)]
     return mine or ([rows[0][0]] if only and len(rows) == 1 and ('--instance' not in rows[0][1]) else [])
 
+def titles() -> set[str]:
+    out: set[str] = set()
+    try:
+        user = ctypes.windll.user32
+        kind = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+    except AttributeError:
+        return out
+
+    def one(window, _):
+        text = ctypes.create_unicode_buffer(120)
+        window = ctypes.c_void_p(window)
+        if user.IsWindowVisible(window) and user.GetWindowTextW(window, text, 120):
+            out.add(text.value.strip())
+        return True
+    user.EnumWindows(kind(one), None)
+    return out
+
+def has_window(phone: dict) -> bool:
+    return phone['name'] in {t[:40] for t in titles()}
+
 def close_one(who: str, port: int | None, only: bool, wait: float=45, pause: float=1.0) -> str | None:
     pids = windows_of(who, only)
     if not pids:

@@ -108,6 +108,7 @@ class Stacks:
         self.lock = threading.RLock()
         self.adb = ''
         self.on: dict[str, dict] = {}
+        self.coming: set[str] = set()
         self.watches: dict[str, Watch] = {}
         self.names: dict[str, str] = {}
         self.left: dict[str, float] = {}
@@ -224,7 +225,7 @@ class Stacks:
         for who, k in sorted(self.known().items(), key=lambda x: x[1]['slot']):
             st = got.get(who, {})
             there, name = ('accounts' in st and bool(st['accounts']), self.names.get(who, who))
-            state = 'closed' if who not in self.on else 'new' if not k.get('ready') else 'ok' if there else 'starting'
+            state = 'starting' if who in self.coming else 'closed' if who not in self.on else 'new' if not k.get('ready') else 'ok' if there else 'starting'
             row = st['accounts'][0] if there else {'name': '', 'role': 'alt', 'userId': None, 'pkg': PKG, 'enabled': False, 'installed': None, 'has_cookie': False, 'has_vip': False, 'process': None, 'login': {'state': 'none'}, 'consent': None}
             rows.append({**row, 'update': st.get('update'), 'slot': k['slot'], 'stack': {'id': who, 'name': name, 'state': state, 'signed': bool(k.get('signed') or row.get('userId'))}})
             if there:
@@ -239,7 +240,7 @@ class Stacks:
         w = self.watches.get(who) if who in self.on else None
         if w:
             return w.ask(path, body, timeout)
-        return {'ok': False, 'error': "that one isn't set up yet" if who in self.on else 'that bluestacks is closed, start it first'}
+        return {'ok': False, 'error': "that one isn't set up yet" if who in self.on else 'that bluestacks is still starting, one moment' if who in self.coming else 'that bluestacks is closed, start it first'}
 
     def ask(self, path: str, body: dict | None=None, timeout: float=15.0) -> dict:
         if body is None:
@@ -271,18 +272,20 @@ class Stacks:
         bad = next((r for r in got.values() if not r.get('ok')), None)
         if bad:
             return bad
+        kept = False
         for who in self.known():
             cfg = self._config(who) if who not in got else None
             if cfg:
+                kept = True
                 from bss_android.supervisor import set_links
                 set_links(cfg, None, {'globalVipLink': link})
                 write_private(self._file(who), json.dumps(cfg, indent=2) + '\n')
-        return {'ok': True} if got else {'ok': False, 'error': 'set bluestacks up first, then the link'}
+        return {'ok': True} if got or kept else {'ok': False, 'error': 'set bluestacks up first, then the link'}
 
     def _pings(self, body: dict, timeout: float) -> dict:
         rows = self._all()
         if not rows:
-            return {'ok': False, 'error': 'no bluestacks is set up yet'}
+            return {'ok': False, 'error': 'start one of your bluestacks windows first, then save it' if any((k.get('ready') for k in self.known().values())) else 'no bluestacks is set up yet'}
         res = rows[0][1].ask('/alerts', body, timeout)
         if res.get('ok') and (not body.get('test')):
             kept = os.path.join(self._home(rows[0][0]), 'alerts.json')

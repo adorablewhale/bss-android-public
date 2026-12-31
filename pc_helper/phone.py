@@ -100,6 +100,9 @@ class Phone:
         self.state = 'looking'
         self.looked = -99.0
         self.tried_connect: dict[str, float] = {}
+        self.answer: set[str] = set()
+        self.starts: dict[tuple[str, str], float] = {}
+        self.away: dict[str, float] = {}
         self.connecting = False
         self.lost: float | None = None
         self.adb_heard, self.heard = (Heard(), Heard())
@@ -197,7 +200,15 @@ class Phone:
 
     def _find_stacks(self) -> str:
         found = bluestacks.look()
-        mine = {d['stacks']: {'serial': d['serial'], 'name': d['model']} for d in self.devices if d.get('stacks') and d['state'] == 'device'}
+        there = {d['stacks']: {'serial': d['serial'], 'name': d['model']} for d in self.devices if d.get('stacks') and d['state'] == 'device'}
+        mine = {who: d for who, d in there.items() if self._started(who, d['serial'])}
+        self.stacks.coming = {d['stacks'] for d in self.devices if d.get('stacks')} - mine.keys()
+        for who, d in self.stacks.on.items():
+            if who in mine or who in there or who not in self.answer:
+                self.away.pop(who, None)
+            elif time.monotonic() - self.away.setdefault(who, time.monotonic()) < self.HICCUP:
+                mine[who] = d
+        self.stacks.coming -= mine.keys()
         was = {w: d['name'] for w, d in self.stacks.on.items()}
         self.stacks.follow(self.adb, mine, {p['id']: p['name'] for p in found['phones']} if found else {})
         for who in was.keys() ^ mine.keys():
@@ -207,9 +218,28 @@ class Phone:
         if any((k.get('ready') for k in self.stacks.known().values())) and found and found['adb']:
             return 'ok'
         return 'no-stacks' if not found else 'stacks-off' if not found['adb'] else 'stacks-starts' if any((d.get('stacks') for d in self.devices)) else 'stacks-closed'
+    HICCUP, NEVER_SAYS = (20.0, 150.0)
+
+    def _started(self, who: str, serial: str) -> bool:
+        if who in self.stacks.on and self.stacks.on[who]['serial'] == serial:
+            return True
+        since = self.starts.setdefault((who, serial), time.monotonic())
+        up = run_adb(self.adb, 'shell', 'getprop sys.boot_completed', serial=serial, timeout=4)[1].split()[-1:] == ['1']
+        if up or time.monotonic() - since > self.NEVER_SAYS:
+            self.starts.pop((who, serial))
+            return True
+        return False
+
+    def _one_each(self, phones: list[dict]) -> list[dict]:
+        by: dict[int, list[dict]] = {}
+        for p in phones:
+            by.setdefault(p['port'], []).append(p)
+        return [p for same in by.values() for p in (same if len(same) == 1 else [next((p for p in same if p['id'] in self.stacks.on), None) or next((p for p in same if bluestacks.has_window(p)), same[0])])]
 
     def _bluestacks(self):
-        phones = bluestacks.running()
+        phones = self._one_each(bluestacks.running())
+        self.answer = {p['id'] for p in phones}
+        self.starts = {k: at for k, at in self.starts.items() if k[0] in self.answer}
         ways = {p['id']: (f"127.0.0.1:{p['port']}", f"emulator-{p['port'] - 1}", f"localhost:{p['port']}") for p in phones}
         known = {d['serial'] for d in self.devices if d['state'] == 'device'}
         new = [w[0] for w in ways.values() if not known & set(w) and time.monotonic() - self.tried_connect.get(w[0], -99) > 15]
