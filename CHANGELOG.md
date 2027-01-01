@@ -2,6 +2,13 @@
 
 what changed for people who use bss android and its helper, the newest first. the script has a list of its own.
 
+## 0.3.9 - 2026-12-31
+- retro swarm challenge: walks through the lobby, starts the script in the round, and brings the account home after it. needs script 2.3.7-beta.20
+- bluestacks: a game that lands in roblox's own menu gets its link again after about 15 s. coming back takes about 40 s instead of 75
+- bluestacks with several windows: every account says in which window it plays, "show me the window" brings that one to the front, and a closed window still says whose it is
+- bluestacks: starting it is one button for each window, with its name and the account in it
+- bluestacks: the same account in two windows is said, they would throw each other out for ever
+
 ## 0.3.8 - 2026-12-31
 - bluestacks: when a game loses its connection or comes back from the hive hub and stays in roblox's own menu, its link goes out again after 45 s. before, that took more than four minutes
 - bluestacks: the helper waits until a window has really started, so it no longer opens a game too early, says "android refused it", or sends the link twice

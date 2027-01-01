@@ -5,13 +5,15 @@
 --   an account that was farming when the game was lost goes on farming after bss on this phone has brought it back.
 -- the question about the recordings and the login with discord are the starter's, and nobody answers them but you.
 local MAIN, GAME = 1537690962, 601130232
+local HUB, ROUND, LOBBY = 15579077077, 17579225831, 17579226768
 local STARTER = "https://raw.githubusercontent.com/adorablewhale/bss-public/main/loader.luau"
-local PLACES = { [15579077077] = "Hive Hub", [17579225831] = "Classic Minigame", [17579226768] = "Retro Challenge Lobby" }
+local PLACES = { [HUB] = "Hive Hub", [ROUND] = "Classic Minigame", [LOBBY] = "Retro Challenge Lobby" }
 if game.PlaceId ~= MAIN and game.GameId ~= GAME then return end
 
 local other = _G.BSSAndroid
 if type(other) == "table" and not other.quiet and os.time() - (tonumber(other.at) or 0) < 30 then return end -- the first one still works
-local me = { at = os.time(), state = "waiting", detail = "", trips = true } -- trips: it starts the script in the hive hub too (src/hub.lua Tr.Home asks for that)
+local me = { at = os.time(), state = "waiting", detail = "", trips = true, rounds = true } -- trips: it starts the script in the hive hub too (src/hub.lua Tr.Home
+-- asks for that). rounds: in a round of the retro swarm challenge as well, and it walks through the lobby there (src/brick.lua T.Home)
 _G.BSSAndroid = me
 
 if not game:IsLoaded() then game.Loaded:Wait() end
@@ -69,11 +71,12 @@ local function lost()
     return type(info) == "table" and { code = info.code } or nil
 end
 
--- the script goes to the hive hub by itself when it pays, and writes down until when it may stay (src/hub.lua). somebody who walks in there by hand has no such note
-local HUB = 15579077077
+-- the script goes to the hive hub or into the retro swarm challenge by itself when it pays, and writes down where to and until when it may stay (src/hub.lua,
+-- src/brick.lua). somebody who walks in there by hand has no such note
+local GOES = { [HUB] = "hub", [ROUND] = "brick", [LOBBY] = "brick" }
 local function trip()
-    local t = game.PlaceId == HUB and read("hub-trip.json")
-    return t and t.to ~= "brick" and (tonumber(t.untilUtc) or 0) > os.time() and t or nil
+    local t = GOES[game.PlaceId] and read("hub-trip.json")
+    return t and (t.to == "brick" and "brick" or "hub") == GOES[game.PlaceId] and (tonumber(t.untilUtc) or 0) > os.time() and t or nil
 end
 local sent = trip() ~= nil
 
@@ -126,7 +129,7 @@ local function presence()
         -- an account that was farming is fetched after a moment, somebody who went there to play is left alone for half an hour. on a trip of its own it stays
         -- as long as the script says, and not when the script does not come up there
         local wait = (kept.farming == true and managed()) and 20 or 1800
-        if sent then over = not trip() or not m and os.clock() - arrived > 300 else over = os.clock() - arrived > wait end
+        if sent then over = not trip() or not m and game.PlaceId ~= LOBBY and os.clock() - arrived > 300 else over = os.clock() - arrived > wait end
     end
     local p = {
         utc = DateTime.now().UnixTimestampMillis / 1000, userId = player.UserId, name = player.Name, jobId = game.JobId, root = root, edition = "public",
@@ -149,6 +152,7 @@ local function presence()
         local on = type(m.Get) ~= "function" or m.Get("misc.autorejoin2") == true
         if gone and type(r) == "table" and r.pending == true and not r.refused and on then p.teleporting = { place = MAIN, tries = r.attempts } end
     end
+    if game.PlaceId == LOBBY and sent and not gone and not over and kept.farming == true then remember(true, kept.version) end -- no script here that says so
     put("presence.json", p)
 end
 task.spawn(function()
@@ -157,7 +161,21 @@ task.spawn(function()
         task.wait(5)
     end
 end)
-if game.PlaceId ~= MAIN and not sent then return status("away", PLACES[game.PlaceId]) end -- bss only plays in the main place, and in the hive hub when it went there itself
+if game.PlaceId ~= MAIN and not sent then return status("away", PLACES[game.PlaceId]) end -- bss only plays in the main place, and elsewhere when it went there itself
+if game.PlaceId == LOBBY then
+    -- none of the game's modules are here, so the script can't run: it left its walk to a pad in the account's folder (src/brick.lua T.Go), and the round begins from there
+    local ok, err = pcall(function() return assert(loadstring(readfile(root .. "/brick-lobby.lua"), "@brick-lobby")) end)
+    if ok then
+        status("ready", "walks to a pad")
+        task.spawn(err, {}, function() return _G.BSSAndroid == me and trip() ~= nil end)
+    else
+        -- it can't play here: the trip is over, and bss on this phone fetches the account at once
+        local t = read("hub-trip.json")
+        if t then t.untilUtc = 0; put("hub-trip.json", t) end
+        status("failed", "the walk through the lobby: " .. tostring(err))
+    end
+    return
+end
 
 -- after a rejoin the public script comes up paused. it takes this note as the word of its own rejoin and then asks its settings (extras, auto rejoin)
 local function resume()

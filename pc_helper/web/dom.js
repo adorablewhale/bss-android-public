@@ -97,7 +97,7 @@ globalThis.bss = (() => {
   const stacks = () => now.way === 'stacks';
   const rows = () => (now.seen && now.seen.accounts) || [];
   // somebody lives there: signed in, playing, or known from the game's own window
-  const inUse = a => !!(a.has_cookie || a.process || (a.userId && a.enabled) || shut(a));
+  const inUse = a => !!(a.has_cookie || a.process || (a.userId && a.enabled) || shut(a) || (a.stack && a.stack.state === 'starting' && a.stack.signed));
   // a bluestacks window that is closed, and somebody plays in it when it is open
   const shut = a => !!a.stack && a.stack.state === 'closed' && a.stack.signed;
   const called = a => a.name || (a.stack ? a.stack.name : 'slot ' + a.slot);

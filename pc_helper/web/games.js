@@ -11,8 +11,9 @@
     if (signing.busy && signing.slot === a.slot) return ['signing in', 'busy', `sign in to roblox in the ${signing.browser || 'browser'} window that opened`];
     if (a.logged_out && !(open && fresh)) return ['logged out', 'warn', 'roblox ended this login. sign in once more, then the game opens'];
     if (where === 'new') return ['not set up', 'warn', 'delta and bss are missing in this window'];
-    if (where === 'closed') return ['closed', '', 'this bluestacks window is closed'];
+    if (where === 'closed') return ['closed', '', inUse(a) ? `its window is closed` : 'this window is closed. nobody was seen playing in it yet'];
     if (where === 'starting') return ['starting', 'busy', 'the helper gets ready for this window'];
+    if (a.stack && a.stack.twin) return ['in two windows', 'warn', `this account is in the window "${a.stack.twin}" too. roblox lets it play in one only: sign another account in here`];
     if (open && (a.disconnected || a.wrongPlace)) return ['out of the game', 'warn', a.doing || 'it is sent in again by itself'];
     if (open && a.needs_key) return ['needs the key', 'warn', 'delta wants its key'];
     if (a.consent) return ['asks something', 'warn', 'answer it at the top of this page'];
@@ -46,6 +47,7 @@
       if (d.act) post('/api/control', { action: d.act, account: slot, force: false }, b, d.act === 'stop' ? 'closed. it stays closed until you open it' : 'it is opening. a grey window for half a minute is normal');
       if (d.signin) bss.signIn(slot, false, b);
       if (d.paste) bss.openSettings('accounts', '#cookieVal');
+      if (d.show) post('/api/window', { do: 'show', slot }, b);
       if (d.setup) bss.setUp({ kind: 'stack_setup', from_pc: bss.hasDelta() }, b);
       if (d.more) bss.openSettings('accounts', `#acc${slot}`);
       if (d.notmine && sure(b, 'really? the slot is empty then')) post('/api/account', { slot, notMine: true }, b, 'forgotten. close that game before you try again');
@@ -61,7 +63,11 @@
     show(n, true);
     n.classList.toggle('free', free);
     text(q('.name'), !free ? called(a) : a.stack ? a.stack.name : 'a free slot');
-    text(q('.role'), [free || !a.stack ? null : a.stack.name, free ? null : a.role || 'alt', a.stack ? null : `slot ${a.slot}`].filter(Boolean).join(', '));
+    text(q('.role'), [free ? null : a.role || 'alt', a.stack ? null : `slot ${a.slot}`].filter(Boolean).join(', '));
+    // several windows of bluestacks look the same: the card says which one it is, and every button that opens one names it
+    show(q('.inwindow'), !!a.stack && !free);
+    text(q('.inwindow b'), a.stack ? a.stack.name : '');
+    show(q('[data-show]'), !!a.stack && where !== 'closed' && where !== 'starting');
     text(q('.state'), word); q('.state').className = 'state ' + kind;
     text(q('.doing'), doing);
     const why = free && there ? byHand() ? 'open it, tap quick log in and enter its code in the roblox app on your phone or pc. then open bee swarm there, and the helper sees who it is'
@@ -90,7 +96,7 @@
     text(q('.mb'), a.process ? Math.round(a.process.rss_mb) + ' mb' : '–');
 
     const signing = ((now.look || {}).signing || {}).busy, starts = !!((now.look || {}).opening || {})[a.slot], play = q('[data-act=launch]'), stop = q('[data-act=stop]'), outside = there && !byHand() && (!a.has_cookie || !!a.logged_out);
-    text(play, open ? 'join the server again' : byHand() && free ? 'open it to sign in' : 'open the game');
+    text(play, open ? 'join the server again' : where === 'closed' ? free ? `start ${a.stack.name}` : `start its window and the game` : byHand() && free ? 'open it to sign in' : 'open the game');
     play.className = open ? 'act' : 'button';
     show(play, (there || where === 'closed') && (!free || byHand()) && !starts && !a.logged_out);
     if (!stop.dataset.sure) show(stop, open);

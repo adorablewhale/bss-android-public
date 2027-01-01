@@ -215,6 +215,7 @@
   $('#copyCount').append(...options([1, 2, 3, 4, 5, 6, 7, 8].map(n => [n, plural(n, 'copy', 'copies')]), 1));
   $('#windowList').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.show) post('/api/window', { do: 'show', slot: Number(b.dataset.show) }, b);
     if (b.dataset.open) post('/api/window', { do: 'open', slot: Number(b.dataset.open) }, b);
     if (b.dataset.drop && sure(b, 'really take it off?')) post('/api/window', { do: 'drop', slot: Number(b.dataset.drop) }, b, 'it is off this page. in bluestacks nothing changed').then(() => bss.guide());
   };
@@ -240,8 +241,8 @@
     text($('#signWhy'), b.ready ? "the other way, for when the sign-in window doesn't work" : b.why);
     fill($('#cookieHow'), b.name || b.default, () => cookieSteps(b.name || b.default));
     if (now.seen && !$('#copyCount').dataset.set) { $('#copyCount').value = String(Math.min(8, Math.max(rows().filter(inUse).length, Math.min(g.room || 1, 4)))); $('#copyCount').dataset.set = '1'; }
-    fill($('#windowList'), g.windows, () => g.windows.map(w => el('div', { class: 'line' }, el('div', {}, el('b', { class: 'exact' }, w.name), el('p', { class: 'dim' }, w.on ? w.ready ? 'open, bss is in it' : 'open, delta and bss are missing in it' : 'closed')),
-      el('div', { class: 'row' }, !w.on && button('start it', { open: w.slot }), !w.on && button('take it off this page', { drop: w.slot }, 'press')))));
+    fill($('#windowList'), g.windows, () => g.windows.map(w => el('div', { class: 'line' }, el('div', {}, el('b', { class: 'exact' }, w.name), el('p', { class: 'dim' }, w.who ? el('span', { class: 'exact' }, w.who + ' plays in it. ') : 'nobody was seen playing in it yet. ', w.on ? w.ready ? 'open, bss is in it' : 'open, delta and bss are missing in it' : 'closed')),
+      el('div', { class: 'row' }, !w.on && button('start it', { open: w.slot }), w.on && button('show me', { show: w.slot }, 'press'), !w.on && button('take it off this page', { drop: w.slot }, 'press')))));
     value('windows', plural(g.windows.length || 0, 'window', 'windows').replace(/^0 window$/, 'none yet'));
     value('phone', g.phone.name || 'none yet');
   };

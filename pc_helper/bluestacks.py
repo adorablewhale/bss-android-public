@@ -103,8 +103,8 @@ def windows_of(who: str, only: bool) -> list[int]:
     mine = [pid for pid, line in rows if re.search(f'--instance[ =]\\"?{re.escape(who)}\\"?(?:\\s|$)', line)]
     return mine or ([rows[0][0]] if only and len(rows) == 1 and ('--instance' not in rows[0][1]) else [])
 
-def titles() -> set[str]:
-    out: set[str] = set()
+def titles() -> dict[str, int]:
+    out: dict[str, int] = {}
     try:
         user = ctypes.windll.user32
         kind = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
@@ -115,13 +115,25 @@ def titles() -> set[str]:
         text = ctypes.create_unicode_buffer(120)
         window = ctypes.c_void_p(window)
         if user.IsWindowVisible(window) and user.GetWindowTextW(window, text, 120):
-            out.add(text.value.strip())
+            out.setdefault(text.value.strip()[:40], window.value)
         return True
     user.EnumWindows(kind(one), None)
     return out
 
 def has_window(phone: dict) -> bool:
-    return phone['name'] in {t[:40] for t in titles()}
+    return phone['name'] in titles()
+
+def show_one(name: str) -> str | None:
+    at = titles().get(name[:40])
+    if not at:
+        return "the helper doesn't see that window. it may be closed"
+    user, window = (ctypes.windll.user32, ctypes.c_void_p(at))
+    if user.IsIconic(window):
+        user.ShowWindow(window, 9)
+    for above in (-1, -2):
+        user.SetWindowPos(window, ctypes.c_void_p(above), 0, 0, 0, 0, 1 | 2 | 16 | 64)
+    user.FlashWindow(window, True)
+    return None
 
 def close_one(who: str, port: int | None, only: bool, wait: float=45, pause: float=1.0) -> str | None:
     pids = windows_of(who, only)

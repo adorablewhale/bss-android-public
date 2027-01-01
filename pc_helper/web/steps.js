@@ -57,6 +57,12 @@
   };
 
   const row = (...parts) => el('div', { class: 'row' }, parts), note = (...words) => el('p', { class: 'dim' }, words);
+  // one button for every android bluestacks has, with who plays in it. with a single one there is nothing to choose
+  const windowsOf = g => {
+    const all = [...(g.windows || []).map(w => ({ ...w, data: { window: 1, slot: w.slot } })), ...(g.windows_new || []).map(w => ({ ...w, data: { window: w.id } }))];
+    if (all.length < 2) return [button('start bluestacks', { window: 1 }, 'button')];
+    return all.map((w, i) => button(`start ${w.name}${w.who ? `, ${w.who} plays there` : ''}`, w.data, i ? 'act' : 'button'));
+  };
   const path = (...lines) => el('ol', { class: 'path' }, lines.filter(Boolean).map(x => el('li', {}, x)));
   const fold = (name, ...inside) => el('details', { class: 'hand' }, el('summary', {}, name), el('div', {}, inside));
   const line = words => [el('code', { class: 'line-of' }, words), button('copy the line', { copy: words })];
@@ -76,7 +82,7 @@
       row(page(g.install.stacks_page, 'open the page of bluestacks', 'button')), note('it was tried with android 9, which is called pie there. newer ones are not tested')],
     'stacks-adb': () => [path('open bluestacks', 'press the gear, that is its settings', 'open "advanced"', 'switch on "android debug bridge" and save'),
       note('this goes on by itself as soon as it is on. it lets a program on this pc talk to bluestacks, nobody from outside')],
-    'open-stacks': () => [row(button('start bluestacks', { window: 1 }, 'button')), note('its window opens, and after about half a minute this goes on by itself. you can start it yourself just as well')],
+    'open-stacks': g => [row(...windowsOf(g)), note('its window opens, and after about half a minute this goes on by itself. you can start it yourself just as well')],
     connect(g) {
       const p = g.phone, others = p.devices.length > 1 || p.state === 'gone' ? p.devices : [], over = /:\d+$/.test(p.picked || '');
       if (p.state === 'unauthorized') return [path('look at the screen of the phone. for a cloud phone open it in its app', 'it asks: allow usb debugging? tick "always allow from this computer" and press allow', 'nothing else, this goes on by itself then'),
@@ -161,7 +167,7 @@
       text(q('p'), s.line);
       const box = q('.do'), on = document.activeElement;
       const typing = box.contains(on) && /^(INPUT|SELECT)$/.test(on.tagName) || [...box.querySelectorAll('input')].some(x => x.value), unfolded = !!box.querySelector('.hand[open]');
-      const shown = !open || !s.act ? null : mine ? 'busy' : [s.act, g.first, g.room, g.rights, g.browser.ready, g.phone, delta, s.act === 'setup' && plan];
+      const shown = !open || !s.act ? null : mine ? 'busy' : [s.act, g.first, g.room, g.rights, g.browser.ready, g.phone, s.act === 'open-stacks' && [g.windows, g.windows_new], delta, s.act === 'setup' && plan];
       if (typing && open || !fill(box, shown, () => !shown ? [] : mine ? note('it is at work, see above') : CONTROLS[s.act](g))) return;
       if (unfolded && q('.hand')) q('.hand').open = true;
       if (q('#stepLink')) bss.linkForm(q('#stepLink'), 'use it for all accounts', 'button', v => ({ slot: firstSlot(), globalVipLink: v }));
@@ -174,7 +180,7 @@
     if (d.copy) copy(d.copy);
     else if (d.setup) bss.setUp({ kind: d.setup, copies: d.setup === 'copies' ? Number(b.closest('.do').querySelector('[data-count]').value) : 0, from_pc: !!d.pc }, b);
     else if (d.again) { await post('/api/connection', { do: 'again' }, b); guide(true); }
-    else if (d.window) { await post('/api/window', { do: 'open' }, b); guide(true); }
+    else if (d.window) { await post('/api/window', { do: 'open', ...(d.slot ? { slot: Number(d.slot) } : d.window !== '1' ? { id: d.window } : {}) }, b); guide(true); }
     else if (d.pick) { await post('/api/phone', { serial: d.pick }, b, 'connected'); guide(true); }
     else if (d.forget) { if (sure(b, 'really forget this one?')) { await post('/api/phone', { forget: true }, b, 'forgotten'); guide(true); } }
     else if (d.start) bss.startPart(b);

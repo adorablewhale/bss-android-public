@@ -51,6 +51,19 @@ def screen() -> tuple[bytes, int]:
         raise RuntimeError("couldn't read the phone screen")
     w, h = struct.unpack('<2I', raw[:8])
     return (raw[len(raw) - w * h * 4:], w)
+MENU = (18, 18, 21)
+
+def in_menu(pixels: bytes, width: int, window: tuple[int, int, int, int]) -> bool:
+    left, top, right, bottom = window
+    right, bottom = (min(right, width), min(bottom, len(pixels) // (max(width, 1) * 4)))
+    w, h = (right - left, bottom - top)
+    if w < 200 or h < 150:
+        return False
+
+    def share(xs: range, ys: range) -> float:
+        spots = [(y * width + x) * 4 for y in ys for x in xs]
+        return sum((all((abs(pixels[i + k] - MENU[k]) <= 2 for k in range(3))) for i in spots)) / len(spots)
+    return share(range(left + 2, left + w * 55 // 1000, 7), range(top + h // 20, bottom, 9)) >= 0.7 and share(range(left + 4, right, 11), range(top + h // 25, top + h * 13 // 100, 6)) >= 0.4
 
 def screen_png() -> bytes | None:
     png = _capture('screencap -p')

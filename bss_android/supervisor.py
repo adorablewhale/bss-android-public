@@ -19,7 +19,7 @@ from .front import Front, nobody_there
 from .logbook import hide, log, log_seldom
 from .renew import BEHIND, Renew, itself
 from .optimize import AWAKE, apply_optimizations, boost_oom_protection, boot_id, display, ensure_display, restart_first, restore
-from .windows import HANDS, WINDOW, clone_tasks, not_responding, raise_clones, screen, screen_png, user_idle
+from .windows import HANDS, WINDOW, clone_tasks, in_menu, not_responding, raise_clones, screen, screen_png, user_idle
 PORT_TAKEN = 4
 STARTED = time.monotonic()
 JOINED: dict[str, float] = {}
@@ -476,6 +476,7 @@ class WatchdogState:
     LOOK_EVERY = 10 if FAR else 30
     AT_ONCE, TIMES = (30, 4)
     SOON = (45, 75)
+    MENU_FROM, MENU_LOOKS, MENU_LINKS = (7, 2, 3)
     TOUCHED = 30
     NUDGE_EVERY = 480
     STOOD_STILL = 300
@@ -501,7 +502,8 @@ class WatchdogState:
         self.waiting: dict[str, float] = {}
         self.gone_at: dict[str, float] = {}
         self.told: dict[str, str] = {}
-        self.twice: dict[str, float] = {}
+        self.twice: dict[str, tuple[float, int]] = {}
+        self.menu: dict[str, list[float]] = {}
         self.hung: str | None = None
         self.shut: dict[str, tuple[float, int]] = {}
         self.boot = ('', 0.0)
@@ -519,12 +521,14 @@ class WatchdogState:
         return by if abs(by) > 5 else 0.0
 
     def move(self, by: float):
-        for book in (self.last_rejoin, self.nudged, self.may_be_silent, self.steady, self.waiting, self.gone_at, self.twice, JOINED, FRESH):
+        for book in (self.last_rejoin, self.nudged, self.may_be_silent, self.steady, self.waiting, self.gone_at, JOINED, FRESH):
             for key in list(book):
                 book[key] += by
         self.pids = {p: (pid, at + by) for p, (pid, at) in self.pids.items()}
         self.ahead = {p: (utc, at + by) for p, (utc, at) in self.ahead.items()}
         self.shut = {p: (at + by, times) for p, (at, times) in self.shut.items()}
+        self.twice = {p: (at + by, times) for p, (at, times) in self.twice.items()}
+        self.menu.clear()
         self.looked += by
         self.may_be_silent.update(dict.fromkeys(self.pids, time.time()))
         log(f"[watchdog] the clock went {abs(by):.0f} s {('on' if by > 0 else 'back')} at once, the games get a moment to say something")
@@ -571,7 +575,8 @@ class WatchdogState:
         now = time.time()
         if not pkgs:
             self.hung = None
-        if not pkgs or now - self.looked < self.LOOK_EVERY:
+        joins = FAR and any((now - self.sent(p) < self.SOON[1] for p in pkgs))
+        if not pkgs or now - self.looked < (self.REST - 1 if joins else self.LOOK_EVERY):
             return
         self.looked = now
         tasks = clone_tasks()
@@ -586,6 +591,8 @@ class WatchdogState:
         for p in pkgs:
             self.key_panel[p] = bool(panels[p]) if p in panels else None
             NEEDS_KEY[p] = bool(self.key_panel[p])
+            if FAR:
+                self.menu[p] = [*self.menu.get(p, []), now][-self.MENU_LOOKS:] if p in seen and in_menu(pixels, width, seen[p]['bounds']) else []
         self.nudge(panels, tasks)
 
     def nudge(self, panels: dict[str, dict | None], tasks: dict):
@@ -617,13 +624,19 @@ class WatchdogState:
                 CLOSES[pkg] = False
         return CLOSES[pkg]
 
+    def sent(self, pkg: str) -> float:
+        return max(self.last_rejoin.get(pkg, 0), JOINED.get(pkg, 0))
+
+    def links(self, pkg: str) -> int:
+        at, times = self.twice.get(pkg, (-1000000000.0, 0))
+        return times if abs(self.sent(pkg) - at) < 5 else 0
+
     def once_more(self, pkg: str, since: float | None, up: float) -> bool:
-        if not FAR:
+        if not FAR or since is None:
             return False
-        last = max(self.last_rejoin.get(pkg, 0), JOINED.get(pkg, 0))
-        if since is None or abs(last - self.twice.get(pkg, -1000000000.0)) < 5:
-            return False
-        if min(up, since) < self.SOON[0 if self.pids[pkg][1] <= last else 1]:
+        last, times = (self.sent(pkg), self.links(pkg))
+        menu = [t for t in self.menu.get(pkg, []) if t - last >= self.MENU_FROM]
+        if not (len(menu) >= self.MENU_LOOKS and times < self.MENU_LINKS) and (times or min(up, since) < self.SOON[0 if self.pids[pkg][1] <= last else 1]):
             return False
         idle = user_idle(run_root('dumpsys power | grep mLastUserActivityTime=').stdout or '')
         return idle is None or idle > self.TOUCHED
@@ -674,7 +687,7 @@ class WatchdogState:
                 self.key_panel.pop(pkg, None)
             pres, age = self.said(acc, now)
             seen[pkg] = (pid, pres, age)
-            if pid and (age is None or age >= 45):
+            if pid and (age is None or age >= 45 or (FAR and from_before(age, now - self.sent(pkg)))):
                 quiet.append(pkg)
             else:
                 NEEDS_KEY[pkg] = self.key_panel[pkg] = ASKED[pkg] = False
@@ -795,6 +808,7 @@ class WatchdogState:
                 if not self.still_wanted(acc) or self.busy_slot() == int(acc['slot']):
                     return None
                 close = bool(pid) and (not early) and (must_close(tries, age is not None and age < silent_limit) or self.hung == pkg)
+                times = self.links(pkg) + 1
                 self.last_rejoin[pkg] = now
                 if not early:
                     self.backoff_idx[pkg] = tries + 1
@@ -807,7 +821,7 @@ class WatchdogState:
                 self.did(acc['slot'], f"{('closed and opened' if close else 'opened')} again, {self.why[pkg]}" + (f', try {tries + 1}' if tries and (not early) else ''))
                 launch_res = launch_account(acc, cfg, total_tiles=total_tiles, restart=close)
                 if early:
-                    self.twice[pkg] = max(now, JOINED.get(pkg, 0))
+                    self.twice[pkg] = (self.sent(pkg), times)
                 if not launch_res.get('ok'):
                     err = launch_res.get('error') or 'android refused to start it'
                     log(f'[watchdog] {name}: {err}')

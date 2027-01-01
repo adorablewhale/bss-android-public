@@ -328,6 +328,10 @@ class Helper:
                     self.phone.stacks.note(there['id'], player=player)
             elif kept.get('player'):
                 a['name'], there['signed'] = (kept['player'], True)
+        for a in rows:
+            twin = next((o for o in rows if o is not a and a.get('name') and (o.get('name') == a['name']) and a.get('stack') and o.get('stack')), None)
+            if twin and (a['stack'].get('signed') or a.get('userId')):
+                a['stack']['twin'] = twin['stack']['name']
 
     def setup_check(self, _data) -> dict:
         self.phone.find()
@@ -354,7 +358,7 @@ class Helper:
             kept.set(**{call('setup_done'): True})
             done, steps = (True, [])
         mine = default_browser()
-        return {'ok': True, 'done': all((s['state'] == 'done' for s in steps)), 'first': not done, 'steps': steps, 'rights': self.rights, 'phone': {'state': state, 'name': self.phone.name(), 'picked': self.phone.taken or self.phone.serial, 'devices': [{k: d[k] for k in ('serial', 'state', 'model')} for d in self.phone.devices if not d.get('stacks')]}, 'windows': [{'slot': k['slot'], 'name': self.phone.stacks.names.get(w, w), 'on': w in self.phone.stacks.on, 'ready': bool(k.get('ready'))} for w, k in sorted(self.phone.stacks.known().items(), key=lambda x: x[1]['slot'])] if self.phone.on_stacks else [], 'other_ready': bool(kept.get('setup_done' if self.phone.on_stacks else 'stacks_setup_done')), 'browser': {'name': browser['name'], 'why': browser['why'], 'ready': bool(browser['exe']), 'own': browser['own'], 'default': mine['name'] if mine else '', 'choices': self.browser_list()}, 'install': {'line': setup.INSTALL, 'adb': setup.ADB_COMMAND, 'adb_page': setup.ADB_PAGE, 'stacks_page': setup.STACKS_PAGE}, 'servers_page': setup.SERVERS_PAGE, 'room': max(1, min(8, (int((st.get('ram') or {}).get('total_mb') or 0) - 1500) // 1600)) if (st.get('ram') or {}).get('total_mb') else None}
+        return {'ok': True, 'done': all((s['state'] == 'done' for s in steps)), 'first': not done, 'steps': steps, 'rights': self.rights, 'phone': {'state': state, 'name': self.phone.name(), 'picked': self.phone.taken or self.phone.serial, 'devices': [{k: d[k] for k in ('serial', 'state', 'model')} for d in self.phone.devices if not d.get('stacks')]}, 'windows': [{'slot': k['slot'], 'name': self.phone.stacks.names.get(w, w), 'on': w in self.phone.stacks.on, 'ready': bool(k.get('ready')), 'who': k.get('player') or ''} for w, k in sorted(self.phone.stacks.known().items(), key=lambda x: x[1]['slot'])] if self.phone.on_stacks else [], 'windows_new': [{'id': p['id'], 'name': p['name']} for p in (bluestacks.look() or {'phones': []})['phones'] if p['id'] not in self.phone.stacks.known()] if self.phone.on_stacks else [], 'other_ready': bool(kept.get('setup_done' if self.phone.on_stacks else 'stacks_setup_done')), 'browser': {'name': browser['name'], 'why': browser['why'], 'ready': bool(browser['exe']), 'own': browser['own'], 'default': mine['name'] if mine else '', 'choices': self.browser_list()}, 'install': {'line': setup.INSTALL, 'adb': setup.ADB_COMMAND, 'adb_page': setup.ADB_PAGE, 'stacks_page': setup.STACKS_PAGE}, 'servers_page': setup.SERVERS_PAGE, 'room': max(1, min(8, (int((st.get('ram') or {}).get('total_mb') or 0) - 1500) // 1600)) if (st.get('ram') or {}).get('total_mb') else None}
 
     @staticmethod
     def slot(data: dict) -> int | None:
@@ -495,8 +499,12 @@ class Helper:
             res = stacks.drop(slot)
             self.log('bluestacks', res.get('error') or f'window {slot} was taken off the page')
             return res
-        first = next((p['id'] for p in (bluestacks.look() or {'phones': []})['phones']), None)
-        who = stacks.who(slot) if slot else first
+        if data.get('do') == 'show':
+            who = stacks.who(slot)
+            wrong = bluestacks.show_one(stacks.names.get(who, who)) if who else "the helper doesn't know that window"
+            return {'ok': False, 'error': wrong} if wrong else {'ok': True, 'note': 'it is in front of the others now'}
+        ids = [p['id'] for p in (bluestacks.look() or {'phones': []})['phones']]
+        who = stacks.who(slot) if slot else next((i for i in ids if i == data.get('id')), None) if data.get('id') else next(iter(ids), None)
         if data.get('do') != 'open' or not who:
             return {'ok': False, 'error': "the helper doesn't know that window. start bluestacks yourself, then it finds it"}
         return self._open_window(slot or 0, who, None)
